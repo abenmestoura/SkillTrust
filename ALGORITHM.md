@@ -24,7 +24,7 @@ Dedup key of evidence `e`:
 ```
 key(e) = (file_sha256, threat_id, rule_class(e), span(e))
 file_sha256   = null for package-level evidence (ADR-025); span is then null too
-rule_class(e) = policy.rule_classes[source.rule_id] if mapped, else source.name + ":" + source.rule_id
+rule_class(e) = policy.rule_classes[source.name + ":" + source.rule_id] if mapped, else source.name + ":" + source.rule_id
 span(e)       = (start_line, end_line) or null for whole-file evidence
 finding.id    = "fd:" + sha256(JCS(key))
 ```
@@ -56,7 +56,8 @@ A finding is **material** iff its status is not `refuted` and its severity ≥ `
 - `INCOMPLETE` if any id in `policy.required_checks`:
   - is absent from the check results; or
   - has status `ERROR` or `SKIPPED`; or
-  - is `NOT_APPLICABLE` without a planner rule (`na_rule`).
+  - is `NOT_APPLICABLE` without a planner rule (`na_rule`);
+- or if a non-refuted `STT-024` finding has non-refuted evidence from the structural checks (family `native-structure`): a target-induced failure is never a complete scan, whatever `required_checks` lists (P9, ADR-031).
 - `COMPLETE` otherwise.
 
 **Target-induced failures:** when intake or parsing fails because of target content, STEA emits an `STT-024` finding with severity ≥ `medium` **and** marks the dependent checks `ERROR`. Both axes then reflect it, so an attacker cannot turn a crash into a softer outcome. Implementation (ST-006): the structural checks `skilltrust.structure.intake` and `skilltrust.structure.skill_md` always run and are never skipped; they emit `suspected` STT-024 evidence with severity `high` (TAXONOMY.md default), package-level when no file can be named (ADR-025). Every check that depends on a failed or not-run stage is `ERROR`. Environment failures (I/O) are `ERROR` without STT-024 evidence. A policy requiring a check unknown to the tool is a usage error (ADR-026).
@@ -85,7 +86,13 @@ sorted by `(axis, code, refs)`. At least one reason is always present, e.g.
 
 ## 6. Ranking (informative)
 To order reports without a numeric score, compare lexicographically:
-`(risk_verdict rank, max severity of confirmed, max severity of suspected non-refuted, material count, finding count)`.
+`(risk_verdict rank, max severity of confirmed, max severity of non-refuted, material count, finding count)`.
+The third term covers confirmed and suspected findings: counting suspected only would let the confirmation of a finding lower the rank, which breaks P3 (ADR-031).
+
+## 6a. Reason codes (ST-009)
+- Risk: `BLOCK_RULE_MATCH`, `CONFIRMED_AT_BLOCK_SEVERITY`, `MATERIAL_FINDING` (refs: finding ids), `NO_MATERIAL_FINDING_IN_SCOPE` (no refs).
+- Completeness: `REQUIRED_CHECK_MISSING`, `REQUIRED_CHECK_ERROR`, `REQUIRED_CHECK_SKIPPED`, `REQUIRED_CHECK_NA_WITHOUT_RULE` (refs: check ids), `TARGET_INDUCED_FAILURE` (refs: finding ids), `ALL_REQUIRED_CHECKS_COMPLETED` (no refs).
+- One reason per code; refs sorted and unique.
 
 ## 7. Properties (tests, M2 gate)
 - **P1 Permutation invariance:** the order of evidence or checks does not change the output.

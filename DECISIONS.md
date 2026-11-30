@@ -162,3 +162,13 @@ Owner validation of decisions D1–D12 from the M0 independent review: 2026-11-3
 - Consequences: Redaction is heuristic: an unrecognized secret can appear in an opt-in excerpt, and reports must say so. The default hash of a short, low-entropy line could be guessed by dictionary; accepted for MVP.
 - Rejected alternative: no text excerpts before M5 (safer, but reviewers must open files to see matches).
 
+
+## ADR-031 — STEA implementation choices (ST-009)
+- Date: 2026-11-30 · Status: **accepted** (owner, 2026-12-01)
+- Decision:
+  - **Default policy** `skilltrust.default` 0.1.0, shipped in the package (`src/skilltrust/stea/default_policy.json`): review at `medium`, block confirmed findings at `high`, `block_rules` empty (ADR-029), `required_checks` = the 2 structural checks and the 6 native checks, no `rule_classes`, limits = intake defaults. Policy digest = `sha256(JCS(policy))`; the policy's `taxonomy_version` must equal the tool's.
+  - **`rule_classes` keys** use the `source.name:source.rule_id` form, as `policy.schema.json` documents; ALGORITHM.md §2 is aligned on it.
+  - **P9 rule:** a non-refuted STT-024 finding backed by non-refuted structural-check evidence (family `native-structure`) makes the result `INCOMPLETE` with reason `TARGET_INDUCED_FAILURE`, even under a policy that does not require the dependent checks.
+  - **Ranking:** the third term is the max severity of all non-refuted findings, not of suspected ones only, so that confirming a finding never lowers the rank (P3).
+  - Two different results for the same check id are an internal error (`SteaError`), never resolved by order.
+- Consequences: STEA is a pure function of (checks, evidence, policy); output is byte-identical across runs and OSes (golden digest test). The policy loader re-checks the schema by hand (no runtime JSON Schema dependency); tests keep both in agreement.

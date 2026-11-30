@@ -12,10 +12,11 @@ Snapshot date: **2026-11-30**. Update this file at each ticket completion. Only 
 | ST-005 | SKILL.md parser, strict YAML subset, hidden-content inventory (ADR-024) | `13b4ac7` |
 | ST-006 | Check planner, STT-024 structural checks (ADR-025, ADR-026) | `4b97759` |
 | ST-007 | 26 native static rules, engine without regex, lock (ADR-027..029) | `3720027` |
-| ST-008 | Evidence normalization, hash excerpts, opt-in redacted text (ADR-030) | see git log |
+| ST-008 | Evidence normalization, hash excerpts, opt-in redacted text (ADR-030) | `5fccf60` |
+| ST-009 | STEA correlation, two-axis verdict, default policy, properties P1–P10 (ADR-031) | see git log |
 
 ## Verified foundations (evidence, not documentation)
-Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below).
+Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below). With ST-009 (uncommitted): **1440 passed, 14 skipped**.
 CI run 46524667543 on `3720027`: Ubuntu, Windows and macOS × Python 3.12 / 3.14, **all 6 jobs passed**. This is the first completed macOS run; earlier macOS jobs got no runner, were cancelled, or failed on a since-fixed ZIP bug.
 
 | Guarantee | Status | Evidence | Gaps |
@@ -29,7 +30,8 @@ CI run 46524667543 on `3720027`: Ubuntu, Windows and macOS × Python 3.12 / 3.14
 | Tamper detection | Validated | changed byte / name / added file ⇒ different digest | No signature yet (M6) |
 | Secure SKILL.md parsing | Validated | `test_skill_md.py`, `test_yaml_subset.py` | Subset only; legitimate YAML features outside it are rejected (by design) |
 | Hidden-content inventory | Validated | `test_skill_md.py`; rules in `test_rules_catalog.py` | STT-021 rules use it since ST-007 |
-| Reproducibility | Validated in-process | reruns and order-independence tests | Not yet cross-machine byte comparison in CI |
+| Reproducibility | Validated in-process | reruns and order-independence tests; STEA golden digest (`test_stea.py`) | STEA golden not yet run on CI |
+| STEA verdict (P1–P10) | Validated locally | `tests/unit/test_stea.py` (seeded properties, 60 seeds each) | Pseudo-random, not exhaustive; not yet on CI |
 | Windows, Linux and macOS | Validated | CI matrix (run 46524667543) | One green macOS run so far |
 
 ## Skipped tests (local, 14)
@@ -48,5 +50,5 @@ These run on Linux CI, but skip reasons are not printed on success, so per-test 
 - Opt-in text excerpts rely on heuristic redaction; default excerpt hashes of short lines could be guessed by dictionary (ADR-030).
 
 ## Next
-- ST-009 STEA correlation and two-axis verdict.
+- ST-010 JSON report and CLI scan (Typer needs approval as the first runtime dependency).
 - STCE: specification only (TOKEN_EFFICIENCY_ENGINE.md).

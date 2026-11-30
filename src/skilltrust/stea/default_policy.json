@@ -1,0 +1,29 @@
+{
+  "policy_schema": "0.2",
+  "policy_id": "skilltrust.default",
+  "policy_version": "0.1.0",
+  "taxonomy_version": "0.2",
+  "review_min_severity": "medium",
+  "block_confirmed_min_severity": "high",
+  "block_rules": [],
+  "required_checks": [
+    "skilltrust.native.stt004",
+    "skilltrust.native.stt007",
+    "skilltrust.native.stt012",
+    "skilltrust.native.stt018",
+    "skilltrust.native.stt021",
+    "skilltrust.native.stt024",
+    "skilltrust.structure.intake",
+    "skilltrust.structure.skill_md"
+  ],
+  "rule_classes": {},
+  "limits": {
+    "max_files": 2000,
+    "max_file_bytes": 5242880,
+    "max_total_bytes": 52428800,
+    "max_compression_ratio": 100,
+    "max_path_bytes": 1024,
+    "max_depth": 32,
+    "max_wall_ms": 60000
+  }
+}
