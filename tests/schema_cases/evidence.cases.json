@@ -118,7 +118,7 @@
       "instance": {
         "id": "ev:1111111111111111111111111111111111111111111111111111111111111111",
         "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "path": "docs/r\u00e9f\u00e9rence.md",
+        "path": "docs/référence.md",
         "source": {
           "kind": "native",
           "name": "skilltrust",
@@ -133,6 +133,28 @@
         "status": "suspected",
         "rationale": "Script pipes a remote download into a shell interpreter.",
         "calibrated_confidence_bps": 7500
+      }
+    },
+    {
+      "description": "package-level evidence (ADR-025)",
+      "instance": {
+        "id": "ev:1111111111111111111111111111111111111111111111111111111111111111",
+        "file_sha256": null,
+        "path": null,
+        "source": {
+          "kind": "native",
+          "name": "skilltrust",
+          "version": "0.0.0",
+          "rule_id": "intake.trailing_data",
+          "rule_digest": null
+        },
+        "threat_id": "STT-024",
+        "family": "native-shell",
+        "nature": "capability",
+        "severity": "high",
+        "status": "suspected",
+        "rationale": "Target-induced intake failure: archive has trailing data.",
+        "span": null
       }
     }
   ],
@@ -265,7 +287,7 @@
         [
           "set",
           "/path",
-          "evil\u202egnp.md"
+          "evil‮gnp.md"
         ]
       ]
     },
@@ -511,6 +533,45 @@
         [
           "del",
           "/source/rule_digest"
+        ]
+      ]
+    },
+    {
+      "description": "package-level evidence with a path",
+      "expect": "type",
+      "base": 5,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "SKILL.md"
+        ]
+      ]
+    },
+    {
+      "description": "package-level evidence with a span",
+      "expect": "type",
+      "base": 5,
+      "patch": [
+        [
+          "set",
+          "/span",
+          {
+            "start_line": 1,
+            "end_line": 1
+          }
+        ]
+      ]
+    },
+    {
+      "description": "file evidence with null path",
+      "expect": "type",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          null
         ]
       ]
     }

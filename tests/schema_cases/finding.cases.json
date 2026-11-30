@@ -51,6 +51,30 @@
           "ev:2222222222222222222222222222222222222222222222222222222222222222"
         ]
       }
+    },
+    {
+      "description": "package-level finding (ADR-025)",
+      "instance": {
+        "id": "fd:3333333333333333333333333333333333333333333333333333333333333333",
+        "key": {
+          "file_sha256": null,
+          "threat_id": "STT-024",
+          "rule_class": "skilltrust:intake.trailing_data",
+          "span": null
+        },
+        "path": null,
+        "severity": "high",
+        "status": "suspected",
+        "conflict": false,
+        "nature": "capability",
+        "families": [
+          "native-shell"
+        ],
+        "evidence_ids": [
+          "ev:1111111111111111111111111111111111111111111111111111111111111111",
+          "ev:2222222222222222222222222222222222222222222222222222222222222222"
+        ]
+      }
     }
   ],
   "invalid": [
@@ -128,6 +152,45 @@
             "a",
             "a"
           ]
+        ]
+      ]
+    },
+    {
+      "description": "package-level finding with a path",
+      "expect": "type",
+      "base": 2,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "SKILL.md"
+        ]
+      ]
+    },
+    {
+      "description": "package-level finding with a span",
+      "expect": "type",
+      "base": 2,
+      "patch": [
+        [
+          "set",
+          "/key/span",
+          {
+            "start_line": 1,
+            "end_line": 1
+          }
+        ]
+      ]
+    },
+    {
+      "description": "file finding with null path",
+      "expect": "type",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          null
         ]
       ]
     }

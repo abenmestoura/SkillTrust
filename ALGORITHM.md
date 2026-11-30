@@ -23,6 +23,7 @@ Dedup key of evidence `e`:
 
 ```
 key(e) = (file_sha256, threat_id, rule_class(e), span(e))
+file_sha256   = null for package-level evidence (ADR-025); span is then null too
 rule_class(e) = policy.rule_classes[source.rule_id] if mapped, else source.name + ":" + source.rule_id
 span(e)       = (start_line, end_line) or null for whole-file evidence
 finding.id    = "fd:" + sha256(JCS(key))
@@ -58,7 +59,7 @@ A finding is **material** iff its status is not `refuted` and its severity ≥ `
   - is `NOT_APPLICABLE` without a planner rule (`na_rule`).
 - `COMPLETE` otherwise.
 
-**Target-induced failures:** when intake or parsing fails because of target content, STEA emits an `STT-024` finding with severity ≥ `medium` **and** marks the dependent checks `ERROR`. Both axes then reflect it, so an attacker cannot turn a crash into a softer outcome.
+**Target-induced failures:** when intake or parsing fails because of target content, STEA emits an `STT-024` finding with severity ≥ `medium` **and** marks the dependent checks `ERROR`. Both axes then reflect it, so an attacker cannot turn a crash into a softer outcome. Implementation (ST-006): the structural checks `skilltrust.structure.intake` and `skilltrust.structure.skill_md` always run and are never skipped; they emit `suspected` STT-024 evidence with severity `high` (TAXONOMY.md default), package-level when no file can be named (ADR-025). Every check that depends on a failed or not-run stage is `ERROR`. Environment failures (I/O) are `ERROR` without STT-024 evidence. A policy requiring a check unknown to the tool is a usage error (ADR-026).
 
 **Confirmation and refutation:**
 - `confirmed` requires a documented method and reference: reproducible evidence reviewed against the specific claim. Model agreement is not confirmation.

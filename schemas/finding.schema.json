@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.skilltrust.invalid/v0.2/finding.schema.json",
   "title": "Finding v0.2",
-  "description": "Deduplicated cluster of evidence sharing the exact key (ALGORITHM.md section 2).",
+  "description": "Deduplicated cluster of evidence sharing the exact key (ALGORITHM.md section 2). key.file_sha256 null means the package as a whole; then path and key.span are null (ADR-025).",
   "type": "object",
   "properties": {
     "id": {
@@ -14,7 +14,7 @@
     "key": {
       "type": "object",
       "properties": {
-        "file_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+        "file_sha256": {"oneOf": [{"$ref": "common.schema.json#/$defs/sha256"}, {"type": "null"}]},
         "threat_id": {"$ref": "common.schema.json#/$defs/threat_id"},
         "rule_class": {"$ref": "common.schema.json#/$defs/identifier"},
         "span": {
@@ -27,7 +27,7 @@
       "required": ["file_sha256", "threat_id", "rule_class", "span"],
       "additionalProperties": false
     },
-    "path": {"$ref": "common.schema.json#/$defs/relpath"},
+    "path": {"oneOf": [{"$ref": "common.schema.json#/$defs/relpath"}, {"type": "null"}]},
     "severity": {"$ref": "common.schema.json#/$defs/severity"},
     "status": {"enum": ["suspected", "confirmed", "refuted"]},
     "conflict": {"type": "boolean"},
@@ -48,5 +48,8 @@
     "id", "key", "path", "severity", "status", "conflict", "nature",
     "families", "evidence_ids"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "if": {"properties": {"key": {"properties": {"file_sha256": {"type": "null"}}}}},
+  "then": {"properties": {"path": {"type": "null"}, "key": {"properties": {"span": {"type": "null"}}}}},
+  "else": {"properties": {"path": {"type": "string"}}}
 }

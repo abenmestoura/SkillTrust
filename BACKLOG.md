@@ -21,7 +21,7 @@ Ticket ids are `ST-NNN`. Threat categories are `STT-NNN` and tool threats are `T
   - size limits.
 
 ## M2 — rules, evidence, policy
-- ST-006 Check planner and explicit failure states.
+- ST-006 Check planner and explicit failure states. **Done 2026-11-30** (`src/skilltrust/checks/`; ADR-025, ADR-026).
 - ST-007 Native static checks with positive and negative fixtures (start with STT-004, 007, 012, 018, 021, 024).
 - ST-008 Normalize evidence; excerpts off by default; redaction tests.
 - ST-009 STEA RFC 0002 correlation and two-axis policy (properties P1–P10).

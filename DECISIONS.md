@@ -130,3 +130,13 @@ Owner validation of decisions D1–D12 from the M0 independent review: 2026-11-3
 - Rationale: limits parser differentials with the YAML parsers agents use (TT-003), alias expansion (TT-002) and supply-chain exposure (TT-015).
 - Consequences: Valid but unusual frontmatter is rejected (flow mappings, multi-line plain scalars, anchors, `|+` chomping, unquoted `yes`/`no`/numbers/dates). Expected values in tests follow the YAML specification; they have not been cross-checked against a YAML library.
 
+## ADR-025 — Package-level evidence and findings
+- Date: 2026-11-30 · Status: **accepted** (owner, at ST-006)
+- Decision: In `evidence.schema.json` and `finding.schema.json`, `file_sha256` and `path` may be null, meaning the package as a whole; `span` must then be null too. Used when no file can be named: intake failures (a `../x` path is not a valid relpath, a link is never read, ZIP framing errors), an empty package, a missing SKILL.md. The offending path is recorded only escaped (`ascii()`) inside the tool-authored rationale (TT-008). The dedup key uses null for `file_sha256`.
+- Rejected alternative: a synthetic file anchor, which would invent a file that does not exist in the package.
+
+## ADR-026 — Unknown required checks are a usage error
+- Date: 2026-11-30 · Status: **accepted** (owner, at ST-006)
+- Decision: A policy whose `required_checks` names a check unknown to this tool version is rejected before scanning (usage error, exit 2 per ADR-016), so no report is produced with a required check silently missing. An empty `required_checks` is rejected the same way (P6).
+- Consequences: A policy written for a newer tool fails on an older one.
+
