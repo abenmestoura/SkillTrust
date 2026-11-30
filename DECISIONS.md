@@ -124,3 +124,9 @@ Owner validation of decisions D1–D12 from the M0 independent review: 2026-11-3
 - Rationale: Windows directories and Windows-made ZIPs carry no reliable execute bit (Windows derives it from file extensions), so including it would make the digest depend on the host and intake method, breaking the M1 determinism gate.
 - Consequences: The verdict binding (`manifest_sha256`) does not cover file modes; a mode change after scanning does not change the digest. JCS is implemented in-house for the float-free profile (`src/skilltrust/canonical.py`): integers limited to ±(2^53−1), keys sorted by UTF-16 code units.
 
+## ADR-024 — In-house strict YAML subset for frontmatter
+- Date: 2026-11-30 · Status: **accepted** (owner, at ST-005)
+- Decision: SKILL.md frontmatter is parsed by an in-house parser (`src/skilltrust/parse/yaml_subset.py`) that accepts only a subset whose meaning is identical under YAML 1.1 and 1.2, and rejects everything else as STT-024. No YAML library is added, so the planned PyYAML/ruamel.yaml runtime dependency of ADR-010 is not needed.
+- Rationale: limits parser differentials with the YAML parsers agents use (TT-003), alias expansion (TT-002) and supply-chain exposure (TT-015).
+- Consequences: Valid but unusual frontmatter is rejected (flow mappings, multi-line plain scalars, anchors, `|+` chomping, unquoted `yes`/`no`/numbers/dates). Expected values in tests follow the YAML specification; they have not been cross-checked against a YAML library.
+

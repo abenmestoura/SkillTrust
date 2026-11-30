@@ -56,9 +56,11 @@ On Windows every reparse point is rejected, including cloud-storage placeholders
 Enforce actual bytes while streaming and fail closed. A target-induced failure produces an STT-024 finding (ADR-013).
 
 ## Parsing
-- **YAML frontmatter:** restricted loader — duplicate keys, aliases/anchors, tags and non-string scalars for known fields are rejected; size limit.
+- **YAML frontmatter:** in-house strict YAML subset (ADR-024), no YAML library. Rejected: duplicate keys, anchors/aliases, tags, directives, document markers, flow mappings, complex or quoted keys, empty (null) values, multi-line plain or quoted scalars, inline comments, tabs, U+0085/U+2028/U+2029 and other control characters, and plain scalars that YAML 1.1 or 1.2 could resolve to a non-string (`yes`, `on`, `y`, `null`, `~`, numbers, dates, `<<`). Nesting depth 2. Limits: SKILL.md 1 MiB, frontmatter 64 KiB. Delimiters are exact `---` lines.
+- **Known fields:** `name` and `description` required; `name`, `description`, `license`, `compatibility` are strings; `allowed-tools` is a string or a list of strings; `metadata` maps to strings. Unknown fields are kept as data.
+- **Location:** exactly one root `SKILL.md` (case-insensitive match); a non-canonical name or nested `SKILL.md` files are recorded as signals.
 - **Encoding:** strict UTF-8, BOM recorded.
-- **Hidden content:** invisible Unicode and HTML comments are inventoried as data (STT-021), never interpreted.
+- **Hidden content:** invisible Unicode (tag characters, zero-width, bidi controls, variation selectors, other invisible, format and private-use characters, control characters) and HTML comments, including unterminated ones, are inventoried as data (STT-021) with line/column positions and code points only, never the hidden text. Line breaks are CRLF, CR or LF only.
 
 ## Rules and output
 - Native regexes use a reviewed subset with bounded input and a per-check time budget (TT-007).
