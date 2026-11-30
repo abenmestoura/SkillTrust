@@ -117,3 +117,10 @@ Owner validation of decisions D1–D12 from the M0 independent review: 2026-11-3
 - Date: 2026-11-30 · Status: **accepted** (owner, at ST-003)
 - Decision: ZIP structure is parsed by a small strict parser (stdlib `struct` + `zlib`) rather than `zipfile`, which tolerates prepended data, duplicate names and other parser-differential ambiguities (TT-003) and varies across Python versions. ZIP64 is rejected because no archive within the intake limits needs it. Names without the UTF-8 flag must be ASCII.
 - Consequences: Some real-world archives are rejected, notably those made by Windows PowerShell 5.1 `Compress-Archive`, which writes `\` separators (non-conforming to APPNOTE 4.4.17); observed 2026-11-30. Archives from `git archive` and Python `zipfile` were accepted in the same check. Other producers (PowerShell 7, 7-Zip, macOS Archive Utility) have not been tested.
+
+## ADR-023 — File modes are not part of the manifest
+- Date: 2026-11-30 · Status: **accepted** (owner, at ST-004)
+- Decision: Manifest entries hold only the NFC path, raw-byte SHA-256 and size; `executable` is removed from `manifest.schema.json` (v0.2 unreleased). `manifest_sha256` is therefore a content identity that is identical across operating systems and intake methods. Intake records an `executable` signal from Unix mode bits (POSIX directories, Unix-made ZIP entries) and a `non_nfc_name` signal when a name is not NFC; checks may use these signals.
+- Rationale: Windows directories and Windows-made ZIPs carry no reliable execute bit (Windows derives it from file extensions), so including it would make the digest depend on the host and intake method, breaking the M1 determinism gate.
+- Consequences: The verdict binding (`manifest_sha256`) does not cover file modes; a mode change after scanning does not change the digest. JCS is implemented in-house for the float-free profile (`src/skilltrust/canonical.py`): integers limited to ±(2^53−1), keys sorted by UTF-16 code units.
+

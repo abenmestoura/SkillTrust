@@ -15,11 +15,16 @@ import hashlib
 import os
 import stat
 import time
+import unicodedata
 from typing import Callable
 
 from . import _fs
 from .model import IntakeError, IntakeRejected, IntakeUsageError, Limits, Signal, Snapshot, SnapshotFile
 from .paths import CollisionIndex, check_relpath
+
+# Windows synthesizes execute bits from file extensions; they carry no package
+# information, so the executable signal is only recorded on POSIX hosts.
+_POSIX_MODES = os.name == "posix"
 
 def intake_directory(
     root: str | os.PathLike[str],
@@ -69,6 +74,8 @@ def intake_directory(
                     raise IntakeRejected("time_limit")
                 rel = prefix + name
                 check_relpath(rel, limits)
+                if not unicodedata.is_normalized("NFC", rel):
+                    signals.append(Signal("non_nfc_name", rel))
                 abs_path = os.path.join(dir_abs, name)
                 st = _fs.lstat(abs_path)
                 if _fs.is_link_like(st):
@@ -88,6 +95,8 @@ def intake_directory(
                         # Bytes were read once, so TOCTOU through the other
                         # link is neutralized; record it as a signal.
                         signals.append(Signal("hardlink", rel))
+                    if _POSIX_MODES and st.st_mode & 0o111:
+                        signals.append(Signal("executable", rel))
                     files.append(SnapshotFile(rel, data, hashlib.sha256(data).hexdigest()))
                 else:
                     raise IntakeRejected("special_file", rel)

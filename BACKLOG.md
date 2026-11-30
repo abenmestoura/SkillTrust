@@ -14,7 +14,7 @@ Ticket ids are `ST-NNN`. Threat categories are `STT-NNN` and tool threats are `T
 ## M1 — secure intake, manifest, parser
 - ST-002 Bounded local directory intake: reject links, junctions, special files, collisions and Windows-hostile names. **Done 2026-11-30** (`src/skilltrust/intake/`; symlink, FIFO and POSIX-only name tests not yet run: no CI run yet).
 - ST-003 Bounded ZIP intake: in-memory, structural ambiguity checks, adversarial tests. **Done 2026-11-30** (`src/skilltrust/intake/zipfile_intake.py`; ADR-022).
-- ST-004 Deterministic manifest and digest (JCS, raw bytes, cross-OS).
+- ST-004 Deterministic manifest and digest (JCS, raw bytes, cross-OS). **Done 2026-11-30** (`src/skilltrust/canonical.py`, `src/skilltrust/manifest.py`; ADR-023; cross-OS equality pinned by a golden digest, not yet run on other OSes).
 - ST-005 Parse SKILL.md as data:
   - restricted YAML (no duplicate keys, no aliases, string scalars);
   - hidden-content inventory;

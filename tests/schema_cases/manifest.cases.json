@@ -10,14 +10,12 @@
           {
             "path": "SKILL.md",
             "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-            "size_bytes": 812,
-            "executable": null
+            "size_bytes": 812
           },
           {
             "path": "scripts/install.sh",
             "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-            "size_bytes": 120,
-            "executable": true
+            "size_bytes": 120
           }
         ]
       }
@@ -49,14 +47,14 @@
       ]
     },
     {
-      "description": "string executable flag",
-      "expect": "type",
+      "description": "unknown entry field (executable is not part of the manifest, ADR-023)",
+      "expect": "additionalProperties",
       "base": 0,
       "patch": [
         [
           "set",
           "/entries/1/executable",
-          "yes"
+          true
         ]
       ]
     },

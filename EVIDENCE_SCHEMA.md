@@ -5,7 +5,7 @@ The schemas live in `schemas/` and are draft 2020-12, with `$id` under `https://
 | Schema | Role |
 |---|---|
 | `common.schema.json` | Shared definitions: digests, safe relative paths, ids, severity, basis points, text without control or bidi characters |
-| `manifest.schema.json` | Package inventory: path, raw-byte sha256, size and executable bit per file. `manifest_sha256 = sha256(JCS(manifest))` |
+| `manifest.schema.json` | Package inventory: NFC path, raw-byte sha256 and size per file; no file modes (ADR-023). `manifest_sha256 = sha256(JCS(manifest))` |
 | `evidence.schema.json` | One observation by one rule about one file. It records file digest, path, span, source and rule digest, threat, family, nature, severity, status, rationale, an optional raw score, calibrated confidence (bps or null), an excerpt (hash by default) and related evidence |
 | `finding.schema.json` | Deduplicated cluster with an exact key `(file_sha256, threat_id, rule_class, span)` (ALGORITHM.md §2) |
 | `check.schema.json` | Planned check, its status, the threats it covers and its executor. `NOT_APPLICABLE` requires a planner `na_rule` |

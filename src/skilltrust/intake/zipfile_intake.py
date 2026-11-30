@@ -27,6 +27,7 @@ import os
 import stat
 import struct
 import time
+import unicodedata
 import zlib
 from dataclasses import dataclass
 from typing import Callable
@@ -315,6 +316,7 @@ def intake_zip_bytes(
     entries, cd_offset = _read_central(data, limits)
 
     index = CollisionIndex()
+    signals: list[Signal] = []
     kinds: list[str] = []
     file_count = 0
     declared_total = 0
@@ -324,6 +326,8 @@ def intake_zip_bytes(
         if path == "":
             raise PathRejected("empty_path", entry.name)
         check_relpath(path, limits)
+        if not unicodedata.is_normalized("NFC", path):
+            signals.append(Signal("non_nfc_name", path))
         index.add(path, is_dir=kind == "dir")
         if kind == "dir":
             if entry.usize != 0:
@@ -339,6 +343,8 @@ def intake_zip_bytes(
                 raise _reject("total_too_large")
             if entry.usize > max(entry.csize, 1) * limits.max_compression_ratio:
                 raise _reject("compression_ratio", path)
+            if entry.made_by >> 8 == _HOST_UNIX and (entry.external >> 16) & 0o111:
+                signals.append(Signal("executable", path))
         kinds.append(kind)
 
     # Local records must tile [0, cd_offset) exactly.
@@ -357,7 +363,6 @@ def intake_zip_bytes(
         raise _reject("leading_data" if not spans else "unexpected_data")
 
     files: list[SnapshotFile] = []
-    signals: list[Signal] = []
     for start, data_start, _end, i in spans:
         if clock() > deadline:
             raise _reject("time_limit")
