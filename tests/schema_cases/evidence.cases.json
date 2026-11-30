@@ -156,6 +156,27 @@
         "rationale": "Target-induced intake failure: archive has trailing data.",
         "span": null
       }
+    },
+    {
+      "description": "anomaly nature (ADR-027)",
+      "instance": {
+        "id": "ev:1111111111111111111111111111111111111111111111111111111111111111",
+        "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "scripts/install.sh",
+        "source": {
+          "kind": "native",
+          "name": "skilltrust",
+          "version": "0.0.0",
+          "rule_id": "net.pipe-to-shell",
+          "rule_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "threat_id": "STT-004",
+        "family": "native-shell",
+        "nature": "anomaly",
+        "severity": "high",
+        "status": "suspected",
+        "rationale": "Script pipes a remote download into a shell interpreter."
+      }
     }
   ],
   "invalid": [

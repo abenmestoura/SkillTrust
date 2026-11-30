@@ -1,0 +1,51 @@
+# Project state
+
+Snapshot date: **2026-11-30**. Update this file at each ticket completion. Only verified facts go here; each claim names its evidence.
+
+## Done
+| Ticket | Scope | Commit |
+|---|---|---|
+| M0 | Threat model, taxonomy, ADRs, schemas v0.2, hygiene tests, CI | `9af1e6b` |
+| ST-002 | Directory intake (in memory, ADR-021) | `b48514f` |
+| ST-003 | Strict ZIP intake (ADR-022) | `d566879` |
+| ST-004 | Canonical manifest (ADR-023) | `202865d` |
+| ST-005 | SKILL.md parser, strict YAML subset, hidden-content inventory (ADR-024) | `13b4ac7` |
+| ST-006 | Check planner, STT-024 structural checks (ADR-025, ADR-026) | `4b97759` |
+| ST-007 | 26 native static rules, engine without regex, lock (ADR-027..029) | not committed yet |
+
+## Verified foundations (evidence, not documentation)
+Local run (Windows 11, Python 3.14), at `4b97759`: `pytest -q -rs` → **521 passed, 14 skipped**. With ST-007 (uncommitted): **758 passed, 14 skipped** (same 14 platform skips). ST-007 has not run on CI yet.
+CI run on `4b97759`: Ubuntu and Windows × Python 3.12 / 3.14 **passed**. macOS: **never verified**. On run 46516705377 both macOS jobs got no runner and were closed after 15 minutes without a conclusion, which marks the run as failed. Earlier runs were cancelled, or failed on a since-fixed ZIP bug.
+
+| Guarantee | Status | Evidence | Gaps |
+|---|---|---|---|
+| Directory intake, bounded, no link following | Validated (Win, Linux CI) | `tests/unit/test_intake_directory.py` | Symlink tests skipped locally (no privilege); run on Linux CI but not separately confirmed in logs |
+| Symlink / junction / reparse rejection | Partly validated | Junction test on Windows; symlink tests on POSIX CI | Directory-swap race between `lstat` and `open` (TT-004) mitigated by identity re-check, not eliminated; Windows lacks `O_NOFOLLOW` |
+| ZIP intake (strict framing, no extraction) | Validated | `test_intake_zip.py`, regression for Unix mode without type bits | No ZIP64 by design; nested archives only flagged |
+| Temporary files | Validated by design | Intake is in memory (ADR-021); no temp file is created | — |
+| Canonical manifest (JCS, NFC, byte order) | Validated | `test_manifest.py`, `test_canonical.py` | — |
+| Dir / ZIP digest parity | Validated | parity tests in `test_manifest.py` | Executable bit intentionally excluded (ADR-023) |
+| Tamper detection | Validated | changed byte / name / added file ⇒ different digest | No signature yet (M6) |
+| Secure SKILL.md parsing | Validated | `test_skill_md.py`, `test_yaml_subset.py` | Subset only; legitimate YAML features outside it are rejected (by design) |
+| Hidden-content inventory | Validated | `test_skill_md.py`; rules in `test_rules_catalog.py` | STT-021 rules use it since ST-007 |
+| Reproducibility | Validated in-process | reruns and order-independence tests | Not yet cross-machine byte comparison in CI |
+| Windows and Linux | Validated | CI matrix | macOS unconfirmed |
+
+## Skipped tests (local, 14)
+- 5 symlink tests (4 directory, 1 ZIP-adjacent): need the Windows symlink privilege.
+- 1 FIFO test: POSIX only.
+- 6 tests for names Windows cannot create.
+- 1 undecodable filename test: POSIX only.
+- 1 case-insensitive filesystem test.
+
+These run on Linux CI, but skip reasons are not printed on success, so per-test execution on CI is not yet proven from logs.
+
+## Residual risks
+- TT-004 directory-swap race on live directories: reduced, not removed. Prefer ZIP input for untrusted packages. Accepted by the owner at the ST-007 go (2026-11-30).
+- Native rules (ST-007): no in-check preemption; worst-case cost is linear but can reach minutes on a 50 MiB adversarial package (RULES.md §13). Agent flag names not re-verified online.
+- macOS behaviour unverified.
+- No independent review of intake code yet (planned M5).
+
+## Next
+- ST-008 evidence normalization and redaction.
+- STCE: specification only (TOKEN_EFFICIENCY_ENGINE.md).

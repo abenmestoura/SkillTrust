@@ -22,7 +22,7 @@ Ticket ids are `ST-NNN`. Threat categories are `STT-NNN` and tool threats are `T
 
 ## M2 — rules, evidence, policy
 - ST-006 Check planner and explicit failure states. **Done 2026-11-30** (`src/skilltrust/checks/`; ADR-025, ADR-026).
-- ST-007 Native static checks with positive and negative fixtures (start with STT-004, 007, 012, 018, 021, 024).
+- ST-007 Native static checks with positive and negative fixtures (STT-004, 007, 012, 018, 021, 024). **Done 2026-11-30** (`src/skilltrust/rules/`, 26 rules; RULES.md; ADR-027, ADR-028, ADR-029).
 - ST-008 Normalize evidence; excerpts off by default; redaction tests.
 - ST-009 STEA RFC 0002 correlation and two-axis policy (properties P1–P10).
 - ST-010 JSON report and CLI scan (Typer; exit codes per ADR-016).
@@ -32,6 +32,13 @@ Ticket ids are `ST-NNN`. Threat categories are `STT-NNN` and tool threats are `T
 - ST-012 Benchmark runner and frozen dataset manifest.
 - ST-013 Document reproducibility and limitations; SARIF export.
 - ST-014 Review GitHub acquisition design before implementation.
+
+## STCE (proposed, TOKEN_EFFICIENCY_ENGINE.md)
+- ST-015 Verify tokenizers (identity, license, accuracy) and agent loading models for Codex, Claude Code, Gemini CLI.
+- ST-016 STCE L1 static analysis (tiers, reference graph, redundancy, oversize, rule-based recommendations).
+- ST-017 STCE L2 scenarios and versioned price tables; estimates labeled as such.
+- ST-018 Study ccusage, Tokscale, token-stats and provider usage reporting (identity, license, data model).
+- ST-019 STCE L3 isolated benchmark runner (M7, after isolation review).
 
 Each ticket needs:
 - tests;

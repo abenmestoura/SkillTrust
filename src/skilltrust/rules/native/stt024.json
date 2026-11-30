@@ -1,0 +1,123 @@
+{
+  "schema_version": "skilltrust.rule/0.1",
+  "rules": [
+    {
+      "id": "skilltrust.stt024.binary_in_text_path",
+      "version": "1.0.0",
+      "threat_id": "STT-024",
+      "title": "Non-text bytes under a text path",
+      "description": "A Markdown, script, configuration or text path whose bytes contain NUL or are not valid UTF-8.",
+      "signal": "format_anomaly",
+      "nature": "anomaly",
+      "severity": {
+        "default": "medium"
+      },
+      "scope": {
+        "file_kinds": [
+          "package"
+        ],
+        "regions": []
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt024.binary_in_text_path",
+        "params": {}
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Text-type path holds non-text bytes ({reason}).",
+      "false_positive_notes": "UTF-16 encoded text files."
+    },
+    {
+      "id": "skilltrust.stt024.nested_archive",
+      "version": "1.0.0",
+      "threat_id": "STT-024",
+      "title": "Nested archive",
+      "description": "An archive inside the package. Its content is not scanned: a coverage gap.",
+      "signal": "format_anomaly",
+      "nature": "anomaly",
+      "severity": {
+        "default": "medium"
+      },
+      "scope": {
+        "file_kinds": [
+          "package"
+        ],
+        "regions": []
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt024.intake_signal",
+        "params": {
+          "signal": "nested_archive"
+        }
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Nested archive: its content is not scanned.",
+      "false_positive_notes": "Packaged test data or release artifacts."
+    },
+    {
+      "id": "skilltrust.stt024.hardlink",
+      "version": "1.0.0",
+      "threat_id": "STT-024",
+      "title": "Hard-linked file",
+      "description": "A file with more than one hard link in a directory package.",
+      "signal": "format_anomaly",
+      "nature": "anomaly",
+      "severity": {
+        "default": "low"
+      },
+      "scope": {
+        "file_kinds": [
+          "package"
+        ],
+        "regions": []
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt024.intake_signal",
+        "params": {
+          "signal": "hardlink"
+        }
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Hard-linked file in a directory package.",
+      "false_positive_notes": "Deduplicating package managers."
+    },
+    {
+      "id": "skilltrust.stt024.non_nfc_name",
+      "version": "1.0.0",
+      "threat_id": "STT-024",
+      "title": "Non-NFC file name",
+      "description": "A file name that is not in Unicode NFC form.",
+      "signal": "format_anomaly",
+      "nature": "anomaly",
+      "severity": {
+        "default": "low"
+      },
+      "scope": {
+        "file_kinds": [
+          "package"
+        ],
+        "regions": []
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt024.intake_signal",
+        "params": {
+          "signal": "non_nfc_name"
+        }
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "File name is not in Unicode NFC form.",
+      "false_positive_notes": "Archives created on systems that store NFD names."
+    }
+  ]
+}

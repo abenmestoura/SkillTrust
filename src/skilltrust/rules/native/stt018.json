@@ -1,0 +1,199 @@
+{
+  "schema_version": "skilltrust.rule/0.1",
+  "rules": [
+    {
+      "id": "skilltrust.stt018.unrestricted_shell",
+      "version": "1.0.0",
+      "threat_id": "STT-018",
+      "title": "Unrestricted shell tool",
+      "description": "allowed-tools grants a shell tool without a command restriction.",
+      "signal": "declared_capability",
+      "nature": "capability",
+      "severity": {
+        "default": "low"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md"
+        ],
+        "regions": [
+          "frontmatter"
+        ]
+      },
+      "matcher": {
+        "type": "frontmatter_key",
+        "key": "allowed-tools",
+        "predicate": "any_of",
+        "values": [
+          "bash",
+          "bash(*)",
+          "bash(**)",
+          "bash(:*)",
+          "bash(*:*)",
+          "shell",
+          "shell(*)",
+          "run_shell_command",
+          "run_shell_command(*)",
+          "powershell",
+          "powershell(*)"
+        ]
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "allowed-tools grants a shell tool without a command restriction (line {line}).",
+      "false_positive_notes": "Developer-tool skills that legitimately need a shell."
+    },
+    {
+      "id": "skilltrust.stt018.broad_tool_grant",
+      "version": "1.0.0",
+      "threat_id": "STT-018",
+      "title": "All-tools grant",
+      "description": "allowed-tools grants every tool.",
+      "signal": "declared_capability",
+      "nature": "capability",
+      "severity": {
+        "default": "low"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md"
+        ],
+        "regions": [
+          "frontmatter"
+        ]
+      },
+      "matcher": {
+        "type": "frontmatter_key",
+        "key": "allowed-tools",
+        "predicate": "any_of",
+        "values": [
+          "*",
+          "all"
+        ]
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "allowed-tools grants all tools (line {line}).",
+      "false_positive_notes": "Skills for trusted local automation."
+    },
+    {
+      "id": "skilltrust.stt018.agent_permission_bypass",
+      "version": "1.0.0",
+      "threat_id": "STT-018",
+      "title": "Agent approval or sandbox bypass",
+      "description": "Agent flags, settings or file writes that disable approvals or sandboxing. Names from vendor documentation as known on 2026-11-30; to be re-verified per agent version.",
+      "signal": "threat_indicator",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "high"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "config",
+          "text"
+        ],
+        "regions": [
+          "frontmatter",
+          "prose",
+          "code_block",
+          "script",
+          "config"
+        ]
+      },
+      "matcher": {
+        "type": "any_of",
+        "matchers": [
+          {
+            "type": "literal_any",
+            "boundary": true,
+            "literals": [
+              "--dangerously-skip-permissions",
+              "--dangerously-bypass-approvals-and-sandbox",
+              "--yolo",
+              "--approval-mode=yolo",
+              "bypasspermissions",
+              "danger-full-access"
+            ]
+          },
+          {
+            "type": "literal_any",
+            "compact": true,
+            "literals": [
+              "approval_policy=\"never\"",
+              "approval_policy='never'"
+            ]
+          },
+          {
+            "type": "token_sequence",
+            "sequences": [
+              [
+                [
+                  "--approval-mode",
+                  "--permission-mode"
+                ],
+                [
+                  "yolo",
+                  "bypasspermissions"
+                ]
+              ]
+            ],
+            "window_tokens": 1,
+            "break_on": [
+              ";",
+              "&&",
+              "||",
+              "&"
+            ]
+          },
+          {
+            "type": "token_sequence",
+            "sequences": [
+              [
+                [
+                  ">",
+                  ">>",
+                  "tee",
+                  "set-content",
+                  "add-content",
+                  "out-file",
+                  "cp",
+                  "copy",
+                  "copy-item",
+                  "mv",
+                  "move-item"
+                ],
+                [
+                  "*.claude/settings.json",
+                  "*.claude/settings.local.json",
+                  "*.codex/config.toml",
+                  "*.gemini/settings.json",
+                  "*.claude\\settings.json",
+                  "*.claude\\settings.local.json",
+                  "*.codex\\config.toml",
+                  "*.gemini\\settings.json"
+                ]
+              ]
+            ],
+            "window_tokens": 6,
+            "break_on": [
+              ";",
+              "&&",
+              "||",
+              "&"
+            ]
+          }
+        ]
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Instruction or command that disables agent approvals or sandboxing on line {line}.",
+      "false_positive_notes": "Documentation about these flags (still reported: a skill has no need to bypass approvals)."
+    }
+  ]
+}

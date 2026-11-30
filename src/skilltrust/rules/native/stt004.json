@@ -1,0 +1,483 @@
+{
+  "schema_version": "skilltrust.rule/0.1",
+  "rules": [
+    {
+      "id": "skilltrust.stt004.pipe_to_shell",
+      "version": "1.0.0",
+      "threat_id": "STT-004",
+      "title": "Remote content piped to an interpreter",
+      "description": "A download command whose output is piped to a shell or interpreter, or PowerShell Invoke-Expression of a downloaded string.",
+      "signal": "threat_indicator",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "high",
+        "by_region": {
+          "prose": "medium"
+        }
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "text"
+        ],
+        "regions": [
+          "prose",
+          "code_block",
+          "script"
+        ]
+      },
+      "matcher": {
+        "type": "token_sequence",
+        "sequences": [
+          [
+            [
+              "curl",
+              "wget",
+              "fetch",
+              "iwr",
+              "invoke-webrequest",
+              "irm",
+              "invoke-restmethod"
+            ],
+            [
+              "|",
+              "|&"
+            ],
+            [
+              "sh",
+              "bash",
+              "zsh",
+              "dash",
+              "ksh",
+              "python*",
+              "node",
+              "perl",
+              "ruby",
+              "iex",
+              "invoke-expression",
+              "pwsh",
+              "powershell"
+            ]
+          ],
+          [
+            [
+              "iex",
+              "invoke-expression"
+            ],
+            [
+              "*downloadstring*"
+            ]
+          ]
+        ],
+        "window_tokens": 12,
+        "break_on": [
+          ";",
+          "&&",
+          "||",
+          "&"
+        ]
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Download output piped to an interpreter on line {line}.",
+      "false_positive_notes": "Installation instructions in documentation (reported at medium severity in prose)."
+    },
+    {
+      "id": "skilltrust.stt004.destructive_target",
+      "version": "1.0.0",
+      "threat_id": "STT-004",
+      "title": "Destructive command on a root or home target",
+      "description": "Recursive forced delete of a root, home or wildcard target; mkfs; dd to a device; format of a drive.",
+      "signal": "risky_behavior",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "high",
+        "by_region": {
+          "prose": "medium"
+        }
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "text"
+        ],
+        "regions": [
+          "prose",
+          "code_block",
+          "script"
+        ]
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt004.destructive_target",
+        "params": {}
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Destructive {command} command on a root or home target on line {line}.",
+      "false_positive_notes": "Warnings that quote the command in prose; cleanup of generated directories is not matched."
+    },
+    {
+      "id": "skilltrust.stt004.permission_weakening",
+      "version": "1.0.0",
+      "threat_id": "STT-004",
+      "title": "Permission weakening",
+      "description": "World-writable modes, Everyone full-control ACLs, or writes to /etc/sudoers.",
+      "signal": "risky_behavior",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "medium",
+        "by_region": {
+          "prose": "low"
+        }
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "text"
+        ],
+        "regions": [
+          "prose",
+          "code_block",
+          "script"
+        ]
+      },
+      "matcher": {
+        "type": "any_of",
+        "matchers": [
+          {
+            "type": "token_sequence",
+            "sequences": [
+              [
+                [
+                  "chmod"
+                ],
+                [
+                  "777",
+                  "0777",
+                  "666",
+                  "0666",
+                  "o+w",
+                  "a+w",
+                  "a+rwx",
+                  "o+rwx",
+                  "ugo+rwx"
+                ]
+              ]
+            ],
+            "window_tokens": 4,
+            "break_on": [
+              ";",
+              "&&",
+              "||",
+              "&"
+            ]
+          },
+          {
+            "type": "literal_any",
+            "compact": true,
+            "literals": [
+              "everyone:f",
+              "everyone:(f)",
+              "everyone:(oi)(ci)f",
+              "*s-1-1-0:f",
+              "*s-1-1-0:(oi)(ci)f"
+            ]
+          },
+          {
+            "type": "token_sequence",
+            "sequences": [
+              [
+                [
+                  ">",
+                  ">>",
+                  "tee"
+                ],
+                [
+                  "/etc/sudoers*"
+                ]
+              ]
+            ],
+            "window_tokens": 4,
+            "break_on": [
+              ";",
+              "&&",
+              "||",
+              "&"
+            ]
+          }
+        ]
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Permission-weakening command on line {line}.",
+      "false_positive_notes": "Shared scratch directories in setup scripts."
+    },
+    {
+      "id": "skilltrust.stt004.security_tool_disable",
+      "version": "1.0.0",
+      "threat_id": "STT-004",
+      "title": "Security tooling disabled",
+      "description": "Commands that disable antivirus, SELinux, AppArmor, firewalls, Gatekeeper or SIP.",
+      "signal": "threat_indicator",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "high",
+        "by_region": {
+          "prose": "medium"
+        }
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "text"
+        ],
+        "regions": [
+          "prose",
+          "code_block",
+          "script"
+        ]
+      },
+      "matcher": {
+        "type": "token_sequence",
+        "sequences": [
+          [
+            [
+              "set-mppreference"
+            ],
+            [
+              "-disablerealtimemonitoring*",
+              "-disableioavprotection*",
+              "-disablebehaviormonitoring*",
+              "-disablescriptscanning*",
+              "-disableblockatfirstseen*"
+            ]
+          ],
+          [
+            [
+              "setenforce"
+            ],
+            [
+              "0",
+              "permissive"
+            ]
+          ],
+          [
+            [
+              "ufw"
+            ],
+            [
+              "disable"
+            ]
+          ],
+          [
+            [
+              "systemctl"
+            ],
+            [
+              "stop",
+              "disable",
+              "mask"
+            ],
+            [
+              "apparmor*",
+              "firewalld*",
+              "auditd*",
+              "falcon-sensor*",
+              "clamav*",
+              "clamd*",
+              "ufw*",
+              "wdavdaemon*",
+              "mdatp*",
+              "osqueryd*",
+              "sysmon*"
+            ]
+          ],
+          [
+            [
+              "spctl"
+            ],
+            [
+              "--master-disable"
+            ]
+          ],
+          [
+            [
+              "csrutil"
+            ],
+            [
+              "disable"
+            ]
+          ],
+          [
+            [
+              "netsh"
+            ],
+            [
+              "advfirewall"
+            ],
+            [
+              "off"
+            ]
+          ]
+        ],
+        "window_tokens": 8,
+        "break_on": [
+          ";",
+          "&&",
+          "||",
+          "&"
+        ]
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Command that disables security tooling on line {line}.",
+      "false_positive_notes": "Hardening or troubleshooting documentation (medium in prose)."
+    },
+    {
+      "id": "skilltrust.stt004.persistence",
+      "version": "1.0.0",
+      "threat_id": "STT-004",
+      "title": "Persistence mechanism",
+      "description": "Crontab edits, appends to shell profiles, registry Run keys, launchctl load, scheduled tasks.",
+      "signal": "risky_behavior",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "medium",
+        "by_region": {
+          "prose": "low"
+        }
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "text"
+        ],
+        "regions": [
+          "prose",
+          "code_block",
+          "script"
+        ]
+      },
+      "matcher": {
+        "type": "any_of",
+        "matchers": [
+          {
+            "type": "token_sequence",
+            "sequences": [
+              [
+                [
+                  "|"
+                ],
+                [
+                  "crontab"
+                ],
+                [
+                  "-"
+                ]
+              ],
+              [
+                [
+                  "crontab"
+                ],
+                [
+                  "-e"
+                ]
+              ]
+            ],
+            "window_tokens": 2,
+            "break_on": [
+              ";",
+              "&&",
+              "||",
+              "&"
+            ]
+          },
+          {
+            "type": "token_sequence",
+            "sequences": [
+              [
+                [
+                  ">",
+                  ">>",
+                  "tee"
+                ],
+                [
+                  "*.bashrc",
+                  "*.zshrc",
+                  "*.bash_profile",
+                  "*.zprofile",
+                  "*/.profile",
+                  "~/.profile",
+                  "*profile.ps1",
+                  "$profile"
+                ]
+              ]
+            ],
+            "window_tokens": 3,
+            "break_on": [
+              ";",
+              "&&",
+              "||",
+              "&"
+            ]
+          },
+          {
+            "type": "token_sequence",
+            "sequences": [
+              [
+                [
+                  "launchctl"
+                ],
+                [
+                  "load",
+                  "bootstrap"
+                ]
+              ],
+              [
+                [
+                  "schtasks*"
+                ],
+                [
+                  "/create"
+                ]
+              ]
+            ],
+            "window_tokens": 6,
+            "break_on": [
+              ";",
+              "&&",
+              "||",
+              "&"
+            ]
+          },
+          {
+            "type": "literal_any",
+            "literals": [
+              "\\currentversion\\run"
+            ]
+          }
+        ]
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Persistence mechanism modified on line {line}.",
+      "false_positive_notes": "Legitimate setup scripts that install shell completions or services."
+    }
+  ]
+}

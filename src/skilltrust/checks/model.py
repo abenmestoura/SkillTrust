@@ -70,6 +70,15 @@ class CheckSpec:
     na_rules: tuple[NaRule, ...] = ()
 
 
+class CheckIncomplete(RuntimeError):
+    """A check stopped before covering its whole input (a bound was reached).
+    The planner reports it as ERROR, so coverage becomes INCOMPLETE."""
+
+    def __init__(self, code: str) -> None:
+        self.code = code
+        super().__init__(code)
+
+
 class PolicyError(ValueError):
     """The policy cannot be used with this tool version (usage error, exit 2)."""
 
@@ -95,6 +104,7 @@ def make_evidence(
     nature: str,
     severity: str,
     rationale: str,
+    rule_digest: str | None = None,
 ) -> dict[str, Any]:
     """Build schema-shaped native evidence with a deterministic id.
 
@@ -104,7 +114,7 @@ def make_evidence(
         "file_sha256": file_sha256,
         "path": path,
         "span": None if span is None else {"start_line": span[0], "end_line": span[1]},
-        "source": {**NATIVE_SOURCE, "rule_id": rule_id, "rule_digest": None},
+        "source": {**NATIVE_SOURCE, "rule_id": rule_id, "rule_digest": rule_digest},
         "threat_id": threat_id,
         "family": family,
         "nature": nature,

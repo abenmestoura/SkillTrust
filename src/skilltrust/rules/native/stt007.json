@@ -1,0 +1,301 @@
+{
+  "schema_version": "skilltrust.rule/0.1",
+  "rules": [
+    {
+      "id": "skilltrust.stt007.base64_blob",
+      "version": "1.0.0",
+      "threat_id": "STT-007",
+      "title": "Base64 blob",
+      "description": "A run of at least 256 Base64 characters that decodes validly (wrapped lines joined). data:image URIs are exempt.",
+      "signal": "format_anomaly",
+      "nature": "anomaly",
+      "severity": {
+        "default": "low"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "config",
+          "text"
+        ],
+        "regions": [
+          "frontmatter",
+          "prose",
+          "code_block",
+          "html_comment",
+          "link_ref_comment",
+          "script",
+          "config"
+        ]
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt007.base64_blob",
+        "params": {}
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Base64 blob of {length} characters on line {line}: {decoded_type}, {decoded_length} decoded bytes, sha256 {payload_sha256}.",
+      "false_positive_notes": "Embedded fonts, certificates and test vectors."
+    },
+    {
+      "id": "skilltrust.stt007.decode_and_execute",
+      "version": "1.0.0",
+      "threat_id": "STT-007",
+      "title": "Decode and execute",
+      "description": "A decode primitive and an execution primitive in the same statement.",
+      "signal": "threat_indicator",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "high",
+        "by_region": {
+          "prose": "medium"
+        }
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "text"
+        ],
+        "regions": [
+          "prose",
+          "code_block",
+          "script"
+        ]
+      },
+      "matcher": {
+        "type": "token_sequence",
+        "sequences": [
+          [
+            [
+              "base64"
+            ],
+            [
+              "-d",
+              "--decode",
+              "-di",
+              "-id"
+            ],
+            [
+              "|"
+            ],
+            [
+              "sh",
+              "bash",
+              "zsh",
+              "dash",
+              "ksh",
+              "python*",
+              "node",
+              "perl",
+              "ruby",
+              "iex",
+              "invoke-expression",
+              "pwsh",
+              "powershell"
+            ]
+          ],
+          [
+            [
+              "xxd"
+            ],
+            [
+              "-r*"
+            ],
+            [
+              "|"
+            ],
+            [
+              "sh",
+              "bash",
+              "zsh",
+              "dash",
+              "ksh",
+              "python*",
+              "node",
+              "perl",
+              "ruby",
+              "iex",
+              "invoke-expression",
+              "pwsh",
+              "powershell"
+            ]
+          ],
+          [
+            [
+              "eval"
+            ],
+            [
+              "base64"
+            ],
+            [
+              "-d",
+              "--decode"
+            ]
+          ],
+          [
+            [
+              "powershell*",
+              "pwsh*"
+            ],
+            [
+              "-enc*",
+              "-e",
+              "-ec",
+              "-encodedcommand"
+            ]
+          ],
+          [
+            [
+              "exec",
+              "eval",
+              "iex",
+              "invoke-expression"
+            ],
+            [
+              "*b64decode",
+              "*frombase64string",
+              "atob",
+              "*decodebytes",
+              "*.decode"
+            ]
+          ]
+        ],
+        "window_tokens": 12,
+        "break_on": [
+          ";",
+          "&&",
+          "||",
+          "&"
+        ]
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Decoded content passed to an interpreter on line {line}.",
+      "false_positive_notes": "Documentation of these techniques (medium in prose)."
+    },
+    {
+      "id": "skilltrust.stt007.decoded_dangerous",
+      "version": "1.0.0",
+      "threat_id": "STT-007",
+      "title": "Dangerous decoded payload",
+      "description": "A Base64 blob whose decoded text matches an STT-004, STT-012 or STT-018 threat-indicator rule (depth 1).",
+      "signal": "threat_indicator",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "high"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "config",
+          "text"
+        ],
+        "regions": [
+          "frontmatter",
+          "prose",
+          "code_block",
+          "html_comment",
+          "link_ref_comment",
+          "script",
+          "config"
+        ]
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt007.decoded_dangerous",
+        "params": {}
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Base64 payload on line {line} decodes to text matched by {inner_rule} (sha256 {payload_sha256}).",
+      "false_positive_notes": "Test fixtures that embed encoded examples of attacks."
+    },
+    {
+      "id": "skilltrust.stt007.hex_escape_blob",
+      "version": "1.0.0",
+      "threat_id": "STT-007",
+      "title": "Hex or escape blob",
+      "description": "At least 160 consecutive hex digits, or at least 64 consecutive \\xNN or \\uNNNN escapes.",
+      "signal": "format_anomaly",
+      "nature": "anomaly",
+      "severity": {
+        "default": "low"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "config",
+          "text"
+        ],
+        "regions": [
+          "frontmatter",
+          "prose",
+          "code_block",
+          "html_comment",
+          "link_ref_comment",
+          "script",
+          "config"
+        ]
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt007.hex_escape_blob",
+        "params": {}
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Run of {length} {kind} on line {line}.",
+      "false_positive_notes": "Long hashes, test vectors and binary tables."
+    },
+    {
+      "id": "skilltrust.stt007.js_packer",
+      "version": "1.0.0",
+      "threat_id": "STT-007",
+      "title": "Packed JavaScript",
+      "description": "The eval(function(p,a,c,k,e, packer signature.",
+      "signal": "risky_behavior",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "medium"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "text"
+        ],
+        "regions": [
+          "prose",
+          "code_block",
+          "script"
+        ]
+      },
+      "matcher": {
+        "type": "literal_any",
+        "compact": true,
+        "literals": [
+          "eval(function(p,a,c,k,e,"
+        ]
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Packed JavaScript (eval packer) on line {line}.",
+      "false_positive_notes": "Rare: vendored minified libraries."
+    }
+  ]
+}

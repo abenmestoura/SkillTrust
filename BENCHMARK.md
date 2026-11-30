@@ -40,3 +40,9 @@
 - Blinded rubric; tokens and latency measured.
 
 Never fabricate results.
+
+## Token efficiency benchmark (L3, M7)
+- Follows the functional evaluation design above, with isolation (TOKEN_EFFICIENCY_ENGINE.md §5, §8).
+- Reports all token types, duration, success rate, blinded quality, and cost per successful task, with intervals.
+- Records model, agent version, configuration, scenario, methodology version and number of runs with every result.
+- L2 estimates are never mixed with L3 measurements in a table or chart without explicit labels.

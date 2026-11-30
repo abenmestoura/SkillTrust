@@ -77,7 +77,7 @@ def test_expected_schema_set():
     assert set(SCHEMAS) == {
         "common.schema.json", "evidence.schema.json", "finding.schema.json",
         "check.schema.json", "manifest.schema.json", "policy.schema.json",
-        "report.schema.json",
+        "report.schema.json", "rule.schema.json",
     }
 
 

@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.skilltrust.invalid/v0.2/rule.schema.json",
+  "title": "SkillTrust native rule file v0.1",
+  "description": "A file of native static rules shipped inside the skilltrust package (RULES.md, ADR-029). Never loaded from a scanned target.",
+  "type": "object",
+  "properties": {
+    "schema_version": {"const": "skilltrust.rule/0.1"},
+    "rules": {"type": "array", "minItems": 1, "maxItems": 512, "items": {"$ref": "#/$defs/rule"}}
+  },
+  "required": ["schema_version", "rules"],
+  "additionalProperties": false,
+  "$defs": {
+    "token_alt": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^(?!.*\\n)(?!\\*$).+$"},
+    "alternatives": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"$ref": "#/$defs/token_alt"}},
+    "region": {"enum": ["frontmatter", "prose", "code_block", "html_comment", "link_ref_comment", "script", "config"]},
+    "line_matcher": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {"const": "literal_any"},
+            "literals": {"type": "array", "minItems": 1, "maxItems": 64,
+                         "items": {"type": "string", "minLength": 1, "maxLength": 128}},
+            "boundary": {"type": "boolean"},
+            "compact": {"type": "boolean"}
+          },
+          "required": ["type", "literals"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {"const": "token_sequence"},
+            "sequences": {"type": "array", "minItems": 1, "maxItems": 64,
+                          "items": {"type": "array", "minItems": 1, "maxItems": 8,
+                                    "items": {"$ref": "#/$defs/alternatives"}}},
+            "window_tokens": {"type": "integer", "minimum": 1, "maximum": 32},
+            "break_on": {"type": "array", "maxItems": 16, "items": {"type": "string", "minLength": 1, "maxLength": 8}}
+          },
+          "required": ["type", "sequences"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {"const": "codepoint_set"},
+            "ranges": {"type": "array", "minItems": 1, "maxItems": 64,
+                       "items": {"type": "string", "pattern": "^(?!.*\\n)[0-9A-F]{4,6}(-[0-9A-F]{4,6})?$"}}
+          },
+          "required": ["type", "ranges"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {"const": "any_of"},
+            "matchers": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"$ref": "#/$defs/line_matcher"}}
+          },
+          "required": ["type", "matchers"],
+          "additionalProperties": false
+        },
+        {"$ref": "#/$defs/function_matcher"}
+      ]
+    },
+    "function_matcher": {
+      "type": "object",
+      "properties": {
+        "type": {"const": "function"},
+        "name": {"type": "string", "pattern": "^(?!.*\\n)stt[0-9]{3}\\.[a-z0-9_]{1,64}$"},
+        "params": {"type": "object"}
+      },
+      "required": ["type", "name"],
+      "additionalProperties": false
+    },
+    "frontmatter_matcher": {
+      "type": "object",
+      "properties": {
+        "type": {"const": "frontmatter_key"},
+        "key": {"type": "string", "minLength": 1, "maxLength": 64},
+        "predicate": {"enum": ["present", "equals", "contains_token", "any_of"]},
+        "values": {"type": "array", "maxItems": 64, "items": {"type": "string", "maxLength": 128}}
+      },
+      "required": ["type", "key", "predicate"],
+      "additionalProperties": false
+    },
+    "rule": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "pattern": "^(?!.*\\n)skilltrust\\.stt[0-9]{3}\\.[a-z0-9_]{1,64}$"},
+        "version": {"type": "string", "pattern": "^(?!.*\\n)[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "threat_id": {"enum": ["STT-004", "STT-007", "STT-012", "STT-018", "STT-021", "STT-024"]},
+        "title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "description": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "signal": {"enum": ["format_anomaly", "declared_capability", "risky_behavior", "threat_indicator"]},
+        "nature": {"enum": ["anomaly", "capability", "suspicious_intent"]},
+        "severity": {
+          "type": "object",
+          "properties": {
+            "default": {"$ref": "common.schema.json#/$defs/severity"},
+            "by_region": {
+              "type": "object",
+              "propertyNames": {"$ref": "#/$defs/region"},
+              "additionalProperties": {"$ref": "common.schema.json#/$defs/severity"}
+            }
+          },
+          "required": ["default"],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "file_kinds": {"type": "array", "minItems": 1, "uniqueItems": true,
+                           "items": {"enum": ["skill_md", "markdown", "script", "config", "text", "package"]}},
+            "regions": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/region"}}
+          },
+          "required": ["file_kinds", "regions"],
+          "additionalProperties": false
+        },
+        "matcher": {"oneOf": [{"$ref": "#/$defs/line_matcher"}, {"$ref": "#/$defs/frontmatter_matcher"}]},
+        "limits": {
+          "type": "object",
+          "properties": {"max_matches_per_file": {"type": "integer", "minimum": 1, "maximum": 20}},
+          "additionalProperties": false
+        },
+        "rationale_template": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "^(?!.*\\n)[ -~]+$"},
+        "false_positive_notes": {"type": "string", "minLength": 1, "maxLength": 1000}
+      },
+      "required": ["id", "version", "threat_id", "title", "description", "signal", "nature", "severity", "scope",
+                   "matcher", "rationale_template", "false_positive_notes"],
+      "additionalProperties": false,
+      "allOf": [
+        {"if": {"properties": {"signal": {"const": "format_anomaly"}}}, "then": {"properties": {"nature": {"const": "anomaly"}}}},
+        {"if": {"properties": {"signal": {"const": "declared_capability"}}}, "then": {"properties": {"nature": {"const": "capability"}}}},
+        {"if": {"properties": {"signal": {"enum": ["risky_behavior", "threat_indicator"]}}}, "then": {"properties": {"nature": {"const": "suspicious_intent"}}}}
+      ]
+    }
+  }
+}

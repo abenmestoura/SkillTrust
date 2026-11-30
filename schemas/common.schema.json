@@ -82,7 +82,8 @@
       "additionalProperties": false
     },
     "nature": {
-      "enum": ["capability", "suspicious_intent", "violation"]
+      "description": "Ordered anomaly < capability < suspicious_intent < violation (ADR-027).",
+      "enum": ["anomaly", "capability", "suspicious_intent", "violation"]
     },
     "record": {
       "description": "Confirmation or refutation record: documented method and a reference to reproducible material.",

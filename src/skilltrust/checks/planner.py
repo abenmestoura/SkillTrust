@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, Iterable
 
 from .builtin import BUILTIN_CHECKS, EnvironmentFailure
-from .model import NATIVE_SOURCE, STAGES, CheckContext, CheckOutcome, CheckSpec, PolicyError
+from .model import NATIVE_SOURCE, STAGES, CheckContext, CheckIncomplete, CheckOutcome, CheckSpec, PolicyError
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,7 +33,11 @@ class PlanResult:
 
 
 def full_catalog(extra: Iterable[CheckSpec] = ()) -> tuple[CheckSpec, ...]:
-    catalog = tuple(BUILTIN_CHECKS) + tuple(extra)
+    # Imported here so that loading the rules package never imports the planner
+    # first; an invalid shipped ruleset fails before any check runs (ADR-029).
+    from .native import NATIVE_CHECKS
+
+    catalog = tuple(BUILTIN_CHECKS) + tuple(NATIVE_CHECKS) + tuple(extra)
     ids = [spec.id for spec in catalog]
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate check id in catalog")
@@ -127,6 +131,9 @@ def run_checks(
             outcome = spec.run(ctx)
         except EnvironmentFailure as exc:
             results.append(_result(spec, required, "ERROR", f"Environment failure: {exc}."))
+            continue
+        except CheckIncomplete as exc:
+            results.append(_result(spec, required, "ERROR", f"Analysis incomplete: {exc.code}."))
             continue
         except Exception as exc:  # fail closed (ARCHITECTURE: missing results are errors)
             results.append(_result(spec, required, "ERROR", f"Check raised {type(exc).__name__}."))

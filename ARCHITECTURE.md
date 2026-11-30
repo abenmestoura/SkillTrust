@@ -31,3 +31,16 @@ The core is pure and deterministic: no clock, network or environment access. Tim
 - No submodule recursion, hooks, LFS filters or credential forwarding.
 - Validate redirects and bound downloads.
 - Offline mode forbids all network access.
+
+## Token efficiency engine (proposed, not implemented)
+- Separate module reading the same immutable snapshot and manifest; no re-read of the target, no network, no execution (L1, L2).
+- Output goes to a separate `token_efficiency` report section; it is never an input to STEA, policy or the verdict.
+- Agent profiles, tokenizer descriptors and price tables are versioned data files, not code.
+- L3 runs in an isolated runner (M7), outside the core process.
+- Details: TOKEN_EFFICIENCY_ENGINE.md.
+
+## Native rule engine (ST-007)
+- `src/skilltrust/rules/`: text views and region scanner, declarative matchers, rule functions per category, engine, append-only lock (ADR-029).
+- Rules ship in the package and are never loaded from the target. The engine uses no regular expressions (ADR-028).
+- `src/skilltrust/checks/native.py`: one check per category (`skilltrust.native.stt0xx`), added to the default catalog; each requires the SKILL.md stage.
+- Details: RULES.md.

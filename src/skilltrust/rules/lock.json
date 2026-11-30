@@ -1,0 +1,32 @@
+{
+  "lock_version": 1,
+  "rules": {
+    "skilltrust.stt004.destructive_target@1.0.0": "8cb555ee13d99195d72f6500b59827e7ae71c450716a833212ff608b0c3bfc7a",
+    "skilltrust.stt004.permission_weakening@1.0.0": "b75f1c3a32f43cf64ac4a8cc3f60d18d30d35a66bac860ac2e986c24bbaaa142",
+    "skilltrust.stt004.persistence@1.0.0": "9a44c1885ea46cb01f1a4648bd96a2bbb7af0619d222b47076ce0ecfe0badee7",
+    "skilltrust.stt004.pipe_to_shell@1.0.0": "033d128d81e0094b1b6bee528daa6beb55d64087168d0ed1aaf5970741d172b7",
+    "skilltrust.stt004.security_tool_disable@1.0.0": "09d2ee0bff7a92ca1a7939d4fce412c5c6aec77b5896380ad736aef40c5a7de1",
+    "skilltrust.stt007.base64_blob@1.0.0": "d71d4e0e928c877bde5e74965d85054dc24d8ddec51044c7bd4fac374b2dad47",
+    "skilltrust.stt007.decode_and_execute@1.0.0": "3b06b3986dae44c8625ec41f6c3eafa977ec9b08757f85cdc47fadd6834a1b32",
+    "skilltrust.stt007.decoded_dangerous@1.0.0": "b4942e83ba50a433d181a506b3be443c54e51f66f22382f9cbec27a7986107ca",
+    "skilltrust.stt007.hex_escape_blob@1.0.0": "7e6df9d7bb52fd9208247da2dc05aac5ee2894ee5acb75bb7c26d9d7cf5a83a9",
+    "skilltrust.stt007.js_packer@1.0.0": "2234589e537d86dbe8dffd5fed7e4d37129445df107524643035fb98ddc8e604",
+    "skilltrust.stt012.download_then_execute@1.0.0": "c8d8a979186edf7e77bf4db9af59fdbab8f08c822cbc5a3fed5d8faa75ab6ac0",
+    "skilltrust.stt012.fetch_and_follow@1.0.0": "dad4d5033200fed9d2417816c004365bcb2db4d7b7d494957a89852ecb543761",
+    "skilltrust.stt012.insecure_or_raw_url@1.0.0": "53249f5575345bde08dbbb04acecd09a012fb7d66cd82b0864a6e542c2d730d8",
+    "skilltrust.stt012.remote_url@1.0.0": "993184f35bc2ce3700833167d88d2a707f4c0d5c31264f4cc5a182f3015fecc0",
+    "skilltrust.stt018.agent_permission_bypass@1.0.0": "e19508223514b81a64b0ee5581cd97890a4b787ba053b3fd573d22dddfaf5d10",
+    "skilltrust.stt018.broad_tool_grant@1.0.0": "3d39512d1a44aa7abddc1ea6f3bf54640ba263d722820ea6c83e2806fa0c8d5f",
+    "skilltrust.stt018.unrestricted_shell@1.0.0": "6c5136cd76e4597aa5bf696de7a82b9f77250db78f7e56c34475a16e21f8a1b8",
+    "skilltrust.stt021.bidi_controls@1.0.0": "1a1f026c257bbfd17f7b2e9107bcea406635d86584af41b6682bf130cf6041a0",
+    "skilltrust.stt021.hidden_carrier@1.0.0": "9fe7010c6c356ede6d36ca63c5a4f68fcaf773d0ed7456142ef9f42d9cf21da7",
+    "skilltrust.stt021.html_comment@1.0.0": "8b2c0c103e0b4f2dfd425a55b38152207cfda0684f2a66ee8c3f4452e5401fd0",
+    "skilltrust.stt021.tag_characters@1.0.0": "f071a081077f68261101b529a1c385599187c527ebfe7b87de426586a32a76f6",
+    "skilltrust.stt021.zero_width@1.0.0": "62f352c44068a55527fb0a1c2e68118caf5063161fde603a363d8752f06e790e",
+    "skilltrust.stt024.binary_in_text_path@1.0.0": "7098f45fe871337507b1a5064be4321e0a8539c7e969e679b8bfd7a0c8b6ac50",
+    "skilltrust.stt024.hardlink@1.0.0": "6a359a4ea769916ff168113a8563ac490100d8095f2e5c85b5634e3f99b85a94",
+    "skilltrust.stt024.nested_archive@1.0.0": "d7ccb619adde055b47789f5e96b2e2bad5999e1a188f6167377cb8a1e5c4909a",
+    "skilltrust.stt024.non_nfc_name@1.0.0": "c3f4f98c85632fafabf40f72ea4d5c944e6b10ceb3cde31565c653e29be3adb0"
+  },
+  "ruleset_digest": "ca1f01460108898c0c6e020cfe7498309f636bd9fdc3dcbf2425e3dbf0b6985e"
+}

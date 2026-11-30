@@ -140,3 +140,19 @@ Owner validation of decisions D1–D12 from the M0 independent review: 2026-11-3
 - Decision: A policy whose `required_checks` names a check unknown to this tool version is rejected before scanning (usage error, exit 2 per ADR-016), so no report is produced with a required check silently missing. An empty `required_checks` is rejected the same way (P6).
 - Consequences: A policy written for a newer tool fails on an older one.
 
+## ADR-027 — `anomaly` evidence nature
+- Date: 2026-11-30 · Status: **accepted** (owner, ST-007 go)
+- Decision: The `nature` enum gains `anomaly`, ordered `anomaly < capability < suspicious_intent < violation`. Native rules declare a signal class that fixes their nature: `format_anomaly` → `anomaly`, `declared_capability` → `capability`, `risky_behavior` and `threat_indicator` → `suspicious_intent`. Static rules never emit `violation`.
+- Consequences: Format anomalies (HTML comments, Base64 blobs, non-NFC names) are no longer mislabeled as capabilities. Reports from v0.2 producers stay valid.
+
+## ADR-028 — Native rule engine runs in-process and uses no regular expressions
+- Date: 2026-11-30 · Status: **accepted** (owner, ST-007 go)
+- Decision: ST-007 runs the native rule engine in the scanner process. The engine (`src/skilltrust/rules/`) uses no regular expressions: matching is done by `str.find`, set membership and single-pass scanners whose cost is bounded by the input limits. A test fails if any module of the rules package imports `re`. A child-process runner with a hard timeout is added with the adapter runner (ST-011).
+- Rejected alternatives: a linted regex subset with possessive quantifiers (reduces but does not prove the absence of backtracking); a linear regex engine binding (native dependency).
+- Consequences: Python's `re` cannot hang a scan from the rules engine. A running check still cannot be preempted in-process; this is accepted until ST-011.
+
+## ADR-029 — Native rule format, lock and default blocking stance
+- Date: 2026-11-30 · Status: **accepted** (owner, ST-007 go)
+- Decision: Native rules are JSON objects validated by `schemas/rule.schema.json`, shipped in the package (`src/skilltrust/rules/native/`) and never loaded from the target, working directory, environment or network. Matcher types are a closed set (`literal_any`, `token_sequence`, `codepoint_set`, `frontmatter_key`, `any_of`, `function`); functions come from a registry shipped in the package. `rule_digest = sha256(JCS(rule))`, extended with the SHA-256 of the function module's source bytes for `function` matchers. An append-only lock (`src/skilltrust/rules/lock.json`) maps each `id@version` to its digest; a rule whose digest no longer matches its locked version fails loading, so any behavior change requires a version bump. No native static rule is in a default `block_rules` list before the M4 benchmark measures its false-positive rate.
+- Consequences: Severities are those of RULES.md §5.4; changing one is a version bump.
+

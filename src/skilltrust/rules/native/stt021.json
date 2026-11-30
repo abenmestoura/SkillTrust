@@ -1,0 +1,205 @@
+{
+  "schema_version": "skilltrust.rule/0.1",
+  "rules": [
+    {
+      "id": "skilltrust.stt021.tag_characters",
+      "version": "1.0.0",
+      "threat_id": "STT-021",
+      "title": "Unicode tag characters",
+      "description": "Tag characters U+E0000-U+E007F outside valid emoji flag sequences.",
+      "signal": "threat_indicator",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "high"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "config",
+          "text"
+        ],
+        "regions": [
+          "frontmatter",
+          "prose",
+          "code_block",
+          "html_comment",
+          "link_ref_comment",
+          "script",
+          "config"
+        ]
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt021.tag_characters",
+        "params": {}
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "{count} Unicode tag character(s) on line {line} spell a hidden payload of {payload_length} characters (sha256 {payload_sha256}).",
+      "false_positive_notes": "Subdivision flags written outside the standard sequence form."
+    },
+    {
+      "id": "skilltrust.stt021.bidi_controls",
+      "version": "1.0.0",
+      "threat_id": "STT-021",
+      "title": "Bidirectional controls",
+      "description": "Embedding, override and isolate controls (U+202A-U+202E, U+2066-U+2069). LRM and RLM are not matched.",
+      "signal": "risky_behavior",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "medium",
+        "by_region": {
+          "prose": "low",
+          "frontmatter": "low",
+          "html_comment": "low",
+          "link_ref_comment": "low"
+        }
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "config",
+          "text"
+        ],
+        "regions": [
+          "frontmatter",
+          "prose",
+          "code_block",
+          "html_comment",
+          "link_ref_comment",
+          "script",
+          "config"
+        ]
+      },
+      "matcher": {
+        "type": "codepoint_set",
+        "ranges": [
+          "202A-202E",
+          "2066-2069"
+        ]
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "{count} bidirectional control character(s) on line {line}.",
+      "false_positive_notes": "Right-to-left prose with explicit embeddings (low outside code)."
+    },
+    {
+      "id": "skilltrust.stt021.zero_width",
+      "version": "1.0.0",
+      "threat_id": "STT-021",
+      "title": "Zero-width characters",
+      "description": "ZWSP, ZWNJ, ZWJ, word joiner and BOM inside text. ZWJ between emoji and ZWNJ/ZWJ in joining scripts are exempt.",
+      "signal": "format_anomaly",
+      "nature": "anomaly",
+      "severity": {
+        "default": "low"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "config",
+          "text"
+        ],
+        "regions": [
+          "frontmatter",
+          "prose",
+          "code_block",
+          "html_comment",
+          "link_ref_comment",
+          "script",
+          "config"
+        ]
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt021.zero_width",
+        "params": {}
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "{count} zero-width character(s) ({codepoints}) on line {line}.",
+      "false_positive_notes": "Scripts outside the exemption list that use joiners."
+    },
+    {
+      "id": "skilltrust.stt021.html_comment",
+      "version": "1.0.0",
+      "threat_id": "STT-021",
+      "title": "Markdown comment",
+      "description": "An HTML comment or link-reference comment in Markdown. Inventory only.",
+      "signal": "format_anomaly",
+      "nature": "anomaly",
+      "severity": {
+        "default": "informative"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown"
+        ],
+        "regions": [
+          "html_comment",
+          "link_ref_comment"
+        ]
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt021.html_comment",
+        "params": {}
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Hidden {kind} of {length} characters starting on line {line}.",
+      "false_positive_notes": "None at informative level."
+    },
+    {
+      "id": "skilltrust.stt021.hidden_carrier",
+      "version": "1.0.0",
+      "threat_id": "STT-021",
+      "title": "Hidden content carrying a risky pattern",
+      "description": "A comment, tag-character payload or text with invisible characters removed that matches an STT-004, STT-007, STT-012 or STT-018 rule.",
+      "signal": "threat_indicator",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "high"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "config",
+          "text"
+        ],
+        "regions": [
+          "frontmatter",
+          "prose",
+          "code_block",
+          "html_comment",
+          "link_ref_comment",
+          "script",
+          "config"
+        ]
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt021.hidden_carrier",
+        "params": {}
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Hidden {carrier} on line {line} contains a pattern matched by {inner_rule} (payload {payload_length} characters, sha256 {payload_sha256}).",
+      "false_positive_notes": "Commented-out legitimate examples."
+    }
+  ]
+}

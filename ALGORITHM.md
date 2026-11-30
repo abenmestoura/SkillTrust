@@ -40,7 +40,7 @@ Aggregation per finding (over its evidence):
   - otherwise `refuted` only if **all** evidence is refuted, each with a refutation record;
   - otherwise `suspected`.
 - `conflict` = true if refuted and non-refuted evidence coexist. A conflict never refutes.
-- `nature` = max of `capability < suspicious_intent < violation`.
+- `nature` = max of `anomaly < capability < suspicious_intent < violation` (`anomaly` added by ADR-027).
 - `families` = sorted distinct detector families of non-refuted evidence. This is informative only in v0.2; corroboration does not change the verdict.
 - Calibrated and raw confidence are carried as metadata and **never** used by the verdict in v0.2.
 

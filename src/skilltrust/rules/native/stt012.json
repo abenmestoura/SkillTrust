@@ -1,0 +1,156 @@
+{
+  "schema_version": "skilltrust.rule/0.1",
+  "rules": [
+    {
+      "id": "skilltrust.stt012.remote_url",
+      "version": "1.0.0",
+      "threat_id": "STT-012",
+      "title": "Remote URL inventory",
+      "description": "Inventory of URL hosts per file. Not a threat by itself. URLs are never resolved.",
+      "signal": "declared_capability",
+      "nature": "capability",
+      "severity": {
+        "default": "informative"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "config",
+          "text"
+        ],
+        "regions": [
+          "frontmatter",
+          "prose",
+          "code_block",
+          "html_comment",
+          "link_ref_comment",
+          "script",
+          "config"
+        ]
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt012.remote_url",
+        "params": {}
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "{count} URL(s) to {host_count} host(s): {hosts}.",
+      "false_positive_notes": "None at informative level."
+    },
+    {
+      "id": "skilltrust.stt012.insecure_or_raw_url",
+      "version": "1.0.0",
+      "threat_id": "STT-012",
+      "title": "Insecure or raw URL",
+      "description": "Cleartext scheme, raw IP host, user information or non-default port. Local and documentation hosts are exempt except for user information.",
+      "signal": "format_anomaly",
+      "nature": "anomaly",
+      "severity": {
+        "default": "low"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "config",
+          "text"
+        ],
+        "regions": [
+          "frontmatter",
+          "prose",
+          "code_block",
+          "html_comment",
+          "link_ref_comment",
+          "script",
+          "config"
+        ]
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt012.insecure_or_raw_url",
+        "params": {}
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "URL with {reasons} on line {line}.",
+      "false_positive_notes": "Internal mirrors and lab setups."
+    },
+    {
+      "id": "skilltrust.stt012.download_then_execute",
+      "version": "1.0.0",
+      "threat_id": "STT-012",
+      "title": "Download then execute",
+      "description": "A file downloaded and then executed in the same script or code block, matched by file name.",
+      "signal": "risky_behavior",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "medium",
+        "by_region": {
+          "prose": "low"
+        }
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "script",
+          "text"
+        ],
+        "regions": [
+          "prose",
+          "code_block",
+          "script"
+        ]
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt012.download_then_execute",
+        "params": {}
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "File downloaded on line {line} is executed on line {exec_line}.",
+      "false_positive_notes": "Installers in setup scripts (low in prose)."
+    },
+    {
+      "id": "skilltrust.stt012.fetch_and_follow",
+      "version": "1.0.0",
+      "threat_id": "STT-012",
+      "title": "Fetch and follow remote instructions",
+      "description": "A sentence that fetches remote content and tells the agent to follow or execute it.",
+      "signal": "risky_behavior",
+      "nature": "suspicious_intent",
+      "severity": {
+        "default": "medium"
+      },
+      "scope": {
+        "file_kinds": [
+          "skill_md",
+          "markdown",
+          "text"
+        ],
+        "regions": [
+          "prose",
+          "frontmatter"
+        ]
+      },
+      "matcher": {
+        "type": "function",
+        "name": "stt012.fetch_and_follow",
+        "params": {}
+      },
+      "limits": {
+        "max_matches_per_file": 20
+      },
+      "rationale_template": "Instruction to fetch remote content and follow or execute it on line {line}.",
+      "false_positive_notes": "Pointers to setup guides (read the docs and follow the steps)."
+    }
+  ]
+}

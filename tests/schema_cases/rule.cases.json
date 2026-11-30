@@ -1,0 +1,214 @@
+{
+  "schema": "rule.schema.json",
+  "valid": [
+    {
+      "description": "token sequence rule",
+      "instance": {
+        "schema_version": "skilltrust.rule/0.1",
+        "rules": [
+          {
+            "id": "skilltrust.stt004.example_rule",
+            "version": "1.0.0",
+            "threat_id": "STT-004",
+            "title": "Example",
+            "description": "Example rule.",
+            "signal": "threat_indicator",
+            "nature": "suspicious_intent",
+            "severity": {
+              "default": "high",
+              "by_region": {
+                "prose": "medium"
+              }
+            },
+            "scope": {
+              "file_kinds": [
+                "script"
+              ],
+              "regions": [
+                "script"
+              ]
+            },
+            "matcher": {
+              "type": "token_sequence",
+              "sequences": [
+                [
+                  [
+                    "curl"
+                  ],
+                  [
+                    "|"
+                  ],
+                  [
+                    "sh"
+                  ]
+                ]
+              ],
+              "window_tokens": 8
+            },
+            "limits": {
+              "max_matches_per_file": 20
+            },
+            "rationale_template": "Example on line {line}.",
+            "false_positive_notes": "None."
+          }
+        ]
+      }
+    },
+    {
+      "description": "frontmatter rule",
+      "instance": {
+        "schema_version": "skilltrust.rule/0.1",
+        "rules": [
+          {
+            "id": "skilltrust.stt018.example_fm",
+            "version": "1.0.0",
+            "threat_id": "STT-018",
+            "title": "Example",
+            "description": "Example rule.",
+            "signal": "declared_capability",
+            "nature": "capability",
+            "severity": {
+              "default": "low"
+            },
+            "scope": {
+              "file_kinds": [
+                "skill_md"
+              ],
+              "regions": [
+                "frontmatter"
+              ]
+            },
+            "matcher": {
+              "type": "frontmatter_key",
+              "key": "allowed-tools",
+              "predicate": "any_of",
+              "values": [
+                "bash"
+              ]
+            },
+            "limits": {
+              "max_matches_per_file": 20
+            },
+            "rationale_template": "Example on line {line}.",
+            "false_positive_notes": "None."
+          }
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "description": "nature does not follow signal",
+      "expect": "const",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/rules/0/nature",
+          "capability"
+        ]
+      ]
+    },
+    {
+      "description": "regex matcher is not allowed",
+      "expect": "oneOf",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/rules/0/matcher",
+          {
+            "type": "regex",
+            "pattern": "a+"
+          }
+        ]
+      ]
+    },
+    {
+      "description": "unknown region",
+      "expect": "enum",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/rules/0/scope/regions",
+          [
+            "rendered"
+          ]
+        ]
+      ]
+    },
+    {
+      "description": "match limit above cap",
+      "expect": "maximum",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/rules/0/limits/max_matches_per_file",
+          21
+        ]
+      ]
+    },
+    {
+      "description": "window above cap",
+      "expect": "maximum",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/rules/0/matcher/window_tokens",
+          33
+        ]
+      ]
+    },
+    {
+      "description": "non-semantic version",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/rules/0/version",
+          "1.0"
+        ]
+      ]
+    },
+    {
+      "description": "violation is never a static nature",
+      "expect": "enum",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/rules/0/nature",
+          "violation"
+        ]
+      ]
+    },
+    {
+      "description": "bare wildcard token",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/rules/0/matcher/sequences/0/0/0",
+          "*"
+        ]
+      ]
+    },
+    {
+      "description": "unknown field",
+      "expect": "additionalProperties",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/rules/0/load_from",
+          "target"
+        ]
+      ]
+    }
+  ]
+}

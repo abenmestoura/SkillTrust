@@ -20,6 +20,10 @@ dev = ["jsonschema", "pytest"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+# Native rules and their lock ship inside the package (ADR-029).
+"skilltrust.rules" = ["native/*.json", "lock.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

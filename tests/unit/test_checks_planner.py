@@ -84,7 +84,8 @@ def test_valid_package_passes_structural_checks():
     checks = by_id(result)
     assert checks[CHECK_INTAKE]["status"] == "PASS"
     assert checks[CHECK_SKILL_MD]["status"] == "PASS"
-    assert all(c["required"] for c in result.checks)
+    assert {c["id"] for c in result.checks if c["required"]} == set(REQUIRED)
+    assert {c["status"] for c in result.checks} == {"PASS"}  # native checks included
     assert result.evidence == ()
 
 
