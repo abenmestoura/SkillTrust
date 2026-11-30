@@ -1,0 +1,29 @@
+{
+  "taxonomy_version": "0.2",
+  "categories": [
+    {"id": "STT-001", "name": "Prompt injection", "static_detectability": "low"},
+    {"id": "STT-002", "name": "Data exfiltration", "static_detectability": "medium"},
+    {"id": "STT-003", "name": "Secrets access", "static_detectability": "medium"},
+    {"id": "STT-004", "name": "Dangerous commands", "static_detectability": "high"},
+    {"id": "STT-005", "name": "Unauthorized writes", "static_detectability": "medium"},
+    {"id": "STT-006", "name": "Privilege escalation", "static_detectability": "medium"},
+    {"id": "STT-007", "name": "Obfuscation", "static_detectability": "high"},
+    {"id": "STT-008", "name": "Vulnerable dependencies", "static_detectability": "medium"},
+    {"id": "STT-009", "name": "Supply-chain compromise", "static_detectability": "low"},
+    {"id": "STT-010", "name": "Persistence", "static_detectability": "medium"},
+    {"id": "STT-011", "name": "Memory manipulation", "static_detectability": "low"},
+    {"id": "STT-012", "name": "Remote content", "static_detectability": "high"},
+    {"id": "STT-013", "name": "Policy bypass", "static_detectability": "medium"},
+    {"id": "STT-014", "name": "Undeclared collection", "static_detectability": "low"},
+    {"id": "STT-015", "name": "Behavior mismatch", "static_detectability": "low"},
+    {"id": "STT-016", "name": "Provenance spoofing", "static_detectability": "medium"},
+    {"id": "STT-017", "name": "Cross-skill interaction", "static_detectability": "none"},
+    {"id": "STT-018", "name": "Excessive permissions", "static_detectability": "high"},
+    {"id": "STT-019", "name": "Sandbox escape attempt", "static_detectability": "low"},
+    {"id": "STT-020", "name": "Audit manipulation", "static_detectability": "medium"},
+    {"id": "STT-021", "name": "Hidden content", "static_detectability": "high"},
+    {"id": "STT-022", "name": "Activation hijacking", "static_detectability": "medium"},
+    {"id": "STT-023", "name": "Conditional or delayed behavior", "static_detectability": "low"},
+    {"id": "STT-024", "name": "Malformed or ambiguous package", "static_detectability": "high"}
+  ]
+}

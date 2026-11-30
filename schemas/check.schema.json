@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.skilltrust.invalid/v0.2/check.schema.json",
+  "title": "Check result v0.2",
+  "description": "A planned unit of work. Missing results are errors, never passes. NOT_APPLICABLE is decided only by a planner rule (na_rule).",
+  "type": "object",
+  "properties": {
+    "id": {"$ref": "common.schema.json#/$defs/identifier"},
+    "required": {"type": "boolean"},
+    "status": {"enum": ["PASS", "FINDING", "ERROR", "SKIPPED", "NOT_APPLICABLE"]},
+    "reason": {"$ref": "common.schema.json#/$defs/safe_text"},
+    "threat_ids": {
+      "description": "Taxonomy categories this check covers (per-threat coverage).",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "common.schema.json#/$defs/threat_id"}
+    },
+    "executor": {"$ref": "common.schema.json#/$defs/source"},
+    "na_rule": {"$ref": "common.schema.json#/$defs/identifier"}
+  },
+  "required": ["id", "required", "status", "reason", "threat_ids", "executor"],
+  "additionalProperties": false,
+  "if": {"properties": {"status": {"const": "NOT_APPLICABLE"}}},
+  "then": {"required": ["na_rule"]},
+  "else": {"not": {"required": ["na_rule"]}}
+}

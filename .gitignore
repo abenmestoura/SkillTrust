@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local agent/IDE state
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# Never commit secrets or scan outputs containing target data
+.env
+*.pem
+*.key
+reports/

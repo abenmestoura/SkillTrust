@@ -1,0 +1,518 @@
+{
+  "schema": "evidence.schema.json",
+  "valid": [
+    {
+      "description": "minimal suspected native evidence",
+      "instance": {
+        "id": "ev:1111111111111111111111111111111111111111111111111111111111111111",
+        "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "scripts/install.sh",
+        "source": {
+          "kind": "native",
+          "name": "skilltrust",
+          "version": "0.0.0",
+          "rule_id": "net.pipe-to-shell",
+          "rule_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "threat_id": "STT-004",
+        "family": "native-shell",
+        "nature": "capability",
+        "severity": "high",
+        "status": "suspected",
+        "rationale": "Script pipes a remote download into a shell interpreter."
+      }
+    },
+    {
+      "description": "all optional fields",
+      "instance": {
+        "id": "ev:2222222222222222222222222222222222222222222222222222222222222222",
+        "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "scripts/install.sh",
+        "source": {
+          "kind": "native",
+          "name": "skilltrust",
+          "version": "0.0.0",
+          "rule_id": "net.pipe-to-shell",
+          "rule_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "threat_id": "STT-004",
+        "family": "native-shell",
+        "nature": "capability",
+        "severity": "high",
+        "status": "suspected",
+        "rationale": "Script pipes a remote download into a shell interpreter.",
+        "span": {
+          "start_line": 3,
+          "end_line": 4
+        },
+        "raw_score": {
+          "value": "0.83",
+          "scale": "adapter-native 0..1"
+        },
+        "calibrated_confidence_bps": null,
+        "excerpt": {
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "length_bytes": 42,
+          "text": null
+        },
+        "related": [
+          {
+            "evidence_id": "ev:1111111111111111111111111111111111111111111111111111111111111111",
+            "relation": "corroborates"
+          }
+        ]
+      }
+    },
+    {
+      "description": "confirmed with confirmation record",
+      "instance": {
+        "id": "ev:1111111111111111111111111111111111111111111111111111111111111111",
+        "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "scripts/install.sh",
+        "source": {
+          "kind": "native",
+          "name": "skilltrust",
+          "version": "0.0.0",
+          "rule_id": "net.pipe-to-shell",
+          "rule_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "threat_id": "STT-004",
+        "family": "native-shell",
+        "nature": "capability",
+        "severity": "high",
+        "status": "confirmed",
+        "rationale": "Script pipes a remote download into a shell interpreter.",
+        "confirmation": {
+          "method": "Manual review of pinned bytes",
+          "reference": "review-0001"
+        }
+      }
+    },
+    {
+      "description": "refuted with refutation record",
+      "instance": {
+        "id": "ev:1111111111111111111111111111111111111111111111111111111111111111",
+        "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "scripts/install.sh",
+        "source": {
+          "kind": "native",
+          "name": "skilltrust",
+          "version": "0.0.0",
+          "rule_id": "net.pipe-to-shell",
+          "rule_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "threat_id": "STT-004",
+        "family": "native-shell",
+        "nature": "capability",
+        "severity": "high",
+        "status": "refuted",
+        "rationale": "Script pipes a remote download into a shell interpreter.",
+        "refutation": {
+          "method": "URL is a documented local mirror",
+          "reference": "review-0002"
+        }
+      }
+    },
+    {
+      "description": "non-ASCII path and integer confidence",
+      "instance": {
+        "id": "ev:1111111111111111111111111111111111111111111111111111111111111111",
+        "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "docs/r\u00e9f\u00e9rence.md",
+        "source": {
+          "kind": "native",
+          "name": "skilltrust",
+          "version": "0.0.0",
+          "rule_id": "net.pipe-to-shell",
+          "rule_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "threat_id": "STT-021",
+        "family": "native-shell",
+        "nature": "suspicious_intent",
+        "severity": "medium",
+        "status": "suspected",
+        "rationale": "Script pipes a remote download into a shell interpreter.",
+        "calibrated_confidence_bps": 7500
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "description": "parent traversal",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "../etc/passwd"
+        ]
+      ]
+    },
+    {
+      "description": "nested parent traversal",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "a/../../b"
+        ]
+      ]
+    },
+    {
+      "description": "absolute POSIX path",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "/etc/passwd"
+        ]
+      ]
+    },
+    {
+      "description": "backslash separator",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "scripts\\run.sh"
+        ]
+      ]
+    },
+    {
+      "description": "Windows drive",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "C:/Windows/system32"
+        ]
+      ]
+    },
+    {
+      "description": "NTFS alternate data stream",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "SKILL.md:hidden"
+        ]
+      ]
+    },
+    {
+      "description": "empty segment",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "a//b"
+        ]
+      ]
+    },
+    {
+      "description": "trailing slash",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "scripts/"
+        ]
+      ]
+    },
+    {
+      "description": "dot segment",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "a/./b"
+        ]
+      ]
+    },
+    {
+      "description": "trailing newline accepted by naive $",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "SKILL.md\n"
+        ]
+      ]
+    },
+    {
+      "description": "bidi override in filename",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "evil\u202egnp.md"
+        ]
+      ]
+    },
+    {
+      "description": "NUL byte",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "a\u0000b"
+        ]
+      ]
+    },
+    {
+      "description": "ANSI escape in path",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          "\u001b[2Jx.md"
+        ]
+      ]
+    },
+    {
+      "description": "empty path",
+      "expect": "minLength",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/path",
+          ""
+        ]
+      ]
+    },
+    {
+      "description": "uppercase digest",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/file_sha256",
+          "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        ]
+      ]
+    },
+    {
+      "description": "digest with trailing newline",
+      "expect": "maxLength",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/file_sha256",
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+        ]
+      ]
+    },
+    {
+      "description": "old ST- threat namespace",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/threat_id",
+          "ST-001"
+        ]
+      ]
+    },
+    {
+      "description": "unknown severity",
+      "expect": "enum",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/severity",
+          "severe"
+        ]
+      ]
+    },
+    {
+      "description": "removed status corroborated",
+      "expect": "enum",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/status",
+          "corroborated"
+        ]
+      ]
+    },
+    {
+      "description": "confirmed without confirmation",
+      "expect": "required",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/status",
+          "confirmed"
+        ]
+      ]
+    },
+    {
+      "description": "confirmation on suspected evidence",
+      "expect": "not",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/confirmation",
+          {
+            "method": "m",
+            "reference": "r"
+          }
+        ]
+      ]
+    },
+    {
+      "description": "refuted without refutation",
+      "expect": "required",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/status",
+          "refuted"
+        ]
+      ]
+    },
+    {
+      "description": "float confidence",
+      "expect": "oneOf",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/calibrated_confidence_bps",
+          0.5
+        ]
+      ]
+    },
+    {
+      "description": "confidence above 10000",
+      "expect": "oneOf",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/calibrated_confidence_bps",
+          10001
+        ]
+      ]
+    },
+    {
+      "description": "legacy float confidence field",
+      "expect": "additionalProperties",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/confidence",
+          0.9
+        ]
+      ]
+    },
+    {
+      "description": "ANSI escape in rationale",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/rationale",
+          "ok \u001b[31mred"
+        ]
+      ]
+    },
+    {
+      "description": "excerpt text too long",
+      "expect": "oneOf",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/excerpt",
+          {
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "length_bytes": 201,
+            "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        ]
+      ]
+    },
+    {
+      "description": "malformed id",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/id",
+          "ev:xyz"
+        ]
+      ]
+    },
+    {
+      "description": "missing rationale",
+      "expect": "required",
+      "base": 0,
+      "patch": [
+        [
+          "del",
+          "/rationale"
+        ]
+      ]
+    },
+    {
+      "description": "unknown nature",
+      "expect": "enum",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/nature",
+          "malicious"
+        ]
+      ]
+    },
+    {
+      "description": "missing rule digest key",
+      "expect": "required",
+      "base": 0,
+      "patch": [
+        [
+          "del",
+          "/source/rule_digest"
+        ]
+      ]
+    }
+  ]
+}

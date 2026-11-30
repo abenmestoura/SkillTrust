@@ -1,0 +1,100 @@
+{
+  "schema": "manifest.schema.json",
+  "valid": [
+    {
+      "description": "two entries",
+      "instance": {
+        "manifest_schema": "0.2",
+        "digest_algorithm": "sha256-raw-bytes",
+        "entries": [
+          {
+            "path": "SKILL.md",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "size_bytes": 812,
+            "executable": null
+          },
+          {
+            "path": "scripts/install.sh",
+            "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "size_bytes": 120,
+            "executable": true
+          }
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "description": "empty package",
+      "expect": "minItems",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/entries",
+          []
+        ]
+      ]
+    },
+    {
+      "description": "float size",
+      "expect": "type",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/entries/0/size_bytes",
+          1.5
+        ]
+      ]
+    },
+    {
+      "description": "string executable flag",
+      "expect": "type",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/entries/1/executable",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "description": "unknown digest algorithm",
+      "expect": "const",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/digest_algorithm",
+          "md5"
+        ]
+      ]
+    },
+    {
+      "description": "traversal entry",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/entries/1/path",
+          "../x"
+        ]
+      ]
+    },
+    {
+      "description": "negative size",
+      "expect": "minimum",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/entries/0/size_bytes",
+          -1
+        ]
+      ]
+    }
+  ]
+}

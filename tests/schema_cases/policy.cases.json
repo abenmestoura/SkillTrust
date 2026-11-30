@@ -1,0 +1,96 @@
+{
+  "schema": "policy.schema.json",
+  "valid": [
+    {
+      "description": "draft default policy",
+      "instance": {
+        "policy_schema": "0.2",
+        "policy_id": "default",
+        "policy_version": "0.2.0",
+        "taxonomy_version": "0.2",
+        "review_min_severity": "medium",
+        "block_confirmed_min_severity": "high",
+        "block_rules": [
+          "skilltrust:hidden.unicode-tag-chars"
+        ],
+        "required_checks": [
+          "intake.archive-structure",
+          "parse.frontmatter"
+        ],
+        "rule_classes": {
+          "cisco-skill-scanner:EXFIL-001": "skilltrust:net.exfil-sensitive-path"
+        },
+        "limits": {
+          "max_files": 2000,
+          "max_file_bytes": 5242880,
+          "max_total_bytes": 52428800,
+          "max_compression_ratio": 100,
+          "max_path_bytes": 1024,
+          "max_depth": 32,
+          "max_wall_ms": 60000
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "description": "no required checks",
+      "expect": "minItems",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/required_checks",
+          []
+        ]
+      ]
+    },
+    {
+      "description": "missing time limit",
+      "expect": "required",
+      "base": 0,
+      "patch": [
+        [
+          "del",
+          "/limits/max_wall_ms"
+        ]
+      ]
+    },
+    {
+      "description": "path limit above schema max",
+      "expect": "maximum",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/limits/max_path_bytes",
+          4096
+        ]
+      ]
+    },
+    {
+      "description": "unknown severity",
+      "expect": "enum",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/review_min_severity",
+          "none"
+        ]
+      ]
+    },
+    {
+      "description": "float ratio limit",
+      "expect": "type",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/limits/max_compression_ratio",
+          100.5
+        ]
+      ]
+    }
+  ]
+}

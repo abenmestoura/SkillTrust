@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.skilltrust.invalid/v0.2/common.schema.json",
+  "title": "SkillTrust common definitions v0.2",
+  "description": "Shared definitions. Every regex starts with (?!.*\\n) because Python re.search lets '$' match before a trailing newline. Reproducible payloads contain no floats (ADR-011).",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "relpath": {
+      "description": "Relative POSIX path inside the scanned package. No leading slash, no empty/'.'/'..' segments, no backslash, no ':' (drives, ADS), no control or bidi characters.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?!.*\\n)(?!/)(?!.*//)(?!.*/$)(?!(?:.*/)?\\.{1,2}(?:/|$))[^\\u0000-\\u001f\\u007f-\\u009f\\\\:\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069]+$"
+    },
+    "threat_id": {
+      "description": "Taxonomy category id (ADR-007). Membership is validated against taxonomy/threats.json, not here.",
+      "type": "string",
+      "pattern": "^(?!.*\\n)STT-[0-9]{3}$"
+    },
+    "severity": {
+      "enum": ["informative", "low", "medium", "high", "critical"]
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^(?!.*\\n)[A-Za-z0-9][A-Za-z0-9._:/@+-]*$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^(?!.*\\n)[0-9A-Za-z][0-9A-Za-z.+_-]*$"
+    },
+    "safe_text": {
+      "description": "Tool-authored text. Excludes C0/C1 controls (except TAB, LF, CR) and bidi controls to prevent terminal/report injection (TT-008).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f-\\u009f\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069]*$"
+    },
+    "bps": {
+      "description": "Basis points, 0..10000 (ADR-011).",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "span": {
+      "description": "1-based inclusive line range. start_line <= end_line is a semantic check.",
+      "type": "object",
+      "properties": {
+        "start_line": {"type": "integer", "minimum": 1},
+        "end_line": {"type": "integer", "minimum": 1}
+      },
+      "required": ["start_line", "end_line"],
+      "additionalProperties": false
+    },
+    "source": {
+      "description": "Producer of an observation or executor of a check.",
+      "type": "object",
+      "properties": {
+        "kind": {"enum": ["native", "adapter"]},
+        "name": {"$ref": "#/$defs/identifier"},
+        "version": {"$ref": "#/$defs/version"}
+      },
+      "required": ["kind", "name", "version"],
+      "additionalProperties": false
+    },
+    "ratio": {
+      "description": "Integer coverage ratio. completed <= planned is a semantic check.",
+      "type": "object",
+      "properties": {
+        "completed": {"type": "integer", "minimum": 0},
+        "planned": {"type": "integer", "minimum": 1}
+      },
+      "required": ["completed", "planned"],
+      "additionalProperties": false
+    },
+    "nature": {
+      "enum": ["capability", "suspicious_intent", "violation"]
+    },
+    "record": {
+      "description": "Confirmation or refutation record: documented method and a reference to reproducible material.",
+      "type": "object",
+      "properties": {
+        "method": {"$ref": "#/$defs/safe_text"},
+        "reference": {"$ref": "#/$defs/safe_text"}
+      },
+      "required": ["method", "reference"],
+      "additionalProperties": false
+    }
+  }
+}

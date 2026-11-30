@@ -1,0 +1,39 @@
+# Release gates
+
+- **M0:**
+  - ADRs recorded with status (DECISIONS.md);
+  - threat model and taxonomy split (THREAT_MODEL.md, TAXONOMY.md);
+  - STEA RFC 0002;
+  - license inventory;
+  - schemas v0.2 pass meta-schema, `$ref`-resolution and valid/invalid case tests;
+  - repository hygiene test;
+  - hash-pinned test dependencies;
+  - SHA-pinned read-only CI.
+- **M1:**
+  - traversal, links (including junctions and reparse points), duplicate and ambiguous archive entries, case/Unicode collisions, Windows-hostile names, oversized and high-ratio archives, and malformed inputs are rejected;
+  - nothing is written to disk during intake (ADR-021, if accepted), or nothing is written outside the private quarantine;
+  - the manifest is deterministic across runs, operating systems and intake methods.
+- **M2:**
+  - schema-valid evidence;
+  - STEA properties P1–P10 tested;
+  - unknowns are never treated as safe;
+  - BLOCKED dominates;
+  - a missing, failed or skipped required check always yields INCOMPLETE;
+  - target-induced failures produce STT-024 findings.
+- **M3:**
+  - real adapter integration tests, or tests explicitly skipped with a reason;
+  - timeouts and malformed output fail closed (`ERROR`);
+  - license recorded in LICENSES.md.
+- **M4:**
+  - frozen held-out dataset;
+  - reproducible commands;
+  - baseline comparison (each source, union, max-severity) with uncertainty;
+  - hypotheses H1/H2 reported as supported or not;
+  - no fabricated metrics.
+- **M5:**
+  - clean installation in a fresh environment;
+  - offline scan;
+  - exit codes per ADR-016 (`0` clean, `1` internal error, `2` usage, `4` review, `8` blocked, `+16` incomplete);
+  - no secret leakage;
+  - security review.
+  - No production-ready claim without independent review.

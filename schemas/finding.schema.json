@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.skilltrust.invalid/v0.2/finding.schema.json",
+  "title": "Finding v0.2",
+  "description": "Deduplicated cluster of evidence sharing the exact key (ALGORITHM.md section 2).",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "'fd:' + sha256(JCS(key)).",
+      "type": "string",
+      "maxLength": 67,
+      "pattern": "^(?!.*\\n)fd:[a-f0-9]{64}$"
+    },
+    "key": {
+      "type": "object",
+      "properties": {
+        "file_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+        "threat_id": {"$ref": "common.schema.json#/$defs/threat_id"},
+        "rule_class": {"$ref": "common.schema.json#/$defs/identifier"},
+        "span": {
+          "oneOf": [
+            {"$ref": "common.schema.json#/$defs/span"},
+            {"type": "null"}
+          ]
+        }
+      },
+      "required": ["file_sha256", "threat_id", "rule_class", "span"],
+      "additionalProperties": false
+    },
+    "path": {"$ref": "common.schema.json#/$defs/relpath"},
+    "severity": {"$ref": "common.schema.json#/$defs/severity"},
+    "status": {"enum": ["suspected", "confirmed", "refuted"]},
+    "conflict": {"type": "boolean"},
+    "nature": {"$ref": "common.schema.json#/$defs/nature"},
+    "families": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "common.schema.json#/$defs/identifier"}
+    },
+    "evidence_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^(?!.*\\n)ev:[a-f0-9]{64}$"}
+    }
+  },
+  "required": [
+    "id", "key", "path", "severity", "status", "conflict", "nature",
+    "families", "evidence_ids"
+  ],
+  "additionalProperties": false
+}

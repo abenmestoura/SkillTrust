@@ -1,0 +1,114 @@
+{
+  "schema": "check.schema.json",
+  "valid": [
+    {
+      "description": "required check passed",
+      "instance": {
+        "id": "intake.archive-structure",
+        "required": true,
+        "status": "PASS",
+        "reason": "Archive structure validated.",
+        "threat_ids": [
+          "STT-024"
+        ],
+        "executor": {
+          "kind": "native",
+          "name": "skilltrust",
+          "version": "0.0.0"
+        }
+      }
+    },
+    {
+      "description": "planner-decided not applicable",
+      "instance": {
+        "id": "scripts.python-ast",
+        "required": false,
+        "status": "NOT_APPLICABLE",
+        "reason": "No Python files in manifest.",
+        "threat_ids": [
+          "STT-004",
+          "STT-007"
+        ],
+        "executor": {
+          "kind": "native",
+          "name": "skilltrust",
+          "version": "0.0.0"
+        },
+        "na_rule": "planner.no-python-files"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "description": "N/A without planner rule",
+      "expect": "required",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/status",
+          "NOT_APPLICABLE"
+        ]
+      ]
+    },
+    {
+      "description": "planner rule on a PASS",
+      "expect": "not",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/na_rule",
+          "planner.x"
+        ]
+      ]
+    },
+    {
+      "description": "unknown status",
+      "expect": "enum",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/status",
+          "OK"
+        ]
+      ]
+    },
+    {
+      "description": "no threat coverage",
+      "expect": "minItems",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/threat_ids",
+          []
+        ]
+      ]
+    },
+    {
+      "description": "ANSI in reason",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/reason",
+          "\u001b]0;pwned\u0007"
+        ]
+      ]
+    },
+    {
+      "description": "missing executor",
+      "expect": "required",
+      "base": 0,
+      "patch": [
+        [
+          "del",
+          "/executor"
+        ]
+      ]
+    }
+  ]
+}

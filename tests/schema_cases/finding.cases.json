@@ -1,0 +1,135 @@
+{
+  "schema": "finding.schema.json",
+  "valid": [
+    {
+      "description": "two evidence items merged",
+      "instance": {
+        "id": "fd:3333333333333333333333333333333333333333333333333333333333333333",
+        "key": {
+          "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "threat_id": "STT-004",
+          "rule_class": "skilltrust:net.pipe-to-shell",
+          "span": {
+            "start_line": 3,
+            "end_line": 4
+          }
+        },
+        "path": "scripts/install.sh",
+        "severity": "high",
+        "status": "suspected",
+        "conflict": false,
+        "nature": "capability",
+        "families": [
+          "native-shell"
+        ],
+        "evidence_ids": [
+          "ev:1111111111111111111111111111111111111111111111111111111111111111",
+          "ev:2222222222222222222222222222222222222222222222222222222222222222"
+        ]
+      }
+    },
+    {
+      "description": "whole-file key with null span",
+      "instance": {
+        "id": "fd:3333333333333333333333333333333333333333333333333333333333333333",
+        "key": {
+          "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "threat_id": "STT-004",
+          "rule_class": "skilltrust:net.pipe-to-shell",
+          "span": null
+        },
+        "path": "scripts/install.sh",
+        "severity": "high",
+        "status": "suspected",
+        "conflict": false,
+        "nature": "capability",
+        "families": [
+          "native-shell"
+        ],
+        "evidence_ids": [
+          "ev:1111111111111111111111111111111111111111111111111111111111111111",
+          "ev:2222222222222222222222222222222222222222222222222222222222222222"
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "description": "no evidence",
+      "expect": "minItems",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/evidence_ids",
+          []
+        ]
+      ]
+    },
+    {
+      "description": "duplicate evidence ids",
+      "expect": "uniqueItems",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/evidence_ids",
+          [
+            "ev:1111111111111111111111111111111111111111111111111111111111111111",
+            "ev:1111111111111111111111111111111111111111111111111111111111111111"
+          ]
+        ]
+      ]
+    },
+    {
+      "description": "removed status unresolved",
+      "expect": "enum",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/status",
+          "unresolved"
+        ]
+      ]
+    },
+    {
+      "description": "malformed id",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/id",
+          "fd:123"
+        ]
+      ]
+    },
+    {
+      "description": "missing conflict flag",
+      "expect": "required",
+      "base": 0,
+      "patch": [
+        [
+          "del",
+          "/conflict"
+        ]
+      ]
+    },
+    {
+      "description": "duplicate families",
+      "expect": "uniqueItems",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/families",
+          [
+            "a",
+            "a"
+          ]
+        ]
+      ]
+    }
+  ]
+}

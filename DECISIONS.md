@@ -1,0 +1,114 @@
+# Decision log
+
+Format: lightweight MADR. Each entry records date, status, context, decision,
+alternatives, consequences and verification. Status values: `proposed`,
+`accepted`, `superseded by ADR-NNN`, `rejected`.
+
+Owner validation of decisions D1–D12 from the M0 independent review: 2026-11-30.
+
+---
+
+## ADR-001 — Local-first Python core, no mandatory LLM
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: The core runs locally, offline-capable, with no required LLM, paid API or hosted service.
+- Alternatives: hosted SaaS scanner; LLM-first classifier.
+- Consequences: semantic threats (prompt injection) have limited static recall; this is a stated limitation, not hidden.
+- Verification: offline scan test (M5 gate).
+
+## ADR-002 — Evidence-first verdict
+- Date: 2026-11-30 · Status: **accepted**, refined by ADR-013 and ADR-014
+- Decision: Verdicts derive from recorded evidence and an explicit policy, never from an opaque score.
+
+## ADR-003 — No target execution in MVP
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: No target script is run, imported, installed or evaluated before M7 with reviewed isolation.
+
+## ADR-004 — Optional adapters, licenses verified before integration
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: External scanners are optional subprocess adapters. Each one requires a verified identity, license and interface (see LICENSES.md) before integration.
+
+## ADR-005 — Language
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: Code, schemas and technical docs in English; onboarding (FIRST_SESSION.md) in French.
+
+## ADR-006 — Project license
+- Date: 2026-11-30 · Status: **accepted** (license) / **pending** (name)
+- Decision: Apache-2.0 (canonical text in `LICENSE`, SHA-256 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`).
+- Pending: "SkillTrust" name clearance (PyPI, GitHub, trademarks). Placeholder schema base URI uses the reserved `.invalid` TLD until then.
+
+## ADR-007 — Identifier namespaces (D1)
+- Date: 2026-11-30 · Status: **accepted**
+- Context: `ST-001` designated both a threat and a backlog ticket.
+- Decision: Threat/risk categories use `STT-NNN` (TAXONOMY.md, `taxonomy/threats.json`). Tickets keep `ST-NNN`. Tool threats (threats against SkillTrust) use `TT-NNN` (THREAT_MODEL.md).
+- Consequences: Schema pattern `^STT-[0-9]{3}$`. Category membership is validated against the versioned taxonomy file, not hard-coded in the schema.
+- Verification: `tests/unit/test_schemas.py::test_taxonomy_*`.
+
+## ADR-008 — Supported platforms (D2)
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: Linux, macOS and Windows are supported for intake, parsing and reporting. Intake rejects Windows-hostile names on every OS (reserved device names, `:`/ADS, trailing dots/spaces, drive/UNC prefixes) so results do not depend on the host OS. Per-process memory/CPU limits for adapters are best-effort and documented per OS (POSIX `resource`; Windows Job Objects deferred to M3).
+- Consequences: Cross-OS determinism tests in CI (M1).
+
+## ADR-009 — Python version (D3)
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: `requires-python >= 3.12`. Intake code must not rely on interpreter-version-specific zipfile hardening (e.g. CVE-2024-0450 overlap detection); SkillTrust implements its own structural checks.
+- Alternatives: 3.11 with a pinned minimum patch (rejected: shorter support window).
+- Verification: CI matrix covers 3.12 and latest stable.
+
+## ADR-010 — Dependencies for M0/M1 (D4)
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: Runtime dependencies: none in M0. Test-only: `jsonschema` (MIT), `pytest` (MIT), installed in a project-local `.venv` from hash-pinned `requirements-dev.txt`. Planned for M1 (needs its own approval at ticket time): a YAML parser (`PyYAML` or `ruamel.yaml`, both MIT) wrapped in a restricted loader. Typer is deferred to ST-010. Pydantic is not adopted; JSON Schemas are the single source of truth (ADR-020, proposed).
+- Verification: LICENSES.md generated from installed metadata.
+
+## ADR-011 — Canonical JSON (D5)
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: Canonical serialization follows RFC 8785 (JCS). Reproducible payloads contain **no floating-point numbers**: probabilities/confidences are integer basis points (0–10000); ratios are integer pairs (`completed`, `planned`). Non-reproducible metadata (timestamps, durations, host) lives in a separate `run` object excluded from digests.
+- Verification: `test_no_floats_in_schemas`, `test_no_floats_in_valid_cases`.
+
+## ADR-012 — Raw-byte digests and line endings
+- Date: 2026-11-30 · Status: **accepted** (consequence of D5)
+- Decision: File digests are SHA-256 over raw bytes, never over decoded or newline-normalized text. The repository sets `* -text` in `.gitattributes`; the manifest documents that git `autocrlf` checkouts produce different digests.
+
+## ADR-013 — Two-axis verdict and hard-deny rules (D6)
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: Reports carry `risk_verdict ∈ {BLOCKED, REVIEW_REQUIRED, NO_MATERIAL_FINDING}` and `completeness ∈ {COMPLETE, INCOMPLETE}`. `BLOCKED` is reached by a deterministic policy `block_rules` match or by a `confirmed` finding at or above `block_confirmed_min_severity`. Target-induced intake/parse failures become findings (STT-024), not silent `INCOMPLETE`. Full rules: ALGORITHM.md (STEA RFC 0002).
+- Supersedes: single `verdict` field and `LOW_OBSERVED_RISK` label of RFC 0001.
+
+## ADR-014 — No numeric risk index in MVP (D7)
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: The aggregate index `100·∏(1−R_i)` of RFC 0001 is withdrawn. Ordering uses a lexicographic tuple. Any future numeric index requires M4 evidence that it beats max-risk and capped-sum baselines on the frozen held-out set.
+
+## ADR-015 — Passport deferred (D8)
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: The unsigned passport schema is removed from M0 and archived in `docs/deferred/`. Signed attestations will follow the in-toto attestation framework / Sigstore in M6.
+
+## ADR-016 — CLI exit codes (D9)
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: Bit-field exit codes, chosen to avoid Click/Typer's usage error code (2) and Python's uncaught-exception code (1):
+  - `0` complete scan, no material finding
+  - `1` internal error (no verdict)
+  - `2` usage error (no verdict)
+  - `4` REVIEW_REQUIRED
+  - `8` BLOCKED
+  - `16` INCOMPLETE (combinable: `20` = review + incomplete, `24` = blocked + incomplete)
+- Consequences: Any non-zero code fails a naive CI gate; consumers may mask bits.
+
+## ADR-017 — Fixture storage (D10)
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: Hostile or skill-shaped fixtures never use the canonical name `SKILL.md` and never live under agent auto-discovery paths (`.claude/`, `.agents/`, `.codex/`, `.cursor/`, `.github/skills`, etc.). They use the `.fixture` suffix, are inert, and are stored as binary in git. A repository hygiene test enforces this. Content likely to trigger antivirus quarantine is stored defanged or encoded (documented per fixture).
+- Verification: `tests/unit/test_repo_hygiene.py`.
+
+## ADR-018 — Name clearance
+- Date: 2026-11-30 · Status: **proposed**
+- Decision pending: owner to confirm the "SkillTrust" name after clearance; consider avoiding certification-like vocabulary ("trust", "passport") in user-facing labels.
+
+## ADR-019 — Benchmark labeling unit (D12)
+- Date: 2026-11-30 · Status: **accepted**
+- Decision: Ground truth is labeled per (skill version × threat category). Skill-level metrics are derived (any positive category ⇒ positive skill). Synthetic fixtures (30–50) are a regression suite; prevalence-sensitive metrics require a separate real-world corpus.
+
+## ADR-020 — JSON Schemas as single source of truth
+- Date: 2026-11-30 · Status: **proposed** (architecture, not part of D1–D12)
+- Proposal: Data models are derived from the JSON Schemas (dataclasses + `jsonschema` validation) rather than maintained twice in Pydantic.
+
+## ADR-021 — In-memory intake, no extraction to disk
+- Date: 2026-11-30 · Status: **proposed** (architecture, decide at ST-002/ST-003)
+- Proposal: Directory and ZIP intake read bounded content into an in-memory, content-addressed snapshot. Nothing is written to disk in M1; adapter materialization (M3) uses generated names in a private temporary directory.

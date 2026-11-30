@@ -1,0 +1,2 @@
+# Contributing
+Use small PRs, tests and documented threat impact. Do not submit live secrets or executable malware. Provide license/provenance for fixtures. Follow the fixture rules in tests/fixtures/README.md (ADR-017). Security issues: see SECURITY.md; do not publish exploit details before remediation. Maintainer approval required for policy, scoring, dependencies and execution changes. Project license: Apache-2.0 (ADR-006); contributions are accepted under it. Do not assume third-party compatibility: check LICENSES.md.

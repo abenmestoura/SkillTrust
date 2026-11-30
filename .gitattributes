@@ -1,0 +1,8 @@
+# Byte-exact storage: manifest digests are computed over raw bytes, so line
+# endings must never be rewritten by git (see ADR-012 / DECISIONS.md).
+* -text
+
+# Fixtures are inert test data; never diff/merge them as text and keep them
+# out of language statistics.
+tests/fixtures/** binary linguist-vendored
+benchmark/datasets/** binary linguist-vendored

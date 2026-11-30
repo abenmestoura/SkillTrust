@@ -1,0 +1,378 @@
+{
+  "schema": "report.schema.json",
+  "valid": [
+    {
+      "description": "review required, complete",
+      "instance": {
+        "report_schema": "0.2",
+        "tool": {
+          "name": "skilltrust",
+          "version": "0.0.0"
+        },
+        "manifest_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "intake": {
+          "kind": "zip",
+          "archive_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "file_count": 2,
+          "total_bytes": 932
+        },
+        "policy": {
+          "id": "default",
+          "version": "0.2.0",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "algorithm": {
+          "id": "STEA",
+          "version": "0.2"
+        },
+        "taxonomy_version": "0.2",
+        "adapters": [],
+        "risk_verdict": "REVIEW_REQUIRED",
+        "completeness": "COMPLETE",
+        "reasons": [
+          {
+            "code": "MATERIAL_FINDING",
+            "axis": "risk",
+            "refs": [
+              "fd:3333333333333333333333333333333333333333333333333333333333333333"
+            ]
+          }
+        ],
+        "coverage": {
+          "completed": 1,
+          "planned": 1
+        },
+        "per_threat_coverage": [
+          {
+            "threat_id": "STT-024",
+            "completed": 1,
+            "planned": 1
+          },
+          {
+            "threat_id": "STT-017",
+            "completed": 0,
+            "planned": 0
+          }
+        ],
+        "checks": [
+          {
+            "id": "intake.archive-structure",
+            "required": true,
+            "status": "PASS",
+            "reason": "Archive structure validated.",
+            "threat_ids": [
+              "STT-024"
+            ],
+            "executor": {
+              "kind": "native",
+              "name": "skilltrust",
+              "version": "0.0.0"
+            }
+          }
+        ],
+        "findings": [
+          {
+            "id": "fd:3333333333333333333333333333333333333333333333333333333333333333",
+            "key": {
+              "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "threat_id": "STT-004",
+              "rule_class": "skilltrust:net.pipe-to-shell",
+              "span": {
+                "start_line": 3,
+                "end_line": 4
+              }
+            },
+            "path": "scripts/install.sh",
+            "severity": "high",
+            "status": "suspected",
+            "conflict": false,
+            "nature": "capability",
+            "families": [
+              "native-shell"
+            ],
+            "evidence_ids": [
+              "ev:1111111111111111111111111111111111111111111111111111111111111111",
+              "ev:2222222222222222222222222222222222222222222222222222222222222222"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "id": "ev:1111111111111111111111111111111111111111111111111111111111111111",
+            "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "scripts/install.sh",
+            "source": {
+              "kind": "native",
+              "name": "skilltrust",
+              "version": "0.0.0",
+              "rule_id": "net.pipe-to-shell",
+              "rule_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "threat_id": "STT-004",
+            "family": "native-shell",
+            "nature": "capability",
+            "severity": "high",
+            "status": "suspected",
+            "rationale": "Script pipes a remote download into a shell interpreter."
+          },
+          {
+            "id": "ev:2222222222222222222222222222222222222222222222222222222222222222",
+            "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "scripts/install.sh",
+            "source": {
+              "kind": "native",
+              "name": "skilltrust",
+              "version": "0.0.0",
+              "rule_id": "net.pipe-to-shell",
+              "rule_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "threat_id": "STT-004",
+            "family": "native-shell",
+            "nature": "capability",
+            "severity": "high",
+            "status": "suspected",
+            "rationale": "Script pipes a remote download into a shell interpreter.",
+            "span": {
+              "start_line": 3,
+              "end_line": 4
+            },
+            "raw_score": {
+              "value": "0.83",
+              "scale": "adapter-native 0..1"
+            },
+            "calibrated_confidence_bps": null,
+            "excerpt": {
+              "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "length_bytes": 42,
+              "text": null
+            },
+            "related": [
+              {
+                "evidence_id": "ev:1111111111111111111111111111111111111111111111111111111111111111",
+                "relation": "corroborates"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Static analysis only; runtime behavior not established."
+        ],
+        "run": {
+          "started_at": "2026-11-30T10:00:00Z",
+          "duration_ms": 1234
+        }
+      }
+    },
+    {
+      "description": "empty scan is incomplete, no run metadata",
+      "instance": {
+        "report_schema": "0.2",
+        "tool": {
+          "name": "skilltrust",
+          "version": "0.0.0"
+        },
+        "manifest_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "intake": {
+          "kind": "directory",
+          "archive_sha256": null,
+          "file_count": 2,
+          "total_bytes": 932
+        },
+        "policy": {
+          "id": "default",
+          "version": "0.2.0",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "algorithm": {
+          "id": "STEA",
+          "version": "0.2"
+        },
+        "taxonomy_version": "0.2",
+        "adapters": [],
+        "risk_verdict": "NO_MATERIAL_FINDING",
+        "completeness": "INCOMPLETE",
+        "reasons": [
+          {
+            "code": "REQUIRED_CHECK_MISSING",
+            "axis": "completeness",
+            "refs": [
+              "parse.frontmatter"
+            ]
+          },
+          {
+            "code": "NO_MATERIAL_FINDING_IN_SCOPE",
+            "axis": "risk",
+            "refs": []
+          }
+        ],
+        "coverage": null,
+        "per_threat_coverage": [],
+        "checks": [],
+        "findings": [],
+        "evidence": [],
+        "limitations": [
+          "Static analysis only; runtime behavior not established."
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "description": "legacy LOW_OBSERVED_RISK",
+      "expect": "enum",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/risk_verdict",
+          "LOW_OBSERVED_RISK"
+        ]
+      ]
+    },
+    {
+      "description": "legacy single verdict field",
+      "expect": "additionalProperties",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/verdict",
+          "BLOCKED"
+        ]
+      ]
+    },
+    {
+      "description": "no reasons",
+      "expect": "minItems",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/reasons",
+          []
+        ]
+      ]
+    },
+    {
+      "description": "zero planned coverage ratio",
+      "expect": "oneOf",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/coverage",
+          {
+            "completed": 0,
+            "planned": 0
+          }
+        ]
+      ]
+    },
+    {
+      "description": "float coverage",
+      "expect": "oneOf",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/coverage",
+          0.5
+        ]
+      ]
+    },
+    {
+      "description": "no limitations",
+      "expect": "minItems",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/limitations",
+          []
+        ]
+      ]
+    },
+    {
+      "description": "foreign algorithm id",
+      "expect": "const",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/algorithm/id",
+          "OTHER"
+        ]
+      ]
+    },
+    {
+      "description": "nested evidence with traversal path",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/evidence/0/path",
+          "../../x"
+        ]
+      ]
+    },
+    {
+      "description": "nested check N/A without rule",
+      "expect": "required",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/checks/0/status",
+          "NOT_APPLICABLE"
+        ]
+      ]
+    },
+    {
+      "description": "missing completeness axis",
+      "expect": "required",
+      "base": 0,
+      "patch": [
+        [
+          "del",
+          "/completeness"
+        ]
+      ]
+    },
+    {
+      "description": "non-UTC timestamp",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/run/started_at",
+          "2026-11-30T10:00:00+01:00"
+        ]
+      ]
+    },
+    {
+      "description": "lowercase reason code",
+      "expect": "pattern",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/reasons/0/code",
+          "material"
+        ]
+      ]
+    },
+    {
+      "description": "missing policy digest",
+      "expect": "required",
+      "base": 0,
+      "patch": [
+        [
+          "del",
+          "/policy/sha256"
+        ]
+      ]
+    }
+  ]
+}

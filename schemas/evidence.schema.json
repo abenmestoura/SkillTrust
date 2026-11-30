@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.skilltrust.invalid/v0.2/evidence.schema.json",
+  "title": "Evidence v0.2",
+  "description": "One observation by one rule of one source about one file. Static native rules emit 'suspected' only (ALGORITHM.md section 3).",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Deterministic: 'ev:' + sha256 of the JCS-canonical evidence without 'id'.",
+      "type": "string",
+      "maxLength": 67,
+      "pattern": "^(?!.*\\n)ev:[a-f0-9]{64}$"
+    },
+    "file_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "path": {"$ref": "common.schema.json#/$defs/relpath"},
+    "span": {
+      "oneOf": [
+        {"$ref": "common.schema.json#/$defs/span"},
+        {"type": "null"}
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": {"enum": ["native", "adapter"]},
+        "name": {"$ref": "common.schema.json#/$defs/identifier"},
+        "version": {"$ref": "common.schema.json#/$defs/version"},
+        "rule_id": {"$ref": "common.schema.json#/$defs/identifier"},
+        "rule_digest": {
+          "oneOf": [
+            {"$ref": "common.schema.json#/$defs/sha256"},
+            {"type": "null"}
+          ]
+        }
+      },
+      "required": ["kind", "name", "version", "rule_id", "rule_digest"],
+      "additionalProperties": false
+    },
+    "threat_id": {"$ref": "common.schema.json#/$defs/threat_id"},
+    "family": {"$ref": "common.schema.json#/$defs/identifier"},
+    "nature": {"$ref": "common.schema.json#/$defs/nature"},
+    "severity": {"$ref": "common.schema.json#/$defs/severity"},
+    "status": {"enum": ["suspected", "confirmed", "refuted"]},
+    "rationale": {"$ref": "common.schema.json#/$defs/safe_text"},
+    "raw_score": {
+      "description": "Opaque detector score, kept as text to avoid floats; never a calibrated confidence.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "value": {"type": "string", "minLength": 1, "maxLength": 64},
+            "scale": {"type": "string", "minLength": 1, "maxLength": 64}
+          },
+          "required": ["value", "scale"],
+          "additionalProperties": false
+        },
+        {"type": "null"}
+      ]
+    },
+    "calibrated_confidence_bps": {
+      "oneOf": [
+        {"$ref": "common.schema.json#/$defs/bps"},
+        {"type": "null"}
+      ]
+    },
+    "excerpt": {
+      "description": "Hash and length of the matched bytes. 'text' is null by default (TT-009); when present it is redacted and escaped.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+            "length_bytes": {"type": "integer", "minimum": 0},
+            "text": {
+              "oneOf": [
+                {"type": "string", "maxLength": 200},
+                {"type": "null"}
+              ]
+            }
+          },
+          "required": ["sha256", "length_bytes", "text"],
+          "additionalProperties": false
+        },
+        {"type": "null"}
+      ]
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {"type": "string", "pattern": "^(?!.*\\n)ev:[a-f0-9]{64}$"},
+          "relation": {"enum": ["corroborates", "conflicts", "duplicates"]}
+        },
+        "required": ["evidence_id", "relation"],
+        "additionalProperties": false
+      }
+    },
+    "confirmation": {"$ref": "common.schema.json#/$defs/record"},
+    "refutation": {"$ref": "common.schema.json#/$defs/record"}
+  },
+  "required": [
+    "id", "file_sha256", "path", "source", "threat_id", "family",
+    "nature", "severity", "status", "rationale"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "confirmed"}}},
+      "then": {"required": ["confirmation"]},
+      "else": {"not": {"required": ["confirmation"]}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "refuted"}}},
+      "then": {"required": ["refutation"]},
+      "else": {"not": {"required": ["refutation"]}}
+    }
+  ]
+}
