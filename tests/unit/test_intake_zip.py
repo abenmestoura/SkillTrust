@@ -272,6 +272,15 @@ def test_special_file_entry(mode):
     rejected(build([Entry("dev", external=mode << 16)]), "special_file")
 
 
+def test_unix_mode_without_file_type_is_a_regular_file():
+    # Regression (first CI run on Linux/macOS): zipfile.writestr on POSIX
+    # stores 0o600 with no S_IFMT bits. Type 0 is "unspecified", not special.
+    snap = intake_zip_bytes(build([Entry("a.txt", external=0o600 << 16), Entry("run.sh", external=0o755 << 16)]))
+    assert [f.path for f in snap.files] == ["a.txt", "run.sh"]
+    assert [(s.code, s.path) for s in snap.signals] == [("executable", "run.sh")]
+    assert intake_zip_bytes(build([Entry("d/", b"", external=0o755 << 16)])).files == ()
+
+
 def test_windows_reparse_point_entry():
     rejected(build([Entry("j", made_by=20, external=0x400)]), "link")
 

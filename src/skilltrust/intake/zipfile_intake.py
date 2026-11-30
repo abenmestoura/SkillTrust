@@ -210,7 +210,10 @@ def _entry_kind(entry: _Central) -> str:
     if dos & _DOS_REPARSE_POINT:
         raise _reject("link", entry.name)
     mode = entry.external >> 16
-    if host == _HOST_UNIX and mode:
+    # Many writers (including Python's zipfile.writestr) store permission bits
+    # without a file-type field. Type 0 means "unspecified": the trailing slash
+    # decides, as in Info-ZIP unzip.
+    if host == _HOST_UNIX and stat.S_IFMT(mode):
         if stat.S_ISLNK(mode):
             raise _reject("link", entry.name)
         if stat.S_ISDIR(mode):
