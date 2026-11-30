@@ -11,10 +11,11 @@ Tool threat ids (`TT-NNN`) refer to THREAT_MODEL.md.
 - traversal and absolute paths, including drive letters and UNC/`\\?\` prefixes;
 - symlinks, junctions and reparse points, device files;
 - backslash separators;
-- `:` (NTFS alternate data streams), Windows reserved names (`CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`, with any extension);
+- `:` (NTFS alternate data streams), Windows reserved names (`CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`, `COM¹`–`COM³`, `LPT¹`–`LPT³`, `CONIN$`, `CONOUT$`, with any extension, case-insensitive, ignoring spaces before the first dot);
+- the other characters Windows cannot store in a name: `<`, `>`, `"`, `|`, `?`, `*`;
 - trailing dots or spaces;
 - control and bidi characters;
-- duplicate paths, and collisions under `casefold(NFC(path))`.
+- duplicate paths, and collisions under `NFC(casefold(NFC(path)))`, checked on every parent directory and between files and directories.
 
 These rules apply on every OS (ADR-008).
 
@@ -39,7 +40,10 @@ Nested archives are opaque blobs and produce a finding. They are never expanded.
 - compression ratio ≤ 100;
 - path ≤ 1,024 bytes;
 - depth ≤ 32;
-- 60 s wall time.
+- 60 s wall time;
+- directory entries (files and directories) ≤ 2 × `max_files`, so empty-directory trees are bounded too.
+
+On Windows every reparse point is rejected, including cloud-storage placeholders and deduplicated files (fail closed).
 
 Enforce actual bytes while streaming and fail closed. A target-induced failure produces an STT-024 finding (ADR-013).
 

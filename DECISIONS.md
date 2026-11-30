@@ -110,5 +110,5 @@ Owner validation of decisions D1–D12 from the M0 independent review: 2026-11-3
 - Proposal: Data models are derived from the JSON Schemas (dataclasses + `jsonschema` validation) rather than maintained twice in Pydantic.
 
 ## ADR-021 — In-memory intake, no extraction to disk
-- Date: 2026-11-30 · Status: **proposed** (architecture, decide at ST-002/ST-003)
-- Proposal: Directory and ZIP intake read bounded content into an in-memory, content-addressed snapshot. Nothing is written to disk in M1; adapter materialization (M3) uses generated names in a private temporary directory.
+- Date: 2026-11-30 · Status: **accepted** (owner, at ST-002)
+- Decision: Directory and ZIP intake read bounded content into an in-memory, content-addressed snapshot. Nothing is written to disk in M1; adapter materialization (M3) uses generated names in a private temporary directory.

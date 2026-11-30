@@ -11,7 +11,7 @@
   - SHA-pinned read-only CI.
 - **M1:**
   - traversal, links (including junctions and reparse points), duplicate and ambiguous archive entries, case/Unicode collisions, Windows-hostile names, oversized and high-ratio archives, and malformed inputs are rejected;
-  - nothing is written to disk during intake (ADR-021, if accepted), or nothing is written outside the private quarantine;
+  - nothing is written to disk during intake (ADR-021);
   - the manifest is deterministic across runs, operating systems and intake methods.
 - **M2:**
   - schema-valid evidence;

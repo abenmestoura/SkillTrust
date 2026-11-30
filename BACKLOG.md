@@ -12,7 +12,7 @@ Ticket ids are `ST-NNN`. Threat categories are `STT-NNN` and tool threats are `T
 - M0-7 Minimal hardened CI. **Written 2026-11-30; not yet run on GitHub.**
 
 ## M1 — secure intake, manifest, parser
-- ST-002 Bounded local directory intake: reject links, junctions, special files, collisions and Windows-hostile names.
+- ST-002 Bounded local directory intake: reject links, junctions, special files, collisions and Windows-hostile names. **Done 2026-11-30** (`src/skilltrust/intake/`; symlink, FIFO and POSIX-only name tests not yet run: no CI run yet).
 - ST-003 Bounded ZIP intake: in-memory, structural ambiguity checks, adversarial tests.
 - ST-004 Deterministic manifest and digest (JCS, raw bytes, cross-OS).
 - ST-005 Parse SKILL.md as data:

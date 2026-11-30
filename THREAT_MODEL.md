@@ -30,7 +30,7 @@ output as social proof.
 | TT-001 | Path traversal / arbitrary write from archive entries | T, E | B1 | No extraction to disk (ADR-021); strict relative-path model | M1 |
 | TT-002 | Resource exhaustion: compression bombs, overlapping entries, file counts, deep nesting, YAML alias expansion | D | B1, B2 | Bounds on actual bytes, ratio, entries, depth, time; aliases rejected | M1 |
 | TT-003 | Parser differential: scanned content ≠ installed content (duplicate entries, local/central header mismatch, prepended data, duplicate YAML keys) | T, S | B1, B2 | Reject ambiguity (→ STT-024 finding); verdict bound to manifest digest; document re-verification at install | M1 |
-| TT-004 | Link and special-file abuse: symlinks, junctions, reparse points, devices, hardlink TOCTOU | I, T | B1 | Never follow; read-once snapshot | M1 |
+| TT-004 | Link and special-file abuse: symlinks, junctions, reparse points, devices, hardlink TOCTOU | I, T | B1 | Never follow; read-once snapshot; opened-descriptor identity check. Residual: a concurrent local writer can swap a directory between listing and re-check (narrow window, documented) | M1 |
 | TT-005 | Filename attacks: case/Unicode-normalization collisions, Windows reserved names, ADS, control/bidi characters | T, S | B1, B6 | Collision key `casefold(NFC(path))`; host-independent rejection rules (ADR-008) | M1 |
 | TT-006 | Determinism breaks: OS-dependent ordering, locale, line endings | T | B1–B6 | Raw-byte digests, JCS, explicit sort keys (ADR-011, ADR-012) | M1 |
 | TT-007 | ReDoS in native rules | D | B3 | Reviewed regex subset, input bounds, per-check time budget, adversarial tests | M2 |

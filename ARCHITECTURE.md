@@ -23,7 +23,7 @@ The core is pure and deterministic: no clock, network or environment access. Tim
 - **Canonical JSON:**
   - RFC 8785 (JCS), with no floats (ADR-011);
   - file digests are computed over raw bytes (ADR-012).
-- **Intake** works in memory without extracting to disk (ADR-021, proposed).
+- **Intake** works in memory without extracting to disk (ADR-021, accepted).
 - **Storage and services:** SQLite is optional and comes later. No API or web interface until the local core gates pass.
 
 ## GitHub intake (M6, not MVP)
