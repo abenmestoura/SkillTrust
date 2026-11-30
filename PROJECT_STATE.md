@@ -11,11 +11,11 @@ Snapshot date: **2026-11-30**. Update this file at each ticket completion. Only 
 | ST-004 | Canonical manifest (ADR-023) | `202865d` |
 | ST-005 | SKILL.md parser, strict YAML subset, hidden-content inventory (ADR-024) | `13b4ac7` |
 | ST-006 | Check planner, STT-024 structural checks (ADR-025, ADR-026) | `4b97759` |
-| ST-007 | 26 native static rules, engine without regex, lock (ADR-027..029) | not committed yet |
+| ST-007 | 26 native static rules, engine without regex, lock (ADR-027..029) | `3720027` |
 
 ## Verified foundations (evidence, not documentation)
-Local run (Windows 11, Python 3.14), at `4b97759`: `pytest -q -rs` → **521 passed, 14 skipped**. With ST-007 (uncommitted): **758 passed, 14 skipped** (same 14 platform skips). ST-007 has not run on CI yet.
-CI run on `4b97759`: Ubuntu and Windows × Python 3.12 / 3.14 **passed**. macOS: **never verified**. On run 46516705377 both macOS jobs got no runner and were closed after 15 minutes without a conclusion, which marks the run as failed. Earlier runs were cancelled, or failed on a since-fixed ZIP bug.
+Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below).
+CI run 46524667543 on `3720027`: Ubuntu, Windows and macOS × Python 3.12 / 3.14, **all 6 jobs passed**. This is the first completed macOS run; earlier macOS jobs got no runner, were cancelled, or failed on a since-fixed ZIP bug.
 
 | Guarantee | Status | Evidence | Gaps |
 |---|---|---|---|
@@ -29,7 +29,7 @@ CI run on `4b97759`: Ubuntu and Windows × Python 3.12 / 3.14 **passed**. macOS:
 | Secure SKILL.md parsing | Validated | `test_skill_md.py`, `test_yaml_subset.py` | Subset only; legitimate YAML features outside it are rejected (by design) |
 | Hidden-content inventory | Validated | `test_skill_md.py`; rules in `test_rules_catalog.py` | STT-021 rules use it since ST-007 |
 | Reproducibility | Validated in-process | reruns and order-independence tests | Not yet cross-machine byte comparison in CI |
-| Windows and Linux | Validated | CI matrix | macOS unconfirmed |
+| Windows, Linux and macOS | Validated | CI matrix (run 46524667543) | One green macOS run so far |
 
 ## Skipped tests (local, 14)
 - 5 symlink tests (4 directory, 1 ZIP-adjacent): need the Windows symlink privilege.
@@ -43,7 +43,6 @@ These run on Linux CI, but skip reasons are not printed on success, so per-test 
 ## Residual risks
 - TT-004 directory-swap race on live directories: reduced, not removed. Prefer ZIP input for untrusted packages. Accepted by the owner at the ST-007 go (2026-11-30).
 - Native rules (ST-007): no in-check preemption; worst-case cost is linear but can reach minutes on a 50 MiB adversarial package (RULES.md §13). Agent flag names not re-verified online.
-- macOS behaviour unverified.
 - No independent review of intake code yet (planned M5).
 
 ## Next
