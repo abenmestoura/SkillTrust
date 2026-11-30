@@ -36,4 +36,36 @@ jobs:
       - name: Install hash-pinned test dependencies
         run: python -m pip install --require-hashes --no-deps -r requirements-dev.txt
       - name: Run tests
-        run: python -m pytest -q
+        run: python -m pytest -q -rfEs -p no:cacheprovider --junitxml=pytest-report.xml
+      # Surface failing test ids and messages as annotations and in the job
+      # summary, so failures are readable without opening the raw logs.
+      - name: Report failures
+        if: failure()
+        shell: bash
+        run: |
+          python -I - <<'EOF'
+          import os
+          import xml.etree.ElementTree as ET
+
+          def esc(s):
+              return s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+          try:
+              root = ET.parse("pytest-report.xml").getroot()
+          except (OSError, ET.ParseError) as exc:
+              print(f"::error title=pytest::no report ({type(exc).__name__})")
+              raise SystemExit(0)
+          lines = []
+          for case in root.iter("testcase"):
+              for tag in ("failure", "error"):
+                  node = case.find(tag)
+                  if node is None:
+                      continue
+                  test = f"{case.get('classname')}::{case.get('name')}"
+                  message = (node.get("message") or "").strip()[:500]
+                  detail = (node.text or "").strip()[-1500:]
+                  print(f"::error title={esc(test)}::{esc(message)}")
+                  lines.append(f"### {tag}: `{test}`\n\n```\n{message}\n\n{detail}\n```\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write("\n".join(lines) or "No failing test cases in the report.\n")
+          EOF

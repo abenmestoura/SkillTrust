@@ -24,3 +24,4 @@ htmlcov/
 *.pem
 *.key
 reports/
+pytest-report.xml
