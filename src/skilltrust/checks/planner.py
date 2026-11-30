@@ -22,6 +22,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Callable, Iterable
 
+from ..evidence import EvidenceError, EvidenceOptions, Normalizer
 from .builtin import BUILTIN_CHECKS, EnvironmentFailure
 from .model import NATIVE_SOURCE, STAGES, CheckContext, CheckIncomplete, CheckOutcome, CheckSpec, PolicyError
 
@@ -99,9 +100,11 @@ def run_checks(
     extra_checks: Iterable[CheckSpec] = (),
     *,
     budget_exhausted: Callable[[], bool] = lambda: False,
+    evidence_options: EvidenceOptions | None = None,
 ) -> PlanResult:
     catalog = full_catalog(extra_checks)
     required = validate_required(catalog, required_checks)
+    normalizer = Normalizer(ctx, evidence_options)
 
     # A stage that did not run because an earlier one failed is unavailable too:
     # a dependent check must never run on missing input.
@@ -142,8 +145,13 @@ def run_checks(
         if problem is not None:
             results.append(_result(spec, required, "ERROR", problem))
             continue
+        try:
+            normalized = [normalizer.normalize(ev) for ev in outcome.evidence]
+        except EvidenceError as exc:  # fail closed (ST-008)
+            results.append(_result(spec, required, "ERROR", f"Check produced invalid evidence: {exc.code}."))
+            continue
         results.append(_result(spec, required, outcome.status, outcome.reason))
-        for ev in outcome.evidence:
+        for ev in normalized:
             evidence[ev["id"]] = ev  # duplicate ids are idempotent (P2)
 
     return PlanResult(

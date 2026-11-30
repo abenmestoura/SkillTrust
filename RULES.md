@@ -4,7 +4,7 @@ Status: **implemented (ST-007, 2026-11-30)** after owner validation of the forma
 
 **Changes from the proposal, made during implementation:**
 - **No regular expressions anywhere in the engine** (§8): the "regex inside functions" option was not needed. A test fails if the rules package uses `re`.
-- **Tokenizer:** quote characters are dropped and quoted content is tokenized, so commands inside `"$(...)"`, `sh -c "..."` or `os.system("...")` are seen. Backslashes stay literal (Windows paths).
+- **Tokenizer:** quote characters are dropped and quoted content is tokenized, so commands inside `"$(...)"`, `sh -c "..."` or `os.system("...")` are seen. `;` inside quotes and a single `&` with no space on either side stay inside the token (URL query strings, passwords; fixed at ST-008). Backslashes stay literal (Windows paths).
 - **Matcher set:** `any_of` was added to combine line matchers in one rule. The `tests` field was dropped from the rule format; the test suite enforces at least three positive and three negative cases per rule id instead.
 - **Text bounds:** text files are analysed up to the intake per-file limit (5 MiB) instead of 1 MiB, with no per-line cap, because every scanner is linear; no file is silently skipped.
 - **Thresholds:** hex runs need 160 digits (SHA-512 hex is 128). `destructive_target` requires recursive and force flags. The unquoted bare `$VAR` target was dropped (quotes are not distinguishable after tokenization).

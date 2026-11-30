@@ -53,16 +53,26 @@ def tokenize(text: str) -> list[str]:
 
     Quote characters are dropped and quoted content is tokenized like the rest,
     because quoted strings often hold commands (`sh -c "..."`, `"$(...)"`,
-    `os.system("...")`). Operators become separate tokens. Backslashes are kept
-    literally (Windows paths). Tokens are case-folded."""
+    `os.system("...")`). Operators become separate tokens, except `;` inside
+    quotes and a single `&` with no space on either side (URL query strings,
+    passwords). Backslashes are kept literally (Windows paths). Tokens are
+    case-folded."""
     tokens: list[str] = []
     current: list[str] = []
+    quote = ""
     i = 0
     n = len(text)
     while i < n:
         c = text[i]
         if c == "'" or c == '"':
-            pass
+            if not quote:
+                quote = c
+            elif c == quote:
+                quote = ""
+        elif (c == ";" and quote) or (
+            c == "&" and 0 < i < n - 1 and text[i - 1] not in " \t&" and text[i + 1] not in " \t&"
+        ):
+            current.append(c)
         elif c.isspace():
             if current:
                 tokens.append("".join(current))

@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-import hashlib
 from dataclasses import dataclass, field
 from typing import Any, Callable, Literal
 
 from .. import __version__
-from ..canonical import canonicalize
+from ..evidence.ids import evidence_id
 from ..intake.model import IntakeError, Signal, Snapshot, SnapshotFile
 from ..parse.skill_md import SkillDocument
 
@@ -122,5 +121,5 @@ def make_evidence(
         "status": "suspected",
         "rationale": rationale,
     }
-    evidence["id"] = "ev:" + hashlib.sha256(canonicalize(evidence)).hexdigest()
+    evidence["id"] = evidence_id(evidence)
     return evidence

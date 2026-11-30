@@ -4,6 +4,7 @@ Packages are built in memory or in tmp_path; no SKILL.md file is committed
 (ADR-017). The file is written under its canonical name only inside tmp_path.
 """
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -60,7 +61,8 @@ def good_ctx(extra=()):
 # --- extra checks used by the tests -----------------------------------------
 
 def _ev(threat="STT-004"):
-    return make_evidence(file_sha256="a" * 64, path="x.sh", span=(1, 1), rule_id="t.rule", threat_id=threat,
+    return make_evidence(file_sha256=hashlib.sha256(GOOD).hexdigest(), path=NAME, span=(1, 1), rule_id="t.rule",
+                         threat_id=threat,
                          family="test", nature="capability", severity="low", rationale="Test evidence.")
 
 
@@ -154,7 +156,6 @@ def test_parse_failure_is_anchored_on_the_file_and_line():
     assert ev["path"] == NAME
     assert ev["span"] == {"start_line": 3, "end_line": 3}
     assert ev["source"]["rule_id"] == "skill_md.frontmatter_duplicate_key"
-    import hashlib
     assert ev["file_sha256"] == hashlib.sha256(bad).hexdigest()
 
 
@@ -212,7 +213,9 @@ def test_finding_evidence_is_collected():
     result = run_checks(good_ctx(), REQUIRED, [spec("t.rule", finds)])
     validate(result)
     assert by_id(result)["t.rule"]["status"] == "FINDING"
-    assert [e["id"] for e in result.evidence] == [_ev()["id"]]
+    (ev,) = result.evidence
+    assert ev["source"]["rule_id"] == "t.rule"
+    assert ev["excerpt"] == {"sha256": hashlib.sha256(b"---").hexdigest(), "length_bytes": 3, "text": None}
 
 
 def test_duplicate_evidence_ids_are_idempotent():

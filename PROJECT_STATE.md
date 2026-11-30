@@ -12,6 +12,7 @@ Snapshot date: **2026-11-30**. Update this file at each ticket completion. Only 
 | ST-005 | SKILL.md parser, strict YAML subset, hidden-content inventory (ADR-024) | `13b4ac7` |
 | ST-006 | Check planner, STT-024 structural checks (ADR-025, ADR-026) | `4b97759` |
 | ST-007 | 26 native static rules, engine without regex, lock (ADR-027..029) | `3720027` |
+| ST-008 | Evidence normalization, hash excerpts, opt-in redacted text (ADR-030) | see git log |
 
 ## Verified foundations (evidence, not documentation)
 Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below).
@@ -44,7 +45,8 @@ These run on Linux CI, but skip reasons are not printed on success, so per-test 
 - TT-004 directory-swap race on live directories: reduced, not removed. Prefer ZIP input for untrusted packages. Accepted by the owner at the ST-007 go (2026-11-30).
 - Native rules (ST-007): no in-check preemption; worst-case cost is linear but can reach minutes on a 50 MiB adversarial package (RULES.md §13). Agent flag names not re-verified online.
 - No independent review of intake code yet (planned M5).
+- Opt-in text excerpts rely on heuristic redaction; default excerpt hashes of short lines could be guessed by dictionary (ADR-030).
 
 ## Next
-- ST-008 evidence normalization and redaction.
+- ST-009 STEA correlation and two-axis verdict.
 - STCE: specification only (TOKEN_EFFICIENCY_ENGINE.md).

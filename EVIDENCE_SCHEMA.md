@@ -21,12 +21,16 @@ The schemas live in `schemas/` and are draft 2020-12, with `$id` under `https://
   - neither record is allowed on any other status.
 - **Conflicting evidence** stays linked through `related`.
 - **Text fields** (`rationale`, `reason`, `limitations`) are written by the tool, never copied from the target. They exclude control and bidi characters (TT-008).
-- **Semantic checks** that JSON Schema cannot express are enforced in code (ST-004, ST-009):
+- **Excerpts and ids (ADR-030):** the excerpt holds the SHA-256 and byte length of the matched lines; `text` is null unless text excerpts are explicitly enabled, then redacted, escaped and at most 200 characters. The evidence id ignores `excerpt.text`.
+- **Normalization (ST-008, `src/skilltrust/evidence/`):** every evidence returned by a check is checked and completed before it reaches the result; a violation makes that check `ERROR`.
+- **Semantic checks** that JSON Schema cannot express are enforced in code (ST-004, ST-008, ST-009):
   - unique and sorted manifest paths;
   - `start_line <= end_line`;
   - `completed <= planned`;
   - deterministic ids;
-  - threat ids present in `taxonomy/threats.json`.
+  - threat ids present in `taxonomy/threats.json`;
+  - evidence file digest and NFC path present in the manifest, span within the file's line count;
+  - static native evidence is `suspected`.
 
 ## Passport
 Deferred (ADR-015). The v0.1 unsigned passport schema is archived in `docs/deferred/`. Signed attestations will use in-toto/Sigstore in M6.
