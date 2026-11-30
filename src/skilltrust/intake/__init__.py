@@ -15,6 +15,7 @@ from .model import (
     SnapshotFile,
 )
 from .paths import CollisionIndex, PathRejected, check_relpath, collision_key
+from .zipfile_intake import intake_zip, intake_zip_bytes
 
 __all__ = [
     "CollisionIndex",
@@ -29,4 +30,6 @@ __all__ = [
     "check_relpath",
     "collision_key",
     "intake_directory",
+    "intake_zip",
+    "intake_zip_bytes",
 ]

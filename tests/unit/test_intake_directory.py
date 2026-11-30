@@ -17,7 +17,7 @@ from skilltrust.intake import (
     Limits,
     intake_directory,
 )
-from skilltrust.intake import directory as directory_mod
+from skilltrust.intake import _fs
 
 
 def write(root, rel, data=b"x"):
@@ -82,14 +82,14 @@ def test_intake_never_opens_for_writing(tmp_path, monkeypatch):
     write(tmp_path, "c.txt", b"data")
     before = sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*"))
     seen = []
-    real_open = directory_mod._open
+    real_open = _fs.open_fd
 
     def guarded_open(path, flags, *args, **kwargs):
         seen.append(flags)
         assert not flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND)
         return real_open(path, flags, *args, **kwargs)
 
-    monkeypatch.setattr(directory_mod, "_open", guarded_open)
+    monkeypatch.setattr(_fs, "open_fd", guarded_open)
     intake_directory(tmp_path)
     assert len(seen) == 2
     after = sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*"))
@@ -183,7 +183,7 @@ def test_hardlink_is_read_once_and_signalled(tmp_path):
 
 def test_file_swapped_after_listing_is_detected(tmp_path, monkeypatch):
     write(tmp_path, "a.txt", b"data")
-    real_fstat = directory_mod._fstat
+    real_fstat = _fs.fstat
 
     def swapped_fstat(fd):
         st = real_fstat(fd)
@@ -191,7 +191,7 @@ def test_file_swapped_after_listing_is_detected(tmp_path, monkeypatch):
         fake[1] = st.st_ino + 1  # st_ino
         return os.stat_result(fake)
 
-    monkeypatch.setattr(directory_mod, "_fstat", swapped_fstat)
+    monkeypatch.setattr(_fs, "fstat", swapped_fstat)
     rejected(tmp_path, "changed_during_intake")
 
 
@@ -318,7 +318,7 @@ def test_io_error_is_not_attributed_to_target(tmp_path, monkeypatch):
     def failing_open(*args, **kwargs):
         raise PermissionError("denied")
 
-    monkeypatch.setattr(directory_mod, "_open", failing_open)
+    monkeypatch.setattr(_fs, "open_fd", failing_open)
     with pytest.raises(IntakeError) as exc:
         intake_directory(tmp_path)
     assert exc.value.code == "io_error"

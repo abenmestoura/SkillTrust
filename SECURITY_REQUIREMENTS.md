@@ -28,8 +28,16 @@ These rules apply on every OS (ADR-008).
 - overlapping entries;
 - encrypted entries;
 - non-allowlisted compression methods (store, deflate);
-- inconsistent ZIP64 fields;
-- unexpected leading data.
+- any ZIP64 structure (sentinel values, ZIP64 extra fields or EOCD records): it is never needed within the limits, so it is rejected outright (ADR-022);
+- unexpected leading data, gaps between entries, data between the central directory and the EOCD, and trailing data: local records must tile the archive exactly;
+- more than one plausible EOCD record, or an EOCD signature inside the archive comment;
+- multi-disk archives;
+- an ambiguous data descriptor (both the 12- and 16-byte forms match);
+- non-ASCII names without the UTF-8 flag, invalid UTF-8 names, and Info-ZIP Unicode Path fields that disagree with the name;
+- symlink, device, FIFO or socket entries (Unix mode bits), Windows reparse-point entries, and entries whose directory/file type is ambiguous;
+- deflate streams that do not end exactly at the declared size, or whose CRC does not match.
+
+The archive itself is bounded by `max_total_bytes`. Declared sizes are checked against the limits before decompression, and decompression output is capped at the declared size. The compression ratio is checked per entry. Archive comments are allowed but ignored.
 
 Nested archives are opaque blobs and produce a finding. They are never expanded.
 
