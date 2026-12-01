@@ -14,6 +14,7 @@ python -m skilltrust scan skill.zip -o report.json --no-run-metadata
 ```
 
 Optional secret scanning with a Gitleaks 8.x executable you install yourself: `--gitleaks path/to/gitleaks` (never looked up on PATH).
+Optional Cisco skill-scanner 2.x, installed in its own virtual environment: `--skill-scanner path/to/venv/Scripts/skill-scanner.exe` (or `bin/skill-scanner`); only its offline default analyzers are run (ADR-034).
 
 Run it after installing the package, or from the repository root with `PYTHONPATH=src`. The report is canonical JSON (JCS). A one-line summary goes to stderr. Exit codes (ADR-016): `0` no material finding, `4` review required, `8` blocked, `+16` incomplete, `2` usage error, `1` internal error. `NO_MATERIAL_FINDING` is not a safety claim; see the report's `limitations`.
 

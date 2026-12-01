@@ -41,7 +41,7 @@ replace reading the LICENSE file at the pinned commit before integration
 
 | Tool | License | Verified? | Adapter compatibility notes |
 |---|---|---|---|
-| Cisco AI Defense `skill-scanner` | Apache-2.0 | Yes, 2026-12-01 (LICENSE file: Apache 2.0, Cisco Systems; pyproject `Apache-2.0`; PyPI 2.3.2) | Skill-specific; default analyzers static/bytecode/pipeline/correlation; LLM, VirusTotal, AI Defense, OSV are opt-in; zero network calls in the default scan not confirmed; ~25 runtime deps (litellm, openai, anthropic, fastapi…) |
+| Cisco AI Defense `skill-scanner` | Apache-2.0 | Yes, 2026-12-01 (LICENSE file: Apache 2.0, Cisco Systems; pyproject `Apache-2.0`; PyPI 2.3.2) | Skill-specific; default analyzers static/bytecode/pipeline/correlation; LLM, VirusTotal, AI Defense, OSV are opt-in; default scan made no Python-level network call under an audit hook (2026-12-01); ~25 runtime deps (litellm, openai, anthropic, fastapi…). **Integrated (ST-011b, ADR-034)** as a user-supplied executable in its own venv; never a SkillTrust dependency |
 | NVIDIA SkillSpector | Apache-2.0 | Yes (search result) | Skill-specific; produces scores — keep them as raw metadata only |
 | Snyk `agent-scan` | Apache-2.0 | Yes | Requires Snyk token and network; may execute commands from MCP configs → **incompatible** with ADR-001/ADR-003 as a default adapter |
 | Bandit | Apache-2.0 | No (prior knowledge) | Python scripts in skills |

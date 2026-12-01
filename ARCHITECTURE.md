@@ -16,7 +16,8 @@ The core is pure and deterministic: no clock, network or environment access. Tim
 - **Adapters:**
   - expose capabilities, version, rule digest, timeout and a structured result;
   - process separation is not a sandbox (THREAT_MODEL B4);
-  - plugins are never loaded from the target.
+  - plugins are never loaded from the target;
+  - shipped: Gitleaks 8.x (ADR-033) and Cisco skill-scanner 2.x (ADR-034), each an explicit user-supplied executable.
 - **Check results:** each check returns `PASS`, `FINDING`, `ERROR`, `SKIPPED` or `NOT_APPLICABLE` with a justification. Missing results are errors, not passes.
 - **Evidence:** store references and hashes, not secrets. Excerpts are off by default.
 - **Canonical JSON:**

@@ -1,7 +1,7 @@
 """Command-line interface (ST-010; ADR-016 exit codes; ADR-032 argparse).
 
     skilltrust scan PATH [--policy FILE] [--output FILE] [--text-excerpts] [--no-run-metadata]
-                         [--gitleaks EXE]
+                         [--gitleaks EXE] [--skill-scanner EXE]
 
 The JSON report goes to stdout (or --output) as canonical JSON (JCS) plus a
 newline; a one-line summary goes to stderr. Only tool-authored values are
@@ -20,7 +20,7 @@ from typing import Any, NoReturn, Sequence, TextIO
 
 from . import __version__
 from .canonical import canonicalize
-from .adapters import ToolUnusable, load_gitleaks
+from .adapters import ToolUnusable, load_gitleaks, load_skill_scanner
 from .checks import PolicyError
 from .intake import IntakeUsageError
 from .report import scan
@@ -51,6 +51,9 @@ def _parser() -> argparse.ArgumentParser:
                           help="Omit the non-reproducible 'run' object, so the output is byte-identical across runs.")
     scan_cmd.add_argument("--gitleaks", metavar="EXE",
                           help="Path to a Gitleaks 8.x executable to run as an adapter (ADR-033). Never looked up on PATH.")
+    scan_cmd.add_argument("--skill-scanner", metavar="EXE",
+                          help="Path to a Cisco skill-scanner 2.x executable to run as an adapter (ADR-034). "
+                               "Never looked up on PATH.")
     return parser
 
 
@@ -94,7 +97,10 @@ def main(argv: Sequence[str] | None = None, *, stdout: TextIO | None = None, std
     args = _parser().parse_args(argv)
     try:
         policy = read_policy(args.policy) if args.policy else default_policy()
-        adapters = [load_gitleaks(args.gitleaks, policy.limits["max_wall_ms"] / 1000)] if args.gitleaks else []
+        timeout_s = policy.limits["max_wall_ms"] / 1000
+        adapters = [load_gitleaks(args.gitleaks, timeout_s)] if args.gitleaks else []
+        if args.skill_scanner:
+            adapters.append(load_skill_scanner(args.skill_scanner, timeout_s))
         result = scan(args.path, policy, text_excerpts=args.text_excerpts, run_metadata=not args.no_run_metadata,
                       adapters=adapters)
         payload = canonicalize(result.report).decode("utf-8") + "\n"

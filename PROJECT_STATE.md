@@ -16,9 +16,10 @@ Snapshot date: **2026-11-30**. Update this file at each ticket completion. Only 
 | ST-009 | STEA correlation, two-axis verdict, default policy, properties P1–P10 (ADR-031) | `bf44c84` |
 | ST-010 | JSON report, `skilltrust scan` CLI (argparse), exit codes (ADR-016, ADR-032) | `d716bb6` |
 | ST-011 | Subprocess adapter runner and Gitleaks adapter (ADR-033) | `f06bca9` |
+| ST-011b | Cisco skill-scanner adapter (ADR-034) | see git log |
 
 ## Verified foundations (evidence, not documentation)
-Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below). At `bf44c84` (ST-009): **1440 passed, 14 skipped**. At `d716bb6` (ST-010): **1469 passed, 14 skipped**. At `f06bca9` (ST-011, real Gitleaks 8.30.1 present locally): **1502 passed, 14 skipped**.
+Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below). At `bf44c84` (ST-009): **1440 passed, 14 skipped**. At `d716bb6` (ST-010): **1469 passed, 14 skipped**. At `f06bca9` (ST-011, real Gitleaks 8.30.1 present locally): **1502 passed, 14 skipped**. With ST-011b (real skill-scanner 2.3.2 present locally): **1537 passed, 14 skipped**.
 CI run 46524667543 on `3720027`: Ubuntu, Windows and macOS × Python 3.12 / 3.14, **all 6 jobs passed**. This is the first completed macOS run; earlier macOS jobs got no runner, were cancelled, or failed on a since-fixed ZIP bug.
 CI run 46535296613 on `bf44c84` (ST-009): same matrix, **all 6 jobs passed**, including the STEA golden digest.
 CI run 46545347096 on `d716bb6` (ST-010): same matrix, **all 6 jobs passed**, including the whole-report golden digest.
@@ -54,10 +55,11 @@ These run on Linux CI, but skip reasons are not printed on success, so per-test 
 - Native rules (ST-007): no in-check preemption; worst-case cost is linear but can reach minutes on a 50 MiB adversarial package (RULES.md §13). Agent flag names not re-verified online.
 - No independent review of intake code yet (planned M5).
 - Adapters (ST-011): process separation is not a sandbox; Windows has no per-process CPU/memory limit (Job Objects deferred); the package is copied to a private temporary directory during an adapter run, so embedded secrets touch the disk briefly. CI installs the pinned Gitleaks 8.30.1 (SHA-256 checked, `scripts/ci_install_gitleaks.py`) and fails if it is missing; confirmed on all three OSes by CI run 46567058607.
+- skill-scanner (ST-011b): real target names reach the tool; no scanned-file list, so coverage is not verified per file (`.git/` content, which it skips, makes the check ERROR); its launcher hash does not pin the installed package; the no-network claim rests on an audit-hook run and source reading; CI does not install it, so its real-tool tests run only locally.
 - Native rules still run in-process: the child-process runner ADR-028 announced for ST-011 covers adapters only; moving native rules out of process is deferred.
 - Opt-in text excerpts rely on heuristic redaction; default excerpt hashes of short lines could be guessed by dictionary (ADR-030).
 
 ## Next
 - First usable alpha: `skilltrust scan PATH` on a directory or ZIP.
-- M3: second adapter (Cisco skill-scanner, ST-011b), then output comparison.
+- M3: output comparison across Gitleaks, skill-scanner and native rules (ST-011c).
 - STCE: specification only (TOKEN_EFFICIENCY_ENGINE.md).

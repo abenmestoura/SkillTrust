@@ -29,7 +29,8 @@ Ticket ids are `ST-NNN`. Threat categories are `STT-NNN` and tool threats are `T
 
 ## M3+
 - ST-011 Verify external scanner identity, license and interface; add one adapter (candidates in LICENSES.md). **Done 2026-12-01**: Gitleaks 8.x (`src/skilltrust/adapters/`; ADR-033).
-- ST-011b Second adapter: Cisco `skill-scanner` (Apache-2.0, verified 2026-12-01; ~25 Python dependencies; default-scan network behavior to verify), then compare outputs (ROADMAP M3).
+- ST-011b Second adapter: Cisco `skill-scanner` (Apache-2.0). **Done 2026-12-01**: `src/skilltrust/adapters/skill_scanner.py`; ADR-034.
+- ST-011c Compare Gitleaks, skill-scanner and native outputs on the same packages (ROADMAP M3).
 - ST-012 Benchmark runner and frozen dataset manifest.
 - ST-013 Document reproducibility and limitations; SARIF export.
 - ST-014 Review GitHub acquisition design before implementation.
