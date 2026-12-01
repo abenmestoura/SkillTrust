@@ -214,6 +214,168 @@
           "Static analysis only; runtime behavior not established."
         ]
       }
+    },
+    {
+      "description": "intake failed: null manifest, incomplete (ADR-032)",
+      "instance": {
+        "report_schema": "0.2",
+        "tool": {
+          "name": "skilltrust",
+          "version": "0.0.0"
+        },
+        "manifest_sha256": null,
+        "intake": {
+          "kind": "zip",
+          "archive_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "file_count": 2,
+          "total_bytes": 932
+        },
+        "policy": {
+          "id": "default",
+          "version": "0.2.0",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "algorithm": {
+          "id": "STEA",
+          "version": "0.2"
+        },
+        "taxonomy_version": "0.2",
+        "adapters": [],
+        "risk_verdict": "REVIEW_REQUIRED",
+        "completeness": "INCOMPLETE",
+        "reasons": [
+          {
+            "code": "MATERIAL_FINDING",
+            "axis": "risk",
+            "refs": [
+              "fd:3333333333333333333333333333333333333333333333333333333333333333"
+            ]
+          }
+        ],
+        "coverage": {
+          "completed": 1,
+          "planned": 1
+        },
+        "per_threat_coverage": [
+          {
+            "threat_id": "STT-024",
+            "completed": 1,
+            "planned": 1
+          },
+          {
+            "threat_id": "STT-017",
+            "completed": 0,
+            "planned": 0
+          }
+        ],
+        "checks": [
+          {
+            "id": "intake.archive-structure",
+            "required": true,
+            "status": "PASS",
+            "reason": "Archive structure validated.",
+            "threat_ids": [
+              "STT-024"
+            ],
+            "executor": {
+              "kind": "native",
+              "name": "skilltrust",
+              "version": "0.0.0"
+            }
+          }
+        ],
+        "findings": [
+          {
+            "id": "fd:3333333333333333333333333333333333333333333333333333333333333333",
+            "key": {
+              "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "threat_id": "STT-004",
+              "rule_class": "skilltrust:net.pipe-to-shell",
+              "span": {
+                "start_line": 3,
+                "end_line": 4
+              }
+            },
+            "path": "scripts/install.sh",
+            "severity": "high",
+            "status": "suspected",
+            "conflict": false,
+            "nature": "capability",
+            "families": [
+              "native-shell"
+            ],
+            "evidence_ids": [
+              "ev:1111111111111111111111111111111111111111111111111111111111111111",
+              "ev:2222222222222222222222222222222222222222222222222222222222222222"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "id": "ev:1111111111111111111111111111111111111111111111111111111111111111",
+            "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "scripts/install.sh",
+            "source": {
+              "kind": "native",
+              "name": "skilltrust",
+              "version": "0.0.0",
+              "rule_id": "net.pipe-to-shell",
+              "rule_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "threat_id": "STT-004",
+            "family": "native-shell",
+            "nature": "capability",
+            "severity": "high",
+            "status": "suspected",
+            "rationale": "Script pipes a remote download into a shell interpreter."
+          },
+          {
+            "id": "ev:2222222222222222222222222222222222222222222222222222222222222222",
+            "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "path": "scripts/install.sh",
+            "source": {
+              "kind": "native",
+              "name": "skilltrust",
+              "version": "0.0.0",
+              "rule_id": "net.pipe-to-shell",
+              "rule_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "threat_id": "STT-004",
+            "family": "native-shell",
+            "nature": "capability",
+            "severity": "high",
+            "status": "suspected",
+            "rationale": "Script pipes a remote download into a shell interpreter.",
+            "span": {
+              "start_line": 3,
+              "end_line": 4
+            },
+            "raw_score": {
+              "value": "0.83",
+              "scale": "adapter-native 0..1"
+            },
+            "calibrated_confidence_bps": null,
+            "excerpt": {
+              "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "length_bytes": 42,
+              "text": null
+            },
+            "related": [
+              {
+                "evidence_id": "ev:1111111111111111111111111111111111111111111111111111111111111111",
+                "relation": "corroborates"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Static analysis only; runtime behavior not established."
+        ],
+        "run": {
+          "started_at": "2026-11-30T10:00:00Z",
+          "duration_ms": 1234
+        }
+      }
     }
   ],
   "invalid": [
@@ -371,6 +533,18 @@
         [
           "del",
           "/policy/sha256"
+        ]
+      ]
+    },
+    {
+      "description": "manifest_sha256 neither sha256 nor null",
+      "expect": "oneOf",
+      "base": 0,
+      "patch": [
+        [
+          "set",
+          "/manifest_sha256",
+          "xyz"
         ]
       ]
     }

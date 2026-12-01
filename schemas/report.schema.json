@@ -15,7 +15,13 @@
       "required": ["name", "version"],
       "additionalProperties": false
     },
-    "manifest_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "manifest_sha256": {
+      "description": "null when intake or manifest construction failed; the report is then INCOMPLETE with an STT-024 finding (ADR-032).",
+      "oneOf": [
+        {"$ref": "common.schema.json#/$defs/sha256"},
+        {"type": "null"}
+      ]
+    },
     "intake": {
       "type": "object",
       "properties": {

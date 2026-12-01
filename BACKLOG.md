@@ -25,7 +25,7 @@ Ticket ids are `ST-NNN`. Threat categories are `STT-NNN` and tool threats are `T
 - ST-007 Native static checks with positive and negative fixtures (STT-004, 007, 012, 018, 021, 024). **Done 2026-11-30** (`src/skilltrust/rules/`, 26 rules; RULES.md; ADR-027, ADR-028, ADR-029).
 - ST-008 Normalize evidence; excerpts off by default; redaction tests. **Done 2026-11-30** (`src/skilltrust/evidence/`; ADR-030).
 - ST-009 STEA RFC 0002 correlation and two-axis policy (properties P1–P10). **Done 2026-11-30** (`src/skilltrust/stea/`; default policy; ADR-031).
-- ST-010 JSON report and CLI scan (Typer; exit codes per ADR-016).
+- ST-010 JSON report and CLI scan (exit codes per ADR-016). **Done 2026-12-01** (`src/skilltrust/report.py`, `src/skilltrust/cli.py`; argparse, no runtime dependency; ADR-032).
 
 ## M3+
 - ST-011 Verify external scanner identity, license and interface; add one adapter (candidates in LICENSES.md).

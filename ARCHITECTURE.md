@@ -2,9 +2,8 @@
 
 ## Stack
 - Python ≥ 3.12 (ADR-009).
-- No runtime dependencies in M0.
+- No runtime dependencies (the CLI uses the standard library's argparse, ADR-032).
 - Tests: pytest + jsonschema (ADR-010).
-- Typer is planned for the CLI at ST-010.
 - JSON Schemas are the single source of truth for data models (ADR-020, proposed).
 - The core stays independent of the CLI and of optional dependencies.
 

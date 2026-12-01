@@ -30,7 +30,7 @@ All are compatible with Apache-2.0 for development use.
 | Package | Purpose | Expected license | Status |
 |---|---|---|---|
 | PyYAML or ruamel.yaml | Restricted frontmatter loader (ST-005) | MIT | to verify from metadata on install |
-| Typer (+ Click) | CLI (ST-010) | MIT / BSD-3-Clause | to verify |
+| Typer (+ Click) | CLI (ST-010) | MIT / BSD-3-Clause | not adopted: argparse used instead (ADR-032) |
 | Hypothesis | Property-based tests (M1/M2) | MPL-2.0 (dev-only acceptable) | to verify |
 
 ## 3. Candidate external scanners (adapters, M3) — not integrated

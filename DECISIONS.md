@@ -172,3 +172,13 @@ Owner validation of decisions D1–D12 from the M0 independent review: 2026-11-3
   - **Ranking:** the third term is the max severity of all non-refuted findings, not of suspected ones only, so that confirming a finding never lowers the rank (P3).
   - Two different results for the same check id are an internal error (`SteaError`), never resolved by order.
 - Consequences: STEA is a pure function of (checks, evidence, policy); output is byte-identical across runs and OSes (golden digest test). The policy loader re-checks the schema by hand (no runtime JSON Schema dependency); tests keep both in agreement.
+
+## ADR-032 — CLI on argparse; report for failed intake (ST-010)
+- Date: 2026-12-01 · Status: **accepted** (owner, 2026-12-01)
+- Decision:
+  - The CLI uses the standard library's `argparse`; Typer is not adopted, so SkillTrust keeps zero runtime dependencies. Usage errors exit `2`, matching ADR-016.
+  - `skilltrust scan PATH` takes a directory or a ZIP file (a path that is not a directory is read as a ZIP). The report goes to stdout or `--output` as canonical JSON (JCS) plus a newline; a one-line summary with only tool-authored values goes to stderr. `--text-excerpts` enables ADR-030 excerpts; `--no-run-metadata` omits `run` for byte-identical output.
+  - A `--policy` file is read with a 1 MiB cap and rejects duplicate keys, floats, NaN and non-UTF-8 input (usage error).
+  - `report.manifest_sha256` may be `null` when intake or manifest construction failed; the report is then `INCOMPLETE` with an STT-024 finding (schema change, report v0.2 stays compatible for existing producers).
+  - The policy's `max_wall_ms` also bounds the check phase: checks not started before the deadline are `SKIPPED` (structural checks always run), so the result is `INCOMPLETE`.
+- Consequences: Help output is plainer than Typer's. `archive_sha256` is null when ZIP intake fails, so a failed report does not identify the archive bytes.

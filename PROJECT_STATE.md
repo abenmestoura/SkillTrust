@@ -14,9 +14,10 @@ Snapshot date: **2026-11-30**. Update this file at each ticket completion. Only 
 | ST-007 | 26 native static rules, engine without regex, lock (ADR-027..029) | `3720027` |
 | ST-008 | Evidence normalization, hash excerpts, opt-in redacted text (ADR-030) | `5fccf60` |
 | ST-009 | STEA correlation, two-axis verdict, default policy, properties P1–P10 (ADR-031) | `bf44c84` |
+| ST-010 | JSON report, `skilltrust scan` CLI (argparse), exit codes (ADR-016, ADR-032) | see git log |
 
 ## Verified foundations (evidence, not documentation)
-Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below). At `bf44c84` (ST-009): **1440 passed, 14 skipped**.
+Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below). At `bf44c84` (ST-009): **1440 passed, 14 skipped**. With ST-010: **1469 passed, 14 skipped**.
 CI run 46524667543 on `3720027`: Ubuntu, Windows and macOS × Python 3.12 / 3.14, **all 6 jobs passed**. This is the first completed macOS run; earlier macOS jobs got no runner, were cancelled, or failed on a since-fixed ZIP bug.
 CI run 46535296613 on `bf44c84` (ST-009): same matrix, **all 6 jobs passed**, including the STEA golden digest.
 
@@ -31,7 +32,7 @@ CI run 46535296613 on `bf44c84` (ST-009): same matrix, **all 6 jobs passed**, in
 | Tamper detection | Validated | changed byte / name / added file ⇒ different digest | No signature yet (M6) |
 | Secure SKILL.md parsing | Validated | `test_skill_md.py`, `test_yaml_subset.py` | Subset only; legitimate YAML features outside it are rejected (by design) |
 | Hidden-content inventory | Validated | `test_skill_md.py`; rules in `test_rules_catalog.py` | STT-021 rules use it since ST-007 |
-| Reproducibility | Validated in-process | reruns and order-independence tests; STEA golden digest (`test_stea.py`) identical on Linux, Windows and macOS (CI run 46535296613) | Manifest golden and STEA golden only; no full-report cross-OS comparison yet (ST-010) |
+| Reproducibility | Validated in-process | reruns and order-independence tests; STEA golden digest (`test_stea.py`) identical on Linux, Windows and macOS (CI run 46535296613) | Whole-report golden digest added in ST-010 (`test_cli.py`), not yet run on CI |
 | STEA verdict (P1–P10) | Validated (Win, Linux, macOS CI) | `tests/unit/test_stea.py` (seeded properties, 60 seeds each); CI run 46535296613 | Pseudo-random, not exhaustive |
 | Windows, Linux and macOS | Validated | CI matrix (run 46524667543) | One green macOS run so far |
 
@@ -51,5 +52,6 @@ These run on Linux CI, but skip reasons are not printed on success, so per-test 
 - Opt-in text excerpts rely on heuristic redaction; default excerpt hashes of short lines could be guessed by dictionary (ADR-030).
 
 ## Next
-- ST-010 JSON report and CLI scan (Typer needs approval as the first runtime dependency).
+- First usable alpha: `skilltrust scan PATH` on a directory or ZIP.
+- M3: ST-011 first external scanner adapter (identity, license and interface to verify first).
 - STCE: specification only (TOKEN_EFFICIENCY_ENGINE.md).
