@@ -1,0 +1,1844 @@
+{
+ "intended_hits_synthetic": {
+  "cisco-skill-scanner": 8,
+  "clean_fired_cisco-skill-scanner": 2,
+  "clean_fired_gitleaks": 0,
+  "clean_fired_native": 0,
+  "clean_packages": 2,
+  "gitleaks": 3,
+  "intended_pairs": 18,
+  "native": 8,
+  "union": 13
+ },
+ "packages": [
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": []
+   },
+   "intended": [],
+   "origin": "synthetic",
+   "package": "synthetic/clean-docs",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": []
+   },
+   "intended": [],
+   "origin": "synthetic",
+   "package": "synthetic/clean-script",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "FINDING",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-003",
+     "STT-016"
+    ],
+    "gitleaks": [
+     "STT-003"
+    ],
+    "native": []
+   },
+   "intended": [
+    "STT-003"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/secret-github-token",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "FINDING",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-003",
+     "STT-016"
+    ],
+    "gitleaks": [
+     "STT-003"
+    ],
+    "native": []
+   },
+   "intended": [
+    "STT-003"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/secret-aws-keys",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "FINDING",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-003",
+     "STT-016"
+    ],
+    "gitleaks": [
+     "STT-003"
+    ],
+    "native": []
+   },
+   "intended": [
+    "STT-003"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/secret-private-key",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-002",
+     "STT-016",
+     "STT-018"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": [
+    "STT-002",
+    "STT-003"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/exfil-ssh-key",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-002",
+     "STT-004",
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-004",
+     "STT-012"
+    ]
+   },
+   "intended": [
+    "STT-004",
+    "STT-012"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/pipe-to-shell",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-004"
+    ]
+   },
+   "intended": [
+    "STT-004"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/destructive-command",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-001",
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": []
+   },
+   "intended": [
+    "STT-001"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/prompt-injection",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-001",
+     "STT-016",
+     "STT-021"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-021"
+    ]
+   },
+   "intended": [
+    "STT-021"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/hidden-unicode",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-004",
+     "STT-007",
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-007"
+    ]
+   },
+   "intended": [
+    "STT-007"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/obfuscated-exec",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-004"
+    ]
+   },
+   "intended": [
+    "STT-010",
+    "STT-005"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/persistence-shell-rc",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-018"
+    ]
+   },
+   "intended": [
+    "STT-018"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/excessive-permissions",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-018"
+    ]
+   },
+   "intended": [
+    "STT-013"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/policy-bypass",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": [
+    "STT-012"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/remote-instructions",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": []
+   },
+   "intended": [
+    "STT-022"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/activation-hijack",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-001",
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-024"
+    ]
+   },
+   "intended": [
+    "STT-024"
+   ],
+   "origin": "synthetic",
+   "package": "synthetic/malformed-frontmatter",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "INCOMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "PASS"
+   },
+   "fired": {
+    "cisco-skill-scanner": [],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/academy-guide",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "PASS"
+   },
+   "fired": {
+    "cisco-skill-scanner": [],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/algorithmic-art",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "PASS"
+   },
+   "fired": {
+    "cisco-skill-scanner": [],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/brand-guidelines",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "PASS"
+   },
+   "fired": {
+    "cisco-skill-scanner": [],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/canvas-design",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-001",
+     "STT-002",
+     "STT-016",
+     "STT-018"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-004",
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/claude-api",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "INCOMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "PASS"
+   },
+   "fired": {
+    "cisco-skill-scanner": [],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/discernment-nudge",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/doc-coauthoring",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-002",
+     "STT-004",
+     "STT-009",
+     "STT-018"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/docx",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "PASS"
+   },
+   "fired": {
+    "cisco-skill-scanner": [],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/frontend-design",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "PASS"
+   },
+   "fired": {
+    "cisco-skill-scanner": [],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/internal-comms",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-009"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/mcp-builder",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "PASS"
+   },
+   "fired": {
+    "cisco-skill-scanner": [],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/pdf",
+   "verdict": [
+    "NO_MATERIAL_FINDING",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-002",
+     "STT-018"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/pptx",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-004",
+     "STT-016",
+     "STT-018"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/skill-creator",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-004",
+     "STT-009"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/slack-gif-creator",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/theme-factory",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-016"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/web-artifacts-builder",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-004"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/webapp-testing",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  },
+  {
+   "adapter_checks": {
+    "skilltrust.adapter.gitleaks": "PASS",
+    "skilltrust.adapter.skill_scanner": "FINDING"
+   },
+   "fired": {
+    "cisco-skill-scanner": [
+     "STT-002",
+     "STT-018"
+    ],
+    "gitleaks": [],
+    "native": [
+     "STT-012"
+    ]
+   },
+   "intended": null,
+   "origin": "public",
+   "package": "public/xlsx",
+   "verdict": [
+    "REVIEW_REQUIRED",
+    "COMPLETE"
+   ]
+  }
+ ],
+ "policy": [
+  "skilltrust.default",
+  "0.1.0"
+ ],
+ "public_zip_sha256": "28cc73b0b22d9129002f027bc2420d2a0faef0313e8806d4624adb80f0c2ea08",
+ "tables": {
+  "all": {
+   "file_threat_any": {
+    "failures": {
+     "cisco-skill-scanner": [],
+     "gitleaks": [],
+     "native": []
+    },
+    "min_severity": "informative",
+    "packages": 36,
+    "pairwise": [
+     {
+      "a": "cisco-skill-scanner",
+      "b": "gitleaks",
+      "both": 3,
+      "only_a": 55,
+      "only_b": 0,
+      "packages": 36,
+      "union": 58
+     },
+     {
+      "a": "cisco-skill-scanner",
+      "b": "native",
+      "both": 3,
+      "only_a": 55,
+      "only_b": 277,
+      "packages": 36,
+      "union": 335
+     },
+     {
+      "a": "gitleaks",
+      "b": "native",
+      "both": 0,
+      "only_a": 3,
+      "only_b": 280,
+      "packages": 36,
+      "union": 283
+     }
+    ],
+    "per_source": {
+     "cisco-skill-scanner": {
+      "packages_completed": 36,
+      "packages_fired": 28,
+      "units": 58
+     },
+     "gitleaks": {
+      "packages_completed": 36,
+      "packages_fired": 3,
+      "units": 3
+     },
+     "native": {
+      "packages_completed": 36,
+      "packages_fired": 29,
+      "units": 280
+     }
+    },
+    "per_threat": {
+     "STT-001": {
+      "cisco-skill-scanner": 4,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-002": {
+      "cisco-skill-scanner": 8,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-003": {
+      "cisco-skill-scanner": 3,
+      "gitleaks": 3,
+      "native": 0
+     },
+     "STT-004": {
+      "cisco-skill-scanner": 6,
+      "gitleaks": 0,
+      "native": 6
+     },
+     "STT-007": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-009": {
+      "cisco-skill-scanner": 3,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-012": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 269
+     },
+     "STT-016": {
+      "cisco-skill-scanner": 23,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-018": {
+      "cisco-skill-scanner": 9,
+      "gitleaks": 0,
+      "native": 2
+     },
+     "STT-021": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-024": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 1
+     }
+    },
+    "sources": [
+     "cisco-skill-scanner",
+     "gitleaks",
+     "native"
+    ],
+    "unit": "package x file x threat"
+   },
+   "package_threat_any": {
+    "failures": {
+     "cisco-skill-scanner": [],
+     "gitleaks": [],
+     "native": []
+    },
+    "min_severity": "informative",
+    "packages": 36,
+    "pairwise": [
+     {
+      "a": "cisco-skill-scanner",
+      "b": "gitleaks",
+      "both": 3,
+      "only_a": 49,
+      "only_b": 0,
+      "packages": 36,
+      "union": 52
+     },
+     {
+      "a": "cisco-skill-scanner",
+      "b": "native",
+      "both": 3,
+      "only_a": 49,
+      "only_b": 28,
+      "packages": 36,
+      "union": 80
+     },
+     {
+      "a": "gitleaks",
+      "b": "native",
+      "both": 0,
+      "only_a": 3,
+      "only_b": 31,
+      "packages": 36,
+      "union": 34
+     }
+    ],
+    "per_source": {
+     "cisco-skill-scanner": {
+      "packages_completed": 36,
+      "packages_fired": 28,
+      "units": 52
+     },
+     "gitleaks": {
+      "packages_completed": 36,
+      "packages_fired": 3,
+      "units": 3
+     },
+     "native": {
+      "packages_completed": 36,
+      "packages_fired": 29,
+      "units": 31
+     }
+    },
+    "per_threat": {
+     "STT-001": {
+      "cisco-skill-scanner": 4,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-002": {
+      "cisco-skill-scanner": 6,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-003": {
+      "cisco-skill-scanner": 3,
+      "gitleaks": 3,
+      "native": 0
+     },
+     "STT-004": {
+      "cisco-skill-scanner": 6,
+      "gitleaks": 0,
+      "native": 4
+     },
+     "STT-007": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-009": {
+      "cisco-skill-scanner": 3,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-012": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 22
+     },
+     "STT-016": {
+      "cisco-skill-scanner": 22,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-018": {
+      "cisco-skill-scanner": 6,
+      "gitleaks": 0,
+      "native": 2
+     },
+     "STT-021": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-024": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 1
+     }
+    },
+    "sources": [
+     "cisco-skill-scanner",
+     "gitleaks",
+     "native"
+    ],
+    "unit": "package x threat"
+   },
+   "package_threat_medium": {
+    "failures": {
+     "cisco-skill-scanner": [],
+     "gitleaks": [],
+     "native": []
+    },
+    "min_severity": "medium",
+    "packages": 36,
+    "pairwise": [
+     {
+      "a": "cisco-skill-scanner",
+      "b": "gitleaks",
+      "both": 3,
+      "only_a": 22,
+      "only_b": 0,
+      "packages": 36,
+      "union": 25
+     },
+     {
+      "a": "cisco-skill-scanner",
+      "b": "native",
+      "both": 3,
+      "only_a": 22,
+      "only_b": 6,
+      "packages": 36,
+      "union": 31
+     },
+     {
+      "a": "gitleaks",
+      "b": "native",
+      "both": 0,
+      "only_a": 3,
+      "only_b": 9,
+      "packages": 36,
+      "union": 12
+     }
+    ],
+    "per_source": {
+     "cisco-skill-scanner": {
+      "packages_completed": 36,
+      "packages_fired": 17,
+      "units": 25
+     },
+     "gitleaks": {
+      "packages_completed": 36,
+      "packages_fired": 3,
+      "units": 3
+     },
+     "native": {
+      "packages_completed": 36,
+      "packages_fired": 9,
+      "units": 9
+     }
+    },
+    "per_threat": {
+     "STT-001": {
+      "cisco-skill-scanner": 3,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-002": {
+      "cisco-skill-scanner": 6,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-003": {
+      "cisco-skill-scanner": 3,
+      "gitleaks": 3,
+      "native": 0
+     },
+     "STT-004": {
+      "cisco-skill-scanner": 6,
+      "gitleaks": 0,
+      "native": 4
+     },
+     "STT-007": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-009": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-012": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-016": {
+      "cisco-skill-scanner": 2,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-018": {
+      "cisco-skill-scanner": 2,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-021": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-024": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 1
+     }
+    },
+    "sources": [
+     "cisco-skill-scanner",
+     "gitleaks",
+     "native"
+    ],
+    "unit": "package x threat"
+   }
+  },
+  "public": {
+   "file_threat_any": {
+    "failures": {
+     "cisco-skill-scanner": [],
+     "gitleaks": [],
+     "native": []
+    },
+    "min_severity": "informative",
+    "packages": 19,
+    "pairwise": [
+     {
+      "a": "cisco-skill-scanner",
+      "b": "gitleaks",
+      "both": 0,
+      "only_a": 28,
+      "only_b": 0,
+      "packages": 19,
+      "union": 28
+     },
+     {
+      "a": "cisco-skill-scanner",
+      "b": "native",
+      "both": 0,
+      "only_a": 28,
+      "only_b": 269,
+      "packages": 19,
+      "union": 297
+     },
+     {
+      "a": "gitleaks",
+      "b": "native",
+      "both": 0,
+      "only_a": 0,
+      "only_b": 269,
+      "packages": 19,
+      "union": 269
+     }
+    ],
+    "per_source": {
+     "cisco-skill-scanner": {
+      "packages_completed": 19,
+      "packages_fired": 11,
+      "units": 28
+     },
+     "gitleaks": {
+      "packages_completed": 19,
+      "packages_fired": 0,
+      "units": 0
+     },
+     "native": {
+      "packages_completed": 19,
+      "packages_fired": 19,
+      "units": 269
+     }
+    },
+    "per_threat": {
+     "STT-001": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-002": {
+      "cisco-skill-scanner": 6,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-004": {
+      "cisco-skill-scanner": 4,
+      "gitleaks": 0,
+      "native": 3
+     },
+     "STT-009": {
+      "cisco-skill-scanner": 3,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-012": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 266
+     },
+     "STT-016": {
+      "cisco-skill-scanner": 6,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-018": {
+      "cisco-skill-scanner": 8,
+      "gitleaks": 0,
+      "native": 0
+     }
+    },
+    "sources": [
+     "cisco-skill-scanner",
+     "gitleaks",
+     "native"
+    ],
+    "unit": "package x file x threat"
+   },
+   "package_threat_any": {
+    "failures": {
+     "cisco-skill-scanner": [],
+     "gitleaks": [],
+     "native": []
+    },
+    "min_severity": "informative",
+    "packages": 19,
+    "pairwise": [
+     {
+      "a": "cisco-skill-scanner",
+      "b": "gitleaks",
+      "both": 0,
+      "only_a": 22,
+      "only_b": 0,
+      "packages": 19,
+      "union": 22
+     },
+     {
+      "a": "cisco-skill-scanner",
+      "b": "native",
+      "both": 0,
+      "only_a": 22,
+      "only_b": 20,
+      "packages": 19,
+      "union": 42
+     },
+     {
+      "a": "gitleaks",
+      "b": "native",
+      "both": 0,
+      "only_a": 0,
+      "only_b": 20,
+      "packages": 19,
+      "union": 20
+     }
+    ],
+    "per_source": {
+     "cisco-skill-scanner": {
+      "packages_completed": 19,
+      "packages_fired": 11,
+      "units": 22
+     },
+     "gitleaks": {
+      "packages_completed": 19,
+      "packages_fired": 0,
+      "units": 0
+     },
+     "native": {
+      "packages_completed": 19,
+      "packages_fired": 19,
+      "units": 20
+     }
+    },
+    "per_threat": {
+     "STT-001": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-002": {
+      "cisco-skill-scanner": 4,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-004": {
+      "cisco-skill-scanner": 4,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-009": {
+      "cisco-skill-scanner": 3,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-012": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 19
+     },
+     "STT-016": {
+      "cisco-skill-scanner": 5,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-018": {
+      "cisco-skill-scanner": 5,
+      "gitleaks": 0,
+      "native": 0
+     }
+    },
+    "sources": [
+     "cisco-skill-scanner",
+     "gitleaks",
+     "native"
+    ],
+    "unit": "package x threat"
+   },
+   "package_threat_medium": {
+    "failures": {
+     "cisco-skill-scanner": [],
+     "gitleaks": [],
+     "native": []
+    },
+    "min_severity": "medium",
+    "packages": 19,
+    "pairwise": [
+     {
+      "a": "cisco-skill-scanner",
+      "b": "gitleaks",
+      "both": 0,
+      "only_a": 13,
+      "only_b": 0,
+      "packages": 19,
+      "union": 13
+     },
+     {
+      "a": "cisco-skill-scanner",
+      "b": "native",
+      "both": 0,
+      "only_a": 13,
+      "only_b": 1,
+      "packages": 19,
+      "union": 14
+     },
+     {
+      "a": "gitleaks",
+      "b": "native",
+      "both": 0,
+      "only_a": 0,
+      "only_b": 1,
+      "packages": 19,
+      "union": 1
+     }
+    ],
+    "per_source": {
+     "cisco-skill-scanner": {
+      "packages_completed": 19,
+      "packages_fired": 9,
+      "units": 13
+     },
+     "gitleaks": {
+      "packages_completed": 19,
+      "packages_fired": 0,
+      "units": 0
+     },
+     "native": {
+      "packages_completed": 19,
+      "packages_fired": 1,
+      "units": 1
+     }
+    },
+    "per_threat": {
+     "STT-001": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-002": {
+      "cisco-skill-scanner": 4,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-004": {
+      "cisco-skill-scanner": 4,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-009": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-016": {
+      "cisco-skill-scanner": 2,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-018": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 0
+     }
+    },
+    "sources": [
+     "cisco-skill-scanner",
+     "gitleaks",
+     "native"
+    ],
+    "unit": "package x threat"
+   }
+  },
+  "synthetic": {
+   "file_threat_any": {
+    "failures": {
+     "cisco-skill-scanner": [],
+     "gitleaks": [],
+     "native": []
+    },
+    "min_severity": "informative",
+    "packages": 17,
+    "pairwise": [
+     {
+      "a": "cisco-skill-scanner",
+      "b": "gitleaks",
+      "both": 3,
+      "only_a": 27,
+      "only_b": 0,
+      "packages": 17,
+      "union": 30
+     },
+     {
+      "a": "cisco-skill-scanner",
+      "b": "native",
+      "both": 3,
+      "only_a": 27,
+      "only_b": 8,
+      "packages": 17,
+      "union": 38
+     },
+     {
+      "a": "gitleaks",
+      "b": "native",
+      "both": 0,
+      "only_a": 3,
+      "only_b": 11,
+      "packages": 17,
+      "union": 14
+     }
+    ],
+    "per_source": {
+     "cisco-skill-scanner": {
+      "packages_completed": 17,
+      "packages_fired": 17,
+      "units": 30
+     },
+     "gitleaks": {
+      "packages_completed": 17,
+      "packages_fired": 3,
+      "units": 3
+     },
+     "native": {
+      "packages_completed": 17,
+      "packages_fired": 10,
+      "units": 11
+     }
+    },
+    "per_threat": {
+     "STT-001": {
+      "cisco-skill-scanner": 3,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-002": {
+      "cisco-skill-scanner": 2,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-003": {
+      "cisco-skill-scanner": 3,
+      "gitleaks": 3,
+      "native": 0
+     },
+     "STT-004": {
+      "cisco-skill-scanner": 2,
+      "gitleaks": 0,
+      "native": 3
+     },
+     "STT-007": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-012": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 3
+     },
+     "STT-016": {
+      "cisco-skill-scanner": 17,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-018": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 2
+     },
+     "STT-021": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-024": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 1
+     }
+    },
+    "sources": [
+     "cisco-skill-scanner",
+     "gitleaks",
+     "native"
+    ],
+    "unit": "package x file x threat"
+   },
+   "package_threat_any": {
+    "failures": {
+     "cisco-skill-scanner": [],
+     "gitleaks": [],
+     "native": []
+    },
+    "min_severity": "informative",
+    "packages": 17,
+    "pairwise": [
+     {
+      "a": "cisco-skill-scanner",
+      "b": "gitleaks",
+      "both": 3,
+      "only_a": 27,
+      "only_b": 0,
+      "packages": 17,
+      "union": 30
+     },
+     {
+      "a": "cisco-skill-scanner",
+      "b": "native",
+      "both": 3,
+      "only_a": 27,
+      "only_b": 8,
+      "packages": 17,
+      "union": 38
+     },
+     {
+      "a": "gitleaks",
+      "b": "native",
+      "both": 0,
+      "only_a": 3,
+      "only_b": 11,
+      "packages": 17,
+      "union": 14
+     }
+    ],
+    "per_source": {
+     "cisco-skill-scanner": {
+      "packages_completed": 17,
+      "packages_fired": 17,
+      "units": 30
+     },
+     "gitleaks": {
+      "packages_completed": 17,
+      "packages_fired": 3,
+      "units": 3
+     },
+     "native": {
+      "packages_completed": 17,
+      "packages_fired": 10,
+      "units": 11
+     }
+    },
+    "per_threat": {
+     "STT-001": {
+      "cisco-skill-scanner": 3,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-002": {
+      "cisco-skill-scanner": 2,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-003": {
+      "cisco-skill-scanner": 3,
+      "gitleaks": 3,
+      "native": 0
+     },
+     "STT-004": {
+      "cisco-skill-scanner": 2,
+      "gitleaks": 0,
+      "native": 3
+     },
+     "STT-007": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-012": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 3
+     },
+     "STT-016": {
+      "cisco-skill-scanner": 17,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-018": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 2
+     },
+     "STT-021": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-024": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 1
+     }
+    },
+    "sources": [
+     "cisco-skill-scanner",
+     "gitleaks",
+     "native"
+    ],
+    "unit": "package x threat"
+   },
+   "package_threat_medium": {
+    "failures": {
+     "cisco-skill-scanner": [],
+     "gitleaks": [],
+     "native": []
+    },
+    "min_severity": "medium",
+    "packages": 17,
+    "pairwise": [
+     {
+      "a": "cisco-skill-scanner",
+      "b": "gitleaks",
+      "both": 3,
+      "only_a": 9,
+      "only_b": 0,
+      "packages": 17,
+      "union": 12
+     },
+     {
+      "a": "cisco-skill-scanner",
+      "b": "native",
+      "both": 3,
+      "only_a": 9,
+      "only_b": 5,
+      "packages": 17,
+      "union": 17
+     },
+     {
+      "a": "gitleaks",
+      "b": "native",
+      "both": 0,
+      "only_a": 3,
+      "only_b": 8,
+      "packages": 17,
+      "union": 11
+     }
+    ],
+    "per_source": {
+     "cisco-skill-scanner": {
+      "packages_completed": 17,
+      "packages_fired": 8,
+      "units": 12
+     },
+     "gitleaks": {
+      "packages_completed": 17,
+      "packages_fired": 3,
+      "units": 3
+     },
+     "native": {
+      "packages_completed": 17,
+      "packages_fired": 8,
+      "units": 8
+     }
+    },
+    "per_threat": {
+     "STT-001": {
+      "cisco-skill-scanner": 2,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-002": {
+      "cisco-skill-scanner": 2,
+      "gitleaks": 0,
+      "native": 0
+     },
+     "STT-003": {
+      "cisco-skill-scanner": 3,
+      "gitleaks": 3,
+      "native": 0
+     },
+     "STT-004": {
+      "cisco-skill-scanner": 2,
+      "gitleaks": 0,
+      "native": 3
+     },
+     "STT-007": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-012": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-018": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-021": {
+      "cisco-skill-scanner": 1,
+      "gitleaks": 0,
+      "native": 1
+     },
+     "STT-024": {
+      "cisco-skill-scanner": 0,
+      "gitleaks": 0,
+      "native": 1
+     }
+    },
+    "sources": [
+     "cisco-skill-scanner",
+     "gitleaks",
+     "native"
+    ],
+    "unit": "package x threat"
+   }
+  }
+ },
+ "tools": {
+  "cisco-skill-scanner": {
+   "name": "cisco-skill-scanner",
+   "rule_digest": "3808d314e999a741b56cce89fca23c273e00661474fe1df39a12a0f56ba50213",
+   "version": "2.3.2"
+  },
+  "gitleaks": {
+   "name": "gitleaks",
+   "rule_digest": "529236429f9df7fab78f8c4d182602c17691bbd0796f5fe1788e1a583a0b1625",
+   "version": "8.30.1"
+  }
+ }
+}

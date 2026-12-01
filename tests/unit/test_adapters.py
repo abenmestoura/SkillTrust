@@ -99,6 +99,8 @@ def test_secret_evidence_never_gets_text_excerpts(tmp_path):
         ("error", "gitleaks_exit_1"),
         ("wrong_exit", "gitleaks_exit_output_mismatch"),
         ("unredacted", "gitleaks_unredacted_output"),
+        ("unredacted_match", "gitleaks_unredacted_output"),
+        ("skip_text", "gitleaks_byte_count_mismatch"),
         ("unknown_file", "gitleaks_unknown_file"),
         ("bad_rule", "gitleaks_malformed_output"),
         ("malformed", "gitleaks_malformed_output"),
@@ -115,6 +117,23 @@ def test_tool_failures_are_errors_never_passes(tmp_path, mode, code):
     assert check["status"] == "ERROR" and check["reason"] == f"Analysis incomplete: {code}."
     assert not [e for e in result.report["evidence"] if e["source"]["kind"] == "adapter"]
     assert "real-secret-value" not in json.dumps(result.report)
+
+
+@pytest.mark.parametrize("mode", ["skip_binary", "context_match"])
+def test_skipped_binaries_and_context_matches_are_accepted(tmp_path, mode):
+    # ST-011c: Gitleaks skips binary content types and keeps context around redacted values.
+    files = {"env.sh": "KEY=FAKE_SECRET_MARK\n", "font.ttf": b"\x00\x01binary\x00"}
+    result = scan(write_skill(tmp_path / "s", files), default_policy(), adapters=[FakeGitleaks(mode)])
+    assert adapter_check(result.report)["status"] == "FINDING"
+
+
+@pytest.mark.parametrize(("low", "high", "ok"), [(5, 5, True), (3, 9, True), (6, 9, False), (1, 4, False)])
+def test_parse_report_byte_range(low, high, ok):
+    if ok:
+        assert parse_report(0, b"[]", b"scanned ~5 bytes\n", low, high) == []
+    else:
+        with pytest.raises(CheckIncomplete):
+            parse_report(0, b"[]", b"scanned ~5 bytes\n", low, high)
 
 
 def test_out_of_range_span_is_rejected_by_normalization(tmp_path):
@@ -170,10 +189,10 @@ def test_temporary_copy_is_removed(tmp_path, monkeypatch):
 )
 def test_parse_report(returncode, stdout, stderr, code):
     if code is None:
-        assert parse_report(returncode, stdout, stderr, 5) == []
+        assert parse_report(returncode, stdout, stderr, 5, 5) == []
     else:
         with pytest.raises(CheckIncomplete) as exc:
-            parse_report(returncode, stdout, stderr, 5)
+            parse_report(returncode, stdout, stderr, 5, 5)
         assert exc.value.code == code
 
 

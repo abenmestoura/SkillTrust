@@ -4,7 +4,10 @@ Verified 2026-12-01 against Gitleaks v8.30.1 (MIT, LICENSES.md): `gitleaks dir`
 scans files; exit code is 0 when nothing is found, `--exit-code` when leaks
 are found and 1 on error; a missing target exits 0 with an empty report, so
 the scanned byte count logged on stderr is checked against the materialized
-bytes (fail closed).
+bytes (fail closed). Gitleaks skips files it detects as binary (by content
+type, e.g. fonts, PDF, archives), so the count must lie between the bytes of
+the files without a NUL byte, which it must always scan, and the total
+(ST-011c, ADR-035).
 
 Hardening against the target steering the tool:
 * files are written with generated flat names (`f00001`...), so target names
@@ -82,7 +85,7 @@ class Gitleaks:
             target = os.path.join(workdir, "in")
             os.mkdir(target)
             digests = {e["path"]: e["sha256"] for e in manifest["entries"]}
-            total = 0
+            total = text = 0
             for index, f in enumerate(snapshot.files, start=1):
                 name = f"f{index:05d}"
                 path = unicodedata.normalize("NFC", f.path)
@@ -90,6 +93,7 @@ class Gitleaks:
                 with open(os.path.join(target, name), "xb") as fh:
                     fh.write(f.data)
                 total += len(f.data)
+                text += 0 if b"\x00" in f.data else len(f.data)
             config = os.path.join(workdir, "config.toml")
             with open(config, "xb") as fh:
                 fh.write(CONFIG)
@@ -97,7 +101,7 @@ class Gitleaks:
                 result = run_tool(self.exe, self._args(workdir, target, config), workdir, timeout_s=self.timeout_s)
             except ToolFailure as exc:
                 raise CheckIncomplete(f"gitleaks_{exc.code}") from None
-            findings = parse_report(result.returncode, result.stdout, result.stderr, total)
+            findings = parse_report(result.returncode, result.stdout, result.stderr, text, total)
             evidence = [self._evidence(item, target, names) for item in findings]
         if not evidence:
             return CheckOutcome("PASS", f"Gitleaks {self.version} reported no secret pattern over {total} bytes.")
@@ -150,11 +154,11 @@ def _valid_item(item: Any) -> bool:
             and all(isinstance(x, int) and not isinstance(x, bool) for x in (start, end)) and 1 <= start <= end)
 
 
-def parse_report(returncode: int, stdout: bytes, stderr: bytes, expected_bytes: int) -> list[dict[str, Any]]:
+def parse_report(returncode: int, stdout: bytes, stderr: bytes, min_bytes: int, max_bytes: int) -> list[dict[str, Any]]:
     """Validate a Gitleaks run and return its findings (fail closed on any doubt)."""
     if returncode not in (0, LEAK_EXIT):
         raise CheckIncomplete(f"gitleaks_exit_{returncode}" if 0 <= returncode < 1000 else "gitleaks_exit_abnormal")
-    if scanned_bytes(stderr) != expected_bytes:
+    if not min_bytes <= scanned_bytes(stderr) <= max_bytes:
         raise CheckIncomplete("gitleaks_byte_count_mismatch")
     try:
         items = json.loads(stdout.decode("utf-8"), parse_float=str, parse_constant=str)
@@ -162,7 +166,8 @@ def parse_report(returncode: int, stdout: bytes, stderr: bytes, expected_bytes: 
         raise CheckIncomplete("gitleaks_malformed_output") from None
     if not isinstance(items, list) or not all(_valid_item(i) for i in items):
         raise CheckIncomplete("gitleaks_malformed_output")
-    if any(i.get("Secret") != REDACTED or i.get("Match") != REDACTED for i in items):
+    # Match may keep context around the redacted value (e.g. "KEY=REDACTED"); it is never copied.
+    if any(i.get("Secret") != REDACTED or REDACTED not in str(i.get("Match")) for i in items):
         raise CheckIncomplete("gitleaks_unredacted_output")
     if (returncode == LEAK_EXIT) != bool(items):
         raise CheckIncomplete("gitleaks_exit_output_mismatch")

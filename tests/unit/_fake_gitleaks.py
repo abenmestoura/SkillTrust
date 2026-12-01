@@ -22,6 +22,10 @@ def main():
     for name in sorted(os.listdir(target)):
         with open(os.path.join(target, name), "rb") as fh:
             data = fh.read()
+        if mode == "skip_binary" and b"\x00" in data:
+            continue  # like Gitleaks, which skips binary content types
+        if mode == "skip_text" and b"\x00" not in data and name != "f00001":
+            continue
         total += len(data)
         for number, line in enumerate(data.split(b"\n"), start=1):
             if MARK in line:
@@ -30,6 +34,12 @@ def main():
                                  "Entropy": 4.5, "Fingerprint": "x"})
     if mode == "sleep":
         time.sleep(60)
+    if mode == "context_match":
+        for f in findings:
+            f["Match"] = "KEY=REDACTED"
+    if mode == "unredacted_match":
+        for f in findings:
+            f["Match"] = "KEY=real-secret-value"
     if mode == "unredacted":
         for f in findings:
             f["Secret"] = "real-secret-value"
