@@ -23,6 +23,7 @@ CI run 46524667543 on `3720027`: Ubuntu, Windows and macOS × Python 3.12 / 3.14
 CI run 46535296613 on `bf44c84` (ST-009): same matrix, **all 6 jobs passed**, including the STEA golden digest.
 CI run 46545347096 on `d716bb6` (ST-010): same matrix, **all 6 jobs passed**, including the whole-report golden digest.
 CI run 46547271646 on `f06bca9` (ST-011): same matrix, **all 6 jobs passed**: adapter runner and fake-Gitleaks failure paths on all three OSes (POSIX rlimits exercised on Linux and macOS); real-Gitleaks tests skipped there (no binary on CI).
+CI run 46567058607 on `7c8f51d` (pinned Gitleaks installed on CI): same matrix, **all 6 jobs passed**, with the real-Gitleaks 8.30.1 tests required and passing on Linux, Windows and macOS. The previous run (46549149828 on `9ac4398`) failed only at the Gitleaks install step on Windows py3.12 (cause unreadable without sign-in); the install script now retries the download and reports failures as annotations.
 
 | Guarantee | Status | Evidence | Gaps |
 |---|---|---|---|
@@ -52,7 +53,7 @@ These run on Linux CI, but skip reasons are not printed on success, so per-test 
 - TT-004 directory-swap race on live directories: reduced, not removed. Prefer ZIP input for untrusted packages. Accepted by the owner at the ST-007 go (2026-11-30).
 - Native rules (ST-007): no in-check preemption; worst-case cost is linear but can reach minutes on a 50 MiB adversarial package (RULES.md §13). Agent flag names not re-verified online.
 - No independent review of intake code yet (planned M5).
-- Adapters (ST-011): process separation is not a sandbox; Windows has no per-process CPU/memory limit (Job Objects deferred); the package is copied to a private temporary directory during an adapter run, so embedded secrets touch the disk briefly. CI installs the pinned Gitleaks 8.30.1 (SHA-256 checked, `scripts/ci_install_gitleaks.py`) and fails if it is missing; not yet confirmed by a CI run.
+- Adapters (ST-011): process separation is not a sandbox; Windows has no per-process CPU/memory limit (Job Objects deferred); the package is copied to a private temporary directory during an adapter run, so embedded secrets touch the disk briefly. CI installs the pinned Gitleaks 8.30.1 (SHA-256 checked, `scripts/ci_install_gitleaks.py`) and fails if it is missing; confirmed on all three OSes by CI run 46567058607.
 - Native rules still run in-process: the child-process runner ADR-028 announced for ST-011 covers adapters only; moving native rules out of process is deferred.
 - Opt-in text excerpts rely on heuristic redaction; default excerpt hashes of short lines could be guessed by dictionary (ADR-030).
 
