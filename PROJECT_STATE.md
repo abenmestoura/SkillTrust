@@ -13,11 +13,12 @@ Snapshot date: **2026-11-30**. Update this file at each ticket completion. Only 
 | ST-006 | Check planner, STT-024 structural checks (ADR-025, ADR-026) | `4b97759` |
 | ST-007 | 26 native static rules, engine without regex, lock (ADR-027..029) | `3720027` |
 | ST-008 | Evidence normalization, hash excerpts, opt-in redacted text (ADR-030) | `5fccf60` |
-| ST-009 | STEA correlation, two-axis verdict, default policy, properties P1–P10 (ADR-031) | see git log |
+| ST-009 | STEA correlation, two-axis verdict, default policy, properties P1–P10 (ADR-031) | `bf44c84` |
 
 ## Verified foundations (evidence, not documentation)
-Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below). With ST-009 (uncommitted): **1440 passed, 14 skipped**.
+Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below). At `bf44c84` (ST-009): **1440 passed, 14 skipped**.
 CI run 46524667543 on `3720027`: Ubuntu, Windows and macOS × Python 3.12 / 3.14, **all 6 jobs passed**. This is the first completed macOS run; earlier macOS jobs got no runner, were cancelled, or failed on a since-fixed ZIP bug.
+CI run 46535296613 on `bf44c84` (ST-009): same matrix, **all 6 jobs passed**, including the STEA golden digest.
 
 | Guarantee | Status | Evidence | Gaps |
 |---|---|---|---|
@@ -30,8 +31,8 @@ CI run 46524667543 on `3720027`: Ubuntu, Windows and macOS × Python 3.12 / 3.14
 | Tamper detection | Validated | changed byte / name / added file ⇒ different digest | No signature yet (M6) |
 | Secure SKILL.md parsing | Validated | `test_skill_md.py`, `test_yaml_subset.py` | Subset only; legitimate YAML features outside it are rejected (by design) |
 | Hidden-content inventory | Validated | `test_skill_md.py`; rules in `test_rules_catalog.py` | STT-021 rules use it since ST-007 |
-| Reproducibility | Validated in-process | reruns and order-independence tests; STEA golden digest (`test_stea.py`) | STEA golden not yet run on CI |
-| STEA verdict (P1–P10) | Validated locally | `tests/unit/test_stea.py` (seeded properties, 60 seeds each) | Pseudo-random, not exhaustive; not yet on CI |
+| Reproducibility | Validated in-process | reruns and order-independence tests; STEA golden digest (`test_stea.py`) identical on Linux, Windows and macOS (CI run 46535296613) | Manifest golden and STEA golden only; no full-report cross-OS comparison yet (ST-010) |
+| STEA verdict (P1–P10) | Validated (Win, Linux, macOS CI) | `tests/unit/test_stea.py` (seeded properties, 60 seeds each); CI run 46535296613 | Pseudo-random, not exhaustive |
 | Windows, Linux and macOS | Validated | CI matrix (run 46524667543) | One green macOS run so far |
 
 ## Skipped tests (local, 14)
