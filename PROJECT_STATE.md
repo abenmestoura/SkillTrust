@@ -52,7 +52,7 @@ These run on Linux CI, but skip reasons are not printed on success, so per-test 
 - TT-004 directory-swap race on live directories: reduced, not removed. Prefer ZIP input for untrusted packages. Accepted by the owner at the ST-007 go (2026-11-30).
 - Native rules (ST-007): no in-check preemption; worst-case cost is linear but can reach minutes on a 50 MiB adversarial package (RULES.md §13). Agent flag names not re-verified online.
 - No independent review of intake code yet (planned M5).
-- Adapters (ST-011): process separation is not a sandbox; Windows has no per-process CPU/memory limit (Job Objects deferred); the package is copied to a private temporary directory during an adapter run, so embedded secrets touch the disk briefly. Real-Gitleaks tests are skipped on CI (no binary there yet).
+- Adapters (ST-011): process separation is not a sandbox; Windows has no per-process CPU/memory limit (Job Objects deferred); the package is copied to a private temporary directory during an adapter run, so embedded secrets touch the disk briefly. CI installs the pinned Gitleaks 8.30.1 (SHA-256 checked, `scripts/ci_install_gitleaks.py`) and fails if it is missing; not yet confirmed by a CI run.
 - Native rules still run in-process: the child-process runner ADR-028 announced for ST-011 covers adapters only; moving native rules out of process is deferred.
 - Opt-in text excerpts rely on heuristic redaction; default excerpt hashes of short lines could be guessed by dictionary (ADR-030).
 

@@ -231,6 +231,12 @@ REAL = _real_gitleaks()
 needs_real = pytest.mark.skipif(REAL is None, reason="Gitleaks executable not available (set SKILLTRUST_GITLEAKS)")
 
 
+def test_real_gitleaks_is_present_when_required():
+    # CI sets SKILLTRUST_REQUIRE_GITLEAKS so a failed install cannot turn into silent skips.
+    if os.environ.get("SKILLTRUST_REQUIRE_GITLEAKS"):
+        assert REAL is not None and load_gitleaks(REAL, 60).version == "8.30.1"
+
+
 @needs_real
 def test_real_gitleaks_detects_and_redacts(tmp_path):
     adapter = load_gitleaks(REAL, 60)
