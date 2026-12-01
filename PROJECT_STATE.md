@@ -16,15 +16,16 @@ Snapshot date: **2026-11-30**. Update this file at each ticket completion. Only 
 | ST-009 | STEA correlation, two-axis verdict, default policy, properties P1–P10 (ADR-031) | `bf44c84` |
 | ST-010 | JSON report, `skilltrust scan` CLI (argparse), exit codes (ADR-016, ADR-032) | `d716bb6` |
 | ST-011 | Subprocess adapter runner and Gitleaks adapter (ADR-033) | `f06bca9` |
-| ST-011b | Cisco skill-scanner adapter (ADR-034) | see git log |
+| ST-011b | Cisco skill-scanner adapter (ADR-034) | `27768d2` |
 
 ## Verified foundations (evidence, not documentation)
-Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below). At `bf44c84` (ST-009): **1440 passed, 14 skipped**. At `d716bb6` (ST-010): **1469 passed, 14 skipped**. At `f06bca9` (ST-011, real Gitleaks 8.30.1 present locally): **1502 passed, 14 skipped**. With ST-011b (real skill-scanner 2.3.2 present locally): **1537 passed, 14 skipped**.
+Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below). At `bf44c84` (ST-009): **1440 passed, 14 skipped**. At `d716bb6` (ST-010): **1469 passed, 14 skipped**. At `f06bca9` (ST-011, real Gitleaks 8.30.1 present locally): **1502 passed, 14 skipped**. At `27768d2` (ST-011b, real skill-scanner 2.3.2 present locally): **1537 passed, 14 skipped**.
 CI run 46524667543 on `3720027`: Ubuntu, Windows and macOS × Python 3.12 / 3.14, **all 6 jobs passed**. This is the first completed macOS run; earlier macOS jobs got no runner, were cancelled, or failed on a since-fixed ZIP bug.
 CI run 46535296613 on `bf44c84` (ST-009): same matrix, **all 6 jobs passed**, including the STEA golden digest.
 CI run 46545347096 on `d716bb6` (ST-010): same matrix, **all 6 jobs passed**, including the whole-report golden digest.
 CI run 46547271646 on `f06bca9` (ST-011): same matrix, **all 6 jobs passed**: adapter runner and fake-Gitleaks failure paths on all three OSes (POSIX rlimits exercised on Linux and macOS); real-Gitleaks tests skipped there (no binary on CI).
 CI run 46567058607 on `7c8f51d` (pinned Gitleaks installed on CI): same matrix, **all 6 jobs passed**, with the real-Gitleaks 8.30.1 tests required and passing on Linux, Windows and macOS. The previous run (46549149828 on `9ac4398`) failed only at the Gitleaks install step on Windows py3.12 (cause unreadable without sign-in); the install script now retries the download and reports failures as annotations.
+CI run 46629399169 on `27768d2` (ST-011b): **5 of 6 jobs passed** (Ubuntu and Windows × 3.12/3.14, macOS 3.12), with the fake skill-scanner failure paths on all three OSes; real skill-scanner tests skipped there (not installed on CI). macOS py3.14 was cancelled before starting: no hosted runner was acquired (GitHub capacity), not a test failure.
 
 | Guarantee | Status | Evidence | Gaps |
 |---|---|---|---|
