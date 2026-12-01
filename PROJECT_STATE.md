@@ -18,7 +18,7 @@ Snapshot date: **2026-11-30**. Update this file at each ticket completion. Only 
 | ST-011 | Subprocess adapter runner and Gitleaks adapter (ADR-033) | `f06bca9` |
 | ST-011b | Cisco skill-scanner adapter (ADR-034) | `27768d2` |
 | ST-011c | Source comparison, Gitleaks check corrections (ADR-035; COMPARISON.md) | `7181a55` |
-| ST-011d | Required checks run before optional adapters (ADR-036) | see git log |
+| ST-011d | Required checks run before optional adapters (ADR-036) | `baa5c97` |
 
 ## Verified foundations (evidence, not documentation)
 Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below). At `bf44c84` (ST-009): **1440 passed, 14 skipped**. At `d716bb6` (ST-010): **1469 passed, 14 skipped**. At `f06bca9` (ST-011, real Gitleaks 8.30.1 present locally): **1502 passed, 14 skipped**. At `27768d2` (ST-011b, real skill-scanner 2.3.2 present locally): **1537 passed, 14 skipped**.
@@ -66,6 +66,7 @@ These run on Linux CI, but skip reasons are not printed on success, so per-test 
 
 ## Next
 - First usable alpha: `skilltrust scan PATH` on a directory or ZIP.
-- M3 done (pending CI on ST-011d): two adapters, comparison in COMPARISON.md (descriptive, no labels).
-- Next agreed with the owner: Zero Cost ADR, then backend design tickets starting with ST-014 (GitHub acquisition review).
+- M3 done: two adapters, comparison in COMPARISON.md (descriptive, no labels). CI run 46654968830 on `baa5c97` (ST-011d): 5 of 6 jobs passed; macOS py3.12 was cancelled before starting (no hosted runner acquired), not a test failure.
+- Zero Cost Architecture (ADR-037): self-hostable, no mandatory paid service, Linux as hosting target. Open item: identify the "NTFS anomaly" the owner named as a publication blocker.
+- Next agreed with the owner: backend design tickets, starting with ST-014 (GitHub acquisition review).
 - STCE: specification only (TOKEN_EFFICIENCY_ENGINE.md).

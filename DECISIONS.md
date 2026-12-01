@@ -220,3 +220,15 @@ Owner validation of decisions D1–D12 from the M0 independent review: 2026-11-3
 - Context: the planner ran checks in check-id order, so `skilltrust.adapter.*` ran before `skilltrust.native.*`. The scan time budget (`max_wall_ms`) is shared, so a slow optional adapter could make required native checks `SKIPPED` and the scan `INCOMPLETE` (seen once on `anthropics/skills/claude-api` in ST-011c).
 - Decision: the planner executes required checks first, then optional ones, each group in check-id order; results stay sorted by check id, so reports are unchanged when the budget is not exhausted (P1, P10). When it is exhausted, optional checks are the ones `SKIPPED`.
 - Consequences: a required adapter still shares the budget with the native checks. Native rules alone take about 15 s on a 2 MB package (Windows 11), so the 60 s budget leaves limited room for adapters on large packages; a separate adapter budget is not introduced.
+
+## ADR-037 — Zero Cost Architecture (permanent policy)
+- Date: 2026-12-01 · Status: **accepted** (owner, 2026-12-01)
+- Context: the owner set free use of SkillTrust's essential features as a non-negotiable, permanent requirement, ahead of the future backend and web layer (ROADMAP M6).
+- Decision:
+  - **Self-hostable:** every essential feature (intake, native checks, STEA verdict, reports, and later the local backend, cache and history) runs on the user's own machine or server with no account, subscription or hosted SkillTrust service.
+  - **No mandatory paid service:** no essential path may require a paid API, paid tier or paid licence. Optional integrations that can cost money (for example skill-scanner's LLM, VirusTotal or AI Defense analyzers, or authenticated GitHub plans) stay opt-in, off by default, and are never needed for a complete scan. Adapters and dependencies must be free and open source, checked in LICENSES.md before installation.
+  - **GitHub access** (ST-014 and later) must work within unauthenticated or free-account rate limits, never bypass them, and degrade to an explicit waiting or quota-exhausted state, not to a paid fallback.
+  - **Platforms:** Linux is the preferred target for future hosting; Windows stays supported for local development. A platform counts as supported only after its tests have actually run there (today: Ubuntu, Windows and macOS through CI, ADR-010 matrix).
+  - **Tokenizers:** none is shipped or enabled. STCE stays a specification until ST-015 verifies a tokenizer's identity, licence and accuracy, and that tokenizer must also meet this ADR.
+- Open item: the owner referred to an "NTFS anomaly" that must block public publication. No tracked item matches that name (NTFS appears only in intake path rules, SECURITY_REQUIREMENTS.md). It must be identified and recorded before it can act as a gate.
+- Consequences: every future ADR that adds a dependency, service or adapter states its cost and licence; a design that needs a paid service for an essential feature is rejected. Free hosted infrastructure the project already uses for development (GitHub repository and Actions on a public repository) is not part of the product and is not required to run it.

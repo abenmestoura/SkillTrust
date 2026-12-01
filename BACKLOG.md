@@ -34,7 +34,7 @@ Ticket ids are `ST-NNN`. Threat categories are `STT-NNN` and tool threats are `T
 - ST-011d Run native required checks before optional adapters, so a slow adapter cannot make required checks SKIPPED (found in ST-011c). **Done 2026-12-01**: planner order; ADR-036.
 - ST-012 Benchmark runner and frozen dataset manifest.
 - ST-013 Document reproducibility and limitations; SARIF export.
-- ST-014 Review GitHub acquisition design before implementation.
+- ST-014 Review GitHub acquisition design before implementation (must meet ADR-037: unauthenticated or free-account limits, no bypass, explicit quota states).
 
 ## STCE (proposed, TOKEN_EFFICIENCY_ENGINE.md)
 - ST-015 Verify tokenizers (identity, license, accuracy) and agent loading models for Codex, Claude Code, Gemini CLI.
