@@ -17,7 +17,8 @@ Snapshot date: **2026-11-30**. Update this file at each ticket completion. Only 
 | ST-010 | JSON report, `skilltrust scan` CLI (argparse), exit codes (ADR-016, ADR-032) | `d716bb6` |
 | ST-011 | Subprocess adapter runner and Gitleaks adapter (ADR-033) | `f06bca9` |
 | ST-011b | Cisco skill-scanner adapter (ADR-034) | `27768d2` |
-| ST-011c | Source comparison, Gitleaks check corrections (ADR-035; COMPARISON.md) | see git log |
+| ST-011c | Source comparison, Gitleaks check corrections (ADR-035; COMPARISON.md) | `7181a55` |
+| ST-011d | Required checks run before optional adapters (ADR-036) | see git log |
 
 ## Verified foundations (evidence, not documentation)
 Local run (Windows 11, Python 3.14) at `3720027`: `pytest -q -rs` → **758 passed, 14 skipped** (platform skips listed below). At `bf44c84` (ST-009): **1440 passed, 14 skipped**. At `d716bb6` (ST-010): **1469 passed, 14 skipped**. At `f06bca9` (ST-011, real Gitleaks 8.30.1 present locally): **1502 passed, 14 skipped**. At `27768d2` (ST-011b, real skill-scanner 2.3.2 present locally): **1537 passed, 14 skipped**.
@@ -27,6 +28,7 @@ CI run 46545347096 on `d716bb6` (ST-010): same matrix, **all 6 jobs passed**, in
 CI run 46547271646 on `f06bca9` (ST-011): same matrix, **all 6 jobs passed**: adapter runner and fake-Gitleaks failure paths on all three OSes (POSIX rlimits exercised on Linux and macOS); real-Gitleaks tests skipped there (no binary on CI).
 CI run 46567058607 on `7c8f51d` (pinned Gitleaks installed on CI): same matrix, **all 6 jobs passed**, with the real-Gitleaks 8.30.1 tests required and passing on Linux, Windows and macOS. The previous run (46549149828 on `9ac4398`) failed only at the Gitleaks install step on Windows py3.12 (cause unreadable without sign-in); the install script now retries the download and reports failures as annotations.
 CI run 46629399169 on `27768d2` (ST-011b): **5 of 6 jobs passed** (Ubuntu and Windows × 3.12/3.14, macOS 3.12), with the fake skill-scanner failure paths on all three OSes; real skill-scanner tests skipped there (not installed on CI). macOS py3.14 was cancelled before starting: no hosted runner was acquired (GitHub capacity), not a test failure.
+CI run 46648298791 on `7181a55` (ST-011c): same matrix, **all 6 jobs passed**, including the real-Gitleaks tests with the corrected byte-count and redaction checks.
 
 | Guarantee | Status | Evidence | Gaps |
 |---|---|---|---|
@@ -58,11 +60,12 @@ These run on Linux CI, but skip reasons are not printed on success, so per-test 
 - No independent review of intake code yet (planned M5).
 - Adapters (ST-011): process separation is not a sandbox; Windows has no per-process CPU/memory limit (Job Objects deferred); the package is copied to a private temporary directory during an adapter run, so embedded secrets touch the disk briefly. CI installs the pinned Gitleaks 8.30.1 (SHA-256 checked, `scripts/ci_install_gitleaks.py`) and fails if it is missing; confirmed on all three OSes by CI run 46567058607.
 - skill-scanner (ST-011b): real target names reach the tool; no scanned-file list, so coverage is not verified per file (`.git/` content, which it skips, makes the check ERROR); its launcher hash does not pin the installed package; the no-network claim rests on an audit-hook run and source reading; CI does not install it, so its real-tool tests run only locally.
-- Shared time budget (ST-011c): adapters run before native required checks, so a slow adapter can make them SKIPPED and the scan INCOMPLETE (seen once on `claude-api`); fix tracked as ST-011d.
+- Shared time budget: required checks now run first (ST-011d), but a required adapter shares the 60 s budget with native rules, which alone take about 15 s on a 2 MB package.
 - Native rules still run in-process: the child-process runner ADR-028 announced for ST-011 covers adapters only; moving native rules out of process is deferred.
 - Opt-in text excerpts rely on heuristic redaction; default excerpt hashes of short lines could be guessed by dictionary (ADR-030).
 
 ## Next
 - First usable alpha: `skilltrust scan PATH` on a directory or ZIP.
-- M3: done once ST-011d (adapter time budget) is fixed; comparison results in COMPARISON.md (descriptive, no labels).
+- M3 done (pending CI on ST-011d): two adapters, comparison in COMPARISON.md (descriptive, no labels).
+- Next agreed with the owner: Zero Cost ADR, then backend design tickets starting with ST-014 (GitHub acquisition review).
 - STCE: specification only (TOKEN_EFFICIENCY_ENGINE.md).

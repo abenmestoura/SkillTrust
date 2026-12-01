@@ -252,6 +252,23 @@ def test_budget_exhaustion_skips_rules_but_never_structural_checks():
     assert len(result.evidence) == 1
 
 
+def test_slow_optional_check_cannot_starve_required_checks():
+    # ST-011d: "a.slow" sorts before "z.required" but is optional, so it runs last.
+    spent = []
+
+    def slow(_ctx):
+        spent.append(True)  # uses up the whole budget
+        return CheckOutcome("PASS", "Nothing observed.")
+
+    checks_ = [spec("a.slow", slow), spec("a.then", passes), spec("z.required", passes)]
+    result = run_checks(good_ctx(), (*REQUIRED, "z.required"), checks_, budget_exhausted=lambda: bool(spent))
+    validate(result)
+    checks = by_id(result)
+    assert checks["z.required"]["status"] == "PASS"
+    assert checks["a.slow"]["status"] == "PASS" and checks["a.then"]["status"] == "SKIPPED"
+    assert [c["id"] for c in result.checks] == sorted(c["id"] for c in result.checks)
+
+
 # --- policy validation ------------------------------------------------------
 
 def test_unknown_required_check_is_a_usage_error():

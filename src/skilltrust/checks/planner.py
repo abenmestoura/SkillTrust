@@ -7,7 +7,8 @@ Every check in the catalog produces exactly one result. Rules:
 * a check whose required stage failed is ERROR, never skipped or passed;
 * NOT_APPLICABLE is decided only here, by an explicit planner rule (na_rule);
 * SKIPPED is used only when the caller's time budget is exhausted, and never
-  for the structural checks;
+  for the structural checks; required checks run before optional ones, so an
+  optional adapter cannot use up the budget of a required check (ST-011d);
 * an executor that raises, returns another status, or returns inconsistent
   evidence is ERROR (fail closed);
 * a policy that requires a check unknown to this tool version is rejected
@@ -113,7 +114,9 @@ def run_checks(
 
     results: list[dict[str, Any]] = []
     evidence: dict[str, dict[str, Any]] = {}
-    for spec in sorted(catalog, key=lambda s: s.id):
+    # Required checks run first, so a slow optional check (an adapter) cannot
+    # exhaust the time budget before them (ST-011d). Results are sorted below.
+    for spec in sorted(catalog, key=lambda s: (s.id not in required, s.id)):
         failed = [stage for stage in spec.requires if stage in unavailable]
         if failed:
             results.append(_result(spec, required, "ERROR", f"Required stage unavailable: {', '.join(failed)}."))
@@ -155,6 +158,6 @@ def run_checks(
             evidence[ev["id"]] = ev  # duplicate ids are idempotent (P2)
 
     return PlanResult(
-        checks=tuple(results),
+        checks=tuple(sorted(results, key=lambda r: r["id"])),
         evidence=tuple(evidence[k] for k in sorted(evidence)),
     )
