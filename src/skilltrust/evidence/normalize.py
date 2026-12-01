@@ -36,6 +36,9 @@ NATURES = frozenset({"anomaly", "capability", "suspicious_intent", "violation"})
 SEVERITIES = frozenset({"informative", "low", "medium", "high", "critical"})
 STATUSES = frozenset({"suspected", "confirmed", "refuted"})
 MAX_SAFE_TEXT = 2000
+# Families whose matched lines are secrets by construction: never a text
+# excerpt, even when text excerpts are enabled (ST-011, ADR-033).
+NO_TEXT_FAMILIES = frozenset({"adapter-secrets"})
 _BOM = b"\xef\xbb\xbf"
 _FORBIDDEN = frozenset(
     [chr(c) for c in range(0x00, 0x20) if c not in (0x09, 0x0A, 0x0D)]
@@ -126,7 +129,8 @@ class Normalizer:
         return {
             "sha256": hashlib.sha256(matched).hexdigest(),
             "length_bytes": len(matched),
-            "text": excerpt_text(matched) if self.options.text_excerpts else None,
+            "text": excerpt_text(matched)
+            if self.options.text_excerpts and ev["family"] not in NO_TEXT_FAMILIES else None,
         }
 
     def normalize(self, ev: Any) -> dict[str, Any]:

@@ -13,7 +13,7 @@ import os
 import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Any, Callable
+from typing import Any, Callable, Sequence
 
 from . import __version__
 from .canonical import canonicalize
@@ -32,7 +32,10 @@ BASE_LIMITATIONS = (
     "NO_MATERIAL_FINDING means nothing material was observed within the policy scope; it is not evidence that the skill is safe.",
     "Native rules have documented false negatives (RULES.md section 10); false-positive and false-negative rates are not measured before the M4 benchmark.",
     "Static native rules emit suspected evidence only; severities are rule defaults, not confirmed impact.",
-    "No external scanner adapter is integrated in this version.",
+)
+NO_ADAPTER_LIMITATION = "No external scanner was run; findings come from native rules only."
+ADAPTER_LIMITATION = (
+    "External scanners run as separate processes on a private temporary copy of the package; process separation is not a sandbox (THREAT_MODEL B4)."
 )
 EXCERPT_LIMITATION = (
     "Text excerpts are redacted heuristically; a secret in an unrecognized format can still appear in an excerpt."
@@ -68,6 +71,7 @@ def scan(
     *,
     text_excerpts: bool = False,
     run_metadata: bool = True,
+    adapters: Sequence[Any] = (),
     clock: Callable[[], float] = time.monotonic,
 ) -> ScanResult:
     """Scan a directory or a ZIP file. Usage errors (IntakeUsageError, PolicyError) propagate."""
@@ -81,6 +85,7 @@ def scan(
     run = run_checks(
         ctx,
         policy.required_checks,
+        [adapter.spec() for adapter in adapters],
         budget_exhausted=lambda: clock() >= deadline,
         evidence_options=EvidenceOptions(text_excerpts=text_excerpts),
     )
@@ -100,7 +105,7 @@ def scan(
         "policy": {"id": policy.id, "version": policy.version, "sha256": policy.sha256},
         "algorithm": {"id": "STEA", "version": STEA_VERSION},
         "taxonomy_version": TAXONOMY_VERSION,
-        "adapters": [],
+        "adapters": sorted((a.report_entry() for a in adapters), key=lambda e: e["name"]),
         "risk_verdict": assessment.risk_verdict,
         "completeness": assessment.completeness,
         "reasons": list(assessment.reasons),
@@ -109,7 +114,8 @@ def scan(
         "checks": sorted(run.checks, key=lambda c: c["id"]),
         "findings": list(assessment.findings),
         "evidence": [unique_evidence[i] for i in sorted(unique_evidence)],
-        "limitations": list(BASE_LIMITATIONS) + ([EXCERPT_LIMITATION] if text_excerpts else []),
+        "limitations": list(BASE_LIMITATIONS) + ([ADAPTER_LIMITATION] if adapters else [NO_ADAPTER_LIMITATION])
+        + ([EXCERPT_LIMITATION] if text_excerpts else []),
     }
     if run_metadata:
         report["run"] = {"started_at": started_at, "duration_ms": max(0, int((clock() - start) * 1000))}

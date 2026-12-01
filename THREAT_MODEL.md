@@ -36,8 +36,8 @@ output as social proof.
 | TT-007 | ReDoS in native rules | D | B3 | Reviewed regex subset, input bounds, per-check time budget, adversarial tests | M2 |
 | TT-008 | Report injection: target-derived strings reaching terminals (ANSI), HTML, SARIF or LLM consumers | T, E | B6 | Escape/neutralize; rationale is tool-authored; excerpts off by default | M2, M5 |
 | TT-009 | Secret leakage through evidence, excerpts or logs | I | B3, B6 | Hash+position by default; redaction tests | M2 |
-| TT-010 | Malicious or compromised adapter/dependency | T, E | B4 | Hash-pinned deps, fixed executable paths, minimal env, output schema validation | M3 |
-| TT-011 | Adapter failure masked as pass (timeout, crash, malformed output) | R, T | B4 | Fail closed → `ERROR`, never `PASS` | M3 |
+| TT-010 | Malicious or compromised adapter/dependency | T, E | B4 | Hash-pinned deps, fixed executable paths, minimal env, output schema validation | M3 — runner in ST-011 (ADR-033) |
+| TT-011 | Adapter failure masked as pass (timeout, crash, malformed output) | R, T | B4 | Fail closed → `ERROR`, never `PASS` | M3 — tested in ST-011 (`test_adapters.py`) |
 | TT-012 | Adaptive evasion of public rules | S | B3 | Mutation/obfuscation robustness evaluation; documented limitation | M4 |
 | TT-013 | Misuse as certification; forged reports | R, S | B6 | No certification wording; no unsigned passport (ADR-015); signed attestations M6 | ongoing, M6 |
 | TT-014 | Development-environment contamination: fixtures auto-loaded by coding agents, antivirus quarantine | T, E | dev | ADR-017 naming/location rules + hygiene test | M0 |

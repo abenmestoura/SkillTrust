@@ -28,7 +28,8 @@ Ticket ids are `ST-NNN`. Threat categories are `STT-NNN` and tool threats are `T
 - ST-010 JSON report and CLI scan (exit codes per ADR-016). **Done 2026-12-01** (`src/skilltrust/report.py`, `src/skilltrust/cli.py`; argparse, no runtime dependency; ADR-032).
 
 ## M3+
-- ST-011 Verify external scanner identity, license and interface; add one adapter (candidates in LICENSES.md).
+- ST-011 Verify external scanner identity, license and interface; add one adapter (candidates in LICENSES.md). **Done 2026-12-01**: Gitleaks 8.x (`src/skilltrust/adapters/`; ADR-033).
+- ST-011b Second adapter: Cisco `skill-scanner` (Apache-2.0, verified 2026-12-01; ~25 Python dependencies; default-scan network behavior to verify), then compare outputs (ROADMAP M3).
 - ST-012 Benchmark runner and frozen dataset manifest.
 - ST-013 Document reproducibility and limitations; SARIF export.
 - ST-014 Review GitHub acquisition design before implementation.

@@ -25,3 +25,6 @@ htmlcov/
 *.key
 reports/
 pytest-report.xml
+
+# Local external tools (downloaded, checksum-verified, never committed)
+.tools/

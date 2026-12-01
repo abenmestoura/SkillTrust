@@ -69,7 +69,7 @@ def _result(spec: CheckSpec, required: frozenset[str], status: str, reason: str,
         "status": status,
         "reason": reason,
         "threat_ids": sorted(spec.threat_ids),
-        "executor": dict(NATIVE_SOURCE),
+        "executor": dict(NATIVE_SOURCE) if spec.executor is None else dict(spec.executor),
     }
     if na_rule is not None:
         result["na_rule"] = na_rule

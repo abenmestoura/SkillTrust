@@ -221,7 +221,7 @@ def test_report_module_has_fixed_limitations():
 # Whole-pipeline golden (P10): CI compares it on Linux, Windows and macOS.
 # It changes when rules, policy, schemas or the tool version change; update
 # it only for such a deliberate change.
-REPORT_GOLDEN = "122f8baa6397325823788efa6d943f76f56e9daf9fa22ddfec534d2d218b2dbc"
+REPORT_GOLDEN = "1e67c687dbf620e5e55cd92070249ccac1e2f4fba0fc4cb72439bf8db1dc0870"
 
 
 def test_report_golden_digest(tmp_path):

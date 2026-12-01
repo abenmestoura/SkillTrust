@@ -1,6 +1,7 @@
 """Command-line interface (ST-010; ADR-016 exit codes; ADR-032 argparse).
 
     skilltrust scan PATH [--policy FILE] [--output FILE] [--text-excerpts] [--no-run-metadata]
+                         [--gitleaks EXE]
 
 The JSON report goes to stdout (or --output) as canonical JSON (JCS) plus a
 newline; a one-line summary goes to stderr. Only tool-authored values are
@@ -19,6 +20,7 @@ from typing import Any, NoReturn, Sequence, TextIO
 
 from . import __version__
 from .canonical import canonicalize
+from .adapters import ToolUnusable, load_gitleaks
 from .checks import PolicyError
 from .intake import IntakeUsageError
 from .report import scan
@@ -47,6 +49,8 @@ def _parser() -> argparse.ArgumentParser:
                           help="Include redacted text excerpts in evidence (off by default; ADR-030).")
     scan_cmd.add_argument("--no-run-metadata", action="store_true",
                           help="Omit the non-reproducible 'run' object, so the output is byte-identical across runs.")
+    scan_cmd.add_argument("--gitleaks", metavar="EXE",
+                          help="Path to a Gitleaks 8.x executable to run as an adapter (ADR-033). Never looked up on PATH.")
     return parser
 
 
@@ -90,7 +94,9 @@ def main(argv: Sequence[str] | None = None, *, stdout: TextIO | None = None, std
     args = _parser().parse_args(argv)
     try:
         policy = read_policy(args.policy) if args.policy else default_policy()
-        result = scan(args.path, policy, text_excerpts=args.text_excerpts, run_metadata=not args.no_run_metadata)
+        adapters = [load_gitleaks(args.gitleaks, policy.limits["max_wall_ms"] / 1000)] if args.gitleaks else []
+        result = scan(args.path, policy, text_excerpts=args.text_excerpts, run_metadata=not args.no_run_metadata,
+                      adapters=adapters)
         payload = canonicalize(result.report).decode("utf-8") + "\n"
         if args.output:
             with open(args.output, "w", encoding="utf-8", newline="\n") as fh:
@@ -98,7 +104,7 @@ def main(argv: Sequence[str] | None = None, *, stdout: TextIO | None = None, std
         else:
             stdout.write(payload)
             stdout.flush()
-    except (PolicyError, IntakeUsageError) as exc:
+    except (PolicyError, IntakeUsageError, ToolUnusable) as exc:
         stderr.write(f"skilltrust: usage error: {type(exc).__name__}: {exc.code}\n")
         return EXIT_USAGE
     except OSError as exc:

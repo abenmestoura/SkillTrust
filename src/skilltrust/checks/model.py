@@ -67,6 +67,9 @@ class CheckSpec:
     run: Callable[[CheckContext], CheckOutcome]
     requires: tuple[str, ...] = ()
     na_rules: tuple[NaRule, ...] = ()
+    # Source that executes the check (kind, name, version) as sorted pairs, so the
+    # spec stays hashable; None means the native engine (NATIVE_SOURCE).
+    executor: tuple[tuple[str, str], ...] | None = None
 
 
 class CheckIncomplete(RuntimeError):
