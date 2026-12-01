@@ -3,7 +3,8 @@
 Downloads the official v8.30.1 archive for this runner, verifies it against
 the SHA-256 pinned below (copied from gitleaks_8.30.1_checksums.txt and
 checked against the Windows x64 archive on 2026-12-01), extracts only the
-executable, and prints its path. Any mismatch aborts with a non-zero exit.
+executable, prints its path and, on GitHub Actions, exports SKILLTRUST_GITLEAKS
+and SKILLTRUST_REQUIRE_GITLEAKS through $GITHUB_ENV. Any mismatch aborts with a non-zero exit.
 """
 
 import hashlib
@@ -13,6 +14,8 @@ import platform
 import stat
 import sys
 import tarfile
+import time
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -31,20 +34,39 @@ PINNED = {
                            "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"),
 }
 MAX_ARCHIVE = 64 * 1024 * 1024
+ATTEMPTS = 3
+
+
+def fail(message: str) -> None:
+    # A GitHub annotation is readable without signing in; the plain line is for local runs.
+    print(f"::error title=gitleaks install::{message}")
+    sys.exit(message)
+
+
+def download(url: str) -> bytes:
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as response:
+                data = response.read(MAX_ARCHIVE + 1)
+            if len(data) > MAX_ARCHIVE:
+                fail("archive too large")
+            return data
+        except (urllib.error.URLError, OSError) as exc:
+            if attempt == ATTEMPTS:
+                fail(f"download failed after {ATTEMPTS} attempts: {type(exc).__name__}: {exc}")
+            time.sleep(5 * attempt)
+    raise AssertionError("unreachable")
 
 
 def main(dest: str) -> int:
     key = (platform.system(), platform.machine())
     if key not in PINNED:
-        sys.exit(f"no pinned Gitleaks archive for {key}")
+        fail(f"no pinned Gitleaks archive for {key}")
     name, expected = PINNED[key]
-    with urllib.request.urlopen(BASE + name, timeout=60) as response:
-        data = response.read(MAX_ARCHIVE + 1)
-    if len(data) > MAX_ARCHIVE:
-        sys.exit("archive too large")
+    data = download(BASE + name)
     actual = hashlib.sha256(data).hexdigest()
     if actual != expected:
-        sys.exit(f"checksum mismatch for {name}: {actual}")
+        fail(f"checksum mismatch for {name}: {actual}")
     exe_name = "gitleaks.exe" if name.endswith(".zip") else "gitleaks"
     if name.endswith(".zip"):
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
@@ -53,14 +75,19 @@ def main(dest: str) -> int:
         with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
             member = archive.getmember(exe_name)
             if not member.isfile():
-                sys.exit("executable is not a regular file in the archive")
+                fail("executable is not a regular file in the archive")
             binary = archive.extractfile(member).read()
     os.makedirs(dest, exist_ok=True)
     path = os.path.join(dest, exe_name)
     with open(path, "xb") as fh:
         fh.write(binary)
     os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IXUSR)
-    print(os.path.abspath(path))
+    path = os.path.abspath(path)
+    print(path)
+    github_env = os.environ.get("GITHUB_ENV")
+    if github_env:  # CI: export the path without capturing stdout, so annotations stay visible
+        with open(github_env, "a", encoding="utf-8") as fh:
+            fh.write(f"SKILLTRUST_GITLEAKS={path}\nSKILLTRUST_REQUIRE_GITLEAKS=1\n")
     return 0
 
 

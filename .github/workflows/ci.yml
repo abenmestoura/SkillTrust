@@ -39,10 +39,7 @@ jobs:
       # script; the tests then fail instead of skipping if the binary is missing.
       - name: Install pinned Gitleaks (checksum-verified)
         shell: bash
-        run: |
-          exe="$(python -I scripts/ci_install_gitleaks.py "$RUNNER_TEMP/gitleaks")"
-          echo "SKILLTRUST_GITLEAKS=$exe" >> "$GITHUB_ENV"
-          echo "SKILLTRUST_REQUIRE_GITLEAKS=1" >> "$GITHUB_ENV"
+        run: python -I scripts/ci_install_gitleaks.py "$RUNNER_TEMP/gitleaks"
       - name: Run tests
         run: python -m pytest -q -rfEs -p no:cacheprovider --junitxml=pytest-report.xml
       # Surface failing test ids and messages as annotations and in the job
